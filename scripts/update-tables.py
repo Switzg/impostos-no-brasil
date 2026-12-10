@@ -663,6 +663,11 @@ def main():
     else:
         result["status"] = "sem_mudanca"
         log("Valores iguais aos atuais; nada a atualizar.")
+        # Sem mudança nos valores, a data de conferência ainda precisa avançar:
+        # grava tabelas-2026.json e o fallback embutido com a data de hoje,
+        # senão o selo do site ficaria parado no dia da última mudança.
+        write_json(data_path, data)
+        update_index_fallback(root, data, today)
 
     write_json(last_path, {
         "ultima_verificacao": today_s,
