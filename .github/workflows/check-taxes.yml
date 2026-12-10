@@ -45,7 +45,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/tabelas-2026.json data/last-check.json data/check-failures.json index.html
+          git add data/tabelas-2026.json data/last-check.json index.html
+          # check-failures.json só existe após uma falha de validação; o
+          # "|| true" evita que o git add falhe numa falha transitória de rede.
+          git add data/check-failures.json || true
           if git diff --cached --quiet; then
             echo "Nada a commitar."
           else
