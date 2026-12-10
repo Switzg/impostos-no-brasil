@@ -19,6 +19,11 @@ O que faz (todos os dias, via GitHub Actions):
      data/check-failures.json acompanha falhas de validação consecutivas;
      só ao chegar a 3 é que o workflow abre uma issue para revisão humana.
 
+NOTA: o bloco HIST_FALLBACK em index.html (espelho manual de
+data/historico.json, usado pelo gráfico "Histórico" e pelo comparador
+"Ano X vs hoje") é MANUAL — este script não o atualiza. Ao editar
+data/historico.json, copie os mesmos valores para HIST_FALLBACK.
+
 Regras de segurança (nunca violar):
   - Nenhum número que reprove a validação chega a ser gravado.
   - Nenhum commit vazio é feito (o workflow só commita se houver diff).
@@ -37,6 +42,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -417,18 +423,59 @@ def apply_updates(data, irpf_faixas, reducao, inss, anual_faixas=None):
     if mei["totais_mensais"] != totais:
         changes.append(f"MEI totais: {mei['totais_mensais']} -> {totais}")
         mei["totais_mensais"] = totais
-    cam = mei.get("mei_caminhoneiro", {})
+    # MEI caminhoneiro: INSS de 12% do salário mínimo + ICMS e/ou ISS.
+    # Três totais explícitos: intermunicipal/interestadual (INSS+ICMS),
+    # municipal (INSS+ISS) e produtos perigosos/mudanças (INSS+ICMS+ISS).
+    # total_mensal_ate é o MAIOR total (200,52) — nunca o valor só de
+    # serviços (199,52): ele é o teto da faixa, não o total municipal.
+    if "mei_caminhoneiro" not in mei or not isinstance(mei["mei_caminhoneiro"], dict):
+        mei["mei_caminhoneiro"] = {}
+    cam = mei["mei_caminhoneiro"]
     inss12 = round2(sm_val * 0.12)
+    novos_totais = {
+        "intermunicipal_interestadual": round2(inss12 + mei["icms"]),
+        "municipal": round2(inss12 + mei["iss"]),
+        "produtos_perigosos_mudancas": round2(inss12 + mei["icms"] + mei["iss"]),
+    }
     if cam.get("inss_12_porcento_salario_minimo") != inss12:
         changes.append(f"MEI caminhoneiro INSS 12%: -> {inss12}")
         cam["inss_12_porcento_salario_minimo"] = inss12
-        cam["total_mensal_de"] = round2(inss12 + mei["icms"])
-        cam["total_mensal_ate"] = round2(inss12 + mei["iss"])
+    if cam.get("totais_mensais") != novos_totais:
+        changes.append(f"MEI caminhoneiro totais: {cam.get('totais_mensais')} -> {novos_totais}")
+        cam["totais_mensais"] = novos_totais
+    if cam.get("total_mensal_de") != novos_totais["intermunicipal_interestadual"]:
+        changes.append("MEI caminhoneiro total_mensal_de atualizado")
+        cam["total_mensal_de"] = novos_totais["intermunicipal_interestadual"]
+    if cam.get("total_mensal_ate") != novos_totais["produtos_perigosos_mudancas"]:
+        changes.append("MEI caminhoneiro total_mensal_ate atualizado (máximo, ICMS+ISS)")
+        cam["total_mensal_ate"] = novos_totais["produtos_perigosos_mudancas"]
+    if cam.get("limite_faturamento_anual") != 251600.0:
+        changes.append("MEI caminhoneiro limite anual: 251600.0")
+        cam["limite_faturamento_anual"] = 251600.0
     return changes
 
 
+def _fb_num(v):
+    """1621.0 -> 1621: números inteiros sem '.0', para o bloco embutido ser
+    idêntico ao que o atualizador gera (sem diff só de formatação)."""
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v
+
+
+def _fb_compact(obj):
+    """Objeto pequeno numa só linha, no estilo do bloco embutido."""
+    return json.dumps(obj, ensure_ascii=False, separators=(", ", ": "))
+
+
 def fallback_js(data):
-    """Gera o objeto FALLBACK_DATA (formato interno do index.html) a partir do JSON."""
+    """Gera o objeto FALLBACK_DATA (formato interno do index.html) a partir do JSON.
+
+    Formato canônico compacto, idêntico ao bloco embutido em index.html:
+    chaves na mesma ordem, números inteiros sem '.0' e objetos pequenos
+    (faixas, reducao, totais) numa só linha. Uma execução sem mudança não
+    pode gerar diff só de formatação.
+    """
     ir = data["irpf_mensal_2026"]
     red = ir["reducao_2026_lei_15270"]["faixas"]
     formula = red[1].get("reducao_formula", "")
@@ -439,42 +486,79 @@ def fallback_js(data):
     if mm:
         base = br_to_float(mm.group(1))
         coef = float(mm.group(2).replace(",", "."))
-    fb = {
-        "ano": data["ano"],
-        "ultima_verificacao": data["ultima_verificacao"],
-        "salario_minimo": data["salario_minimo"]["valor_mensal"],
-        "salario_minimo_2025": data["salario_minimo"]["valor_2025"],
-        "irpf": {
-            "desconto_simplificado": ir["desconto_simplificado_mensal"],
-            "faixas": [{"de": f.get("base_de_calculo_de"),
-                        "ate": f.get("base_de_calculo_ate"),
-                        "aliquota": f["aliquota_percentual"],
-                        "deduzir": f["parcela_a_deduzir"]} for f in ir["faixas"]],
-            "reducao": {"isencao_ate": red[0]["rendimentos_tributaveis_ate"],
-                        "reducao_ate": red[1]["rendimentos_tributaveis_ate"],
-                        "base": base, "coeficiente": coef},
-        },
-        "inss": {
-            "teto": data["inss_2026"]["teto_salario_de_contribuicao"],
-            "desconto_maximo": data["inss_2026"]["desconto_maximo_mensal_empregado"],
-            "faixas": [{"de": f.get("salario_de_contribuicao_de"),
-                        "ate": f["salario_de_contribuicao_ate"],
-                        "aliquota": f["aliquota_percentual"]}
-                       for f in data["inss_2026"]["faixas_empregado"]],
-        },
-        "mei": {
-            "inss_base": data["mei_das_2026"]["inss_5_porcento_salario_minimo"],
-            "icms": data["mei_das_2026"]["icms"],
-            "iss": data["mei_das_2026"]["iss"],
-            "limite_anual": data["mei_das_2026"]["limite_faturamento_anual"],
-            "totais": data["mei_das_2026"]["totais_mensais"],
-        },
+    n = _fb_num
+    sm_val = data["salario_minimo"]["valor_mensal"]
+    inss = data["inss_2026"]
+    mei = data["mei_das_2026"]
+    ir_faixas = [{"ate": n(f.get("base_de_calculo_ate")),
+                  "aliquota": n(f["aliquota_percentual"]),
+                  "de": n(f.get("base_de_calculo_de")),
+                  "deduzir": n(f["parcela_a_deduzir"])} for f in ir["faixas"]]
+    reducao = {"base": n(base), "coeficiente": n(coef),
+               "isencao_ate": n(red[0]["rendimentos_tributaveis_ate"]),
+               "reducao_ate": n(red[1]["rendimentos_tributaveis_ate"])}
+    inss_faixas = [{"ate": n(f["salario_de_contribuicao_ate"]),
+                    "aliquota": n(f["aliquota_percentual"]),
+                    "de": n(f.get("salario_de_contribuicao_de"))}
+                   for f in inss["faixas_empregado"]]
+    totais = [{"atividade": t["atividade"], "total": n(t["total"])}
+              for t in mei["totais_mensais"]]
+    cam = mei.get("mei_caminhoneiro", {}) or {}
+    cam_tot = cam.get("totais_mensais", {}) or {}
+    inss12 = round2(sm_val * 0.12)
+    caminhoneiro = {
+        "inss12": n(cam.get("inss_12_porcento_salario_minimo", inss12)),
+        "intermunicipal": n(cam_tot.get("intermunicipal_interestadual",
+                                       round2(inss12 + mei["icms"]))),
+        "municipal": n(cam_tot.get("municipal",
+                                   round2(inss12 + mei["iss"]))),
+        "perigosos": n(cam_tot.get("produtos_perigosos_mudancas",
+                                   round2(inss12 + mei["icms"] + mei["iss"]))),
+        "limite_anual": n(cam.get("limite_faturamento_anual", 251600.0)),
     }
-    return json.dumps(fb, ensure_ascii=False, indent=2)
+    lines = [
+        "{",
+        f'  "ano": {n(data["ano"])},',
+        f'  "ultima_verificacao": {json.dumps(data["ultima_verificacao"], ensure_ascii=False)},',
+        f'  "salario_minimo": {n(sm_val)},',
+        f'  "salario_minimo_2025": {n(data["salario_minimo"]["valor_2025"])},',
+        '  "irpf": {',
+        f'    "desconto_simplificado": {n(ir["desconto_simplificado_mensal"])},',
+        '    "faixas": [',
+        ",\n".join("      " + _fb_compact(f) for f in ir_faixas),
+        "    ],",
+        f'    "reducao": {_fb_compact(reducao)}',
+        "  },",
+        '  "inss": {',
+        f'    "desconto_maximo": {n(inss["desconto_maximo_mensal_empregado"])},',
+        '    "faixas": [',
+        ",\n".join("      " + _fb_compact(f) for f in inss_faixas),
+        "    ],",
+        f'    "teto": {n(inss["teto_salario_de_contribuicao"])}',
+        "  },",
+        '  "mei": {',
+        f'    "icms": {n(mei["icms"])},',
+        f'    "inss_base": {n(mei["inss_5_porcento_salario_minimo"])},',
+        f'    "iss": {n(mei["iss"])},',
+        f'    "limite_anual": {n(mei["limite_faturamento_anual"])},',
+        '    "totais": [',
+        ",\n".join("      " + _fb_compact(t) for t in totais),
+        "    ],",
+        f'    "caminhoneiro": {_fb_compact(caminhoneiro)}',
+        "  }",
+        "}",
+    ]
+    return "\n".join(lines)
 
 
-def update_index_fallback(root, data, today):
-    """Substitui o bloco FALLBACK DATA e a data de conferência em index.html."""
+def compute_index_fallback(root, data, today):
+    """Computa o novo texto de index.html SEM gravar nada.
+
+    Levanta se o bloco FALLBACK DATA não for encontrado ou se o bloco
+    gerado não for JSON válido. Quem chama deve rodar isto ANTES de gravar
+    data/tabelas-2026.json, para uma falha aqui nunca deixar JSON e HTML
+    inconsistentes.
+    """
     path = os.path.join(root, "index.html")
     text = open(path, encoding="utf-8").read()
     pattern = re.compile(
@@ -483,12 +567,35 @@ def update_index_fallback(root, data, today):
     m = pattern.search(text)
     if not m:
         raise ValueError("bloco FALLBACK DATA não encontrado em index.html")
-    new_block = m.group(1) + fallback_js(data) + m.group(2)
+    block = fallback_js(data)
+    json.loads(block)  # o bloco gerado tem que ser JSON válido
+    new_block = m.group(1) + block + m.group(2)
     text = text[:m.start()] + new_block + text[m.end():]
     dia, mes, ano = today.day, MESES_PT[today.month - 1], today.year
     text = re.sub(r"conferidas em \d+ de [a-zç]+ de \d{4}",
                   f"conferidas em {dia} de {mes} de {ano}", text)
-    open(path, "w", encoding="utf-8").write(text)
+    return text
+
+
+def write_index_atomic(root, new_text):
+    """Grava index.html por arquivo temporário + rename (atômico)."""
+    path = os.path.join(root, "index.html")
+    fd, tmp = tempfile.mkstemp(dir=root, prefix=".index.html.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(new_text)
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def update_index_fallback(root, data, today):
+    """Substitui o bloco FALLBACK DATA e a data de conferência em index.html."""
+    write_index_atomic(root, compute_index_fallback(root, data, today))
 
 
 def write_json(path, obj):
@@ -539,7 +646,8 @@ def main():
         result["status"] = "falha_transitoria"
         result["detalhes"] = f"Falha de rede ao buscar {args.receita_url}: {e}"
         if not args.dry_run:
-            write_json(last_path, {"ultima_verificacao": today_s,
+            write_json(last_path, {"data": today_s,
+                                   "ultima_verificacao": today_s,
                                    "fonte": RECEITA_URL,
                                    "status": "falha_transitoria",
                                    "observacao": result["detalhes"]})
@@ -569,7 +677,8 @@ def main():
                 "e ajuste scripts/update-tables.py (o parser) e data/tabelas-2026.json "
                 "se a mudança for real.")
         if not args.dry_run:
-            write_json(last_path, {"ultima_verificacao": today_s,
+            write_json(last_path, {"data": today_s,
+                                   "ultima_verificacao": today_s,
                                    "fonte": RECEITA_URL,
                                    "status": "falha_validacao",
                                    "observacao": motivo})
@@ -599,7 +708,8 @@ def main():
                 "Nenhum número foi alterado automaticamente. Confira a fonte oficial "
                 "antes de atualizar data/tabelas-2026.json manualmente.")
         if not args.dry_run:
-            write_json(last_path, {"ultima_verificacao": today_s,
+            write_json(last_path, {"data": today_s,
+                                   "ultima_verificacao": today_s,
                                    "fonte": RECEITA_URL,
                                    "status": "falha_validacao",
                                    "observacao": motivo})
@@ -652,9 +762,12 @@ def main():
         return 0
 
     data["ultima_verificacao"] = today_s
+    # Atomicidade (A5): computa o novo index.html INTEIRO e valida os
+    # marcadores ANTES de gravar o JSON. Se falhar aqui, nada é gravado.
+    new_index_text = compute_index_fallback(root, data, today)
     if changes:
         write_json(data_path, data)
-        update_index_fallback(root, data, today)
+        write_index_atomic(root, new_index_text)
         result["status"] = "atualizado"
         result["mudancas"] = changes
         log(f"{len(changes)} mudança(s) aplicada(s):")
@@ -667,9 +780,10 @@ def main():
         # grava tabelas-2026.json e o fallback embutido com a data de hoje,
         # senão o selo do site ficaria parado no dia da última mudança.
         write_json(data_path, data)
-        update_index_fallback(root, data, today)
+        write_index_atomic(root, new_index_text)
 
     write_json(last_path, {
+        "data": today_s,
         "ultima_verificacao": today_s,
         "fonte": RECEITA_URL,
         "status": result["status"],
