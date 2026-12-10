@@ -5,12 +5,6 @@ simuladores e comparação com anos anteriores.
 
 **Site no ar:** https://switzg.github.io/impostos-no-brasil/
 
-> O GitHub Pages ainda precisa ser ativado, se ainda não estiver:
-> repositório → **Settings → Pages** → **Build and deployment → Source:
-> Deploy from a branch** → branch **main**, pasta **/(root)** → Save.
-> Depois disso, o site passa a ser servido em
-> https://switzg.github.io/impostos-no-brasil/
-
 ## O que tem no site
 
 - **Simulador de salário líquido (CLT):** informe o salário bruto e veja o
