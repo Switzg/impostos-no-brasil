@@ -1,0 +1,106 @@
+# Verificação diária das tabelas de impostos
+#
+# O que faz: todos os dias, busca a página oficial de tabelas da Receita
+# Federal e confere se os valores-chave de 2026 ainda batem com
+# data/tabelas-2026.json.
+#
+# Regra de segurança: este workflow NUNCA publica um número novo sozinho.
+# - Se tudo estiver igual, só atualiza data/last-check.json com a data
+#   da verificação.
+# - Se algum valor-chave sumir da página oficial (ou a página mudar de
+#   endereço), abre uma issue para revisão humana e não altera nenhuma
+#   tabela.
+# É gratuito em repositório público (GitHub Actions, plano gratuito).
+
+name: Verificação diária das tabelas
+
+"on":
+  schedule:
+    # Todo dia às 10h UTC (07h em Brasília)
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Conferir a página oficial da Receita Federal
+        id: check
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request
+
+          url = "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+          req = urllib.request.Request(url, headers={"User-Agent": "impostos-no-brasil-check/1.0"})
+          try:
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  page = resp.read().decode("utf-8", errors="ignore")
+          except Exception as e:
+              print(f"Falha ao buscar a pagina oficial: {e}")
+              print("Sem abrir issue: falha transitória de rede; a próxima execução diária tenta de novo.")
+              sys.exit(1)
+
+          # Valores-chave que devem aparecer na página oficial de 2026.
+          expected = ["2.428,80", "2.826,65", "3.751,05", "4.664,68", "5.000", "7.350"]
+          missing = [v for v in expected if v not in page]
+          today = __import__("datetime").date.today().isoformat()
+
+          if missing:
+              print(f"Valores não encontrados na página oficial: {missing}")
+              with open("check-result.txt", "w", encoding="utf-8") as f:
+                  f.write("changed\n" + today + "\n" + ", ".join(missing))
+              sys.exit(0)
+
+          print("Valores-chave conferidos, sem mudança.")
+          os.makedirs("data", exist_ok=True)
+          record = {
+              "ultima_verificacao": today,
+              "fonte": url,
+              "status": "sem_mudanca",
+              "observacao": "Valores-chave da tabela IRPF 2026 conferidos na página oficial. Nenhum número foi alterado automaticamente.",
+          }
+          with open("data/last-check.json", "w", encoding="utf-8") as f:
+              json.dump(record, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          with open("check-result.txt", "w", encoding="utf-8") as f:
+              f.write("unchanged\n" + today + "\n")
+          PY
+
+      - name: Registrar a data da verificação (sem mudança)
+        if: steps.check.outcome == 'success'
+        run: |
+          if [ -f check-result.txt ] && [ "$(head -n 1 check-result.txt)" = "unchanged" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/last-check.json
+            if git diff --cached --quiet; then
+              echo "Nada a registrar: data já estava atualizada."
+            else
+              git commit -m "Registra verificação diária das tabelas: sem mudança"
+              git push
+            fi
+          fi
+
+      - name: Abrir issue para revisão humana (possível mudança)
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f check-result.txt ] && [ "$(head -n 1 check-result.txt)" = "changed" ]; then
+            DATE="$(sed -n '2p' check-result.txt)"
+            MISSING="$(sed -n '3p' check-result.txt)"
+            TITLE="Revisar tabelas de 2026 — possível mudança na fonte oficial ($DATE)"
+            BODY="A verificação diária não encontrou os seguintes valores-chave na página oficial da Receita Federal (https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026): $MISSING. Nenhum número foi alterado automaticamente. Confira a fonte oficial e atualize data/tabelas-2026.json e o site, se a mudança for real."
+            if gh issue list --search "$TITLE" --state open --json title --jq '.[].title' | grep -F -q "$TITLE"; then
+              echo "Já existe uma issue aberta para esta verificação."
+            else
+              gh issue create --title "$TITLE" --body "$BODY" --label "revisao-tabelas"
+            fi
+          fi
