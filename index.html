@@ -628,7 +628,7 @@ function renderData(){
 function loadTables(){
   renderData();
   try{
-    fetch('data/tabelas-2026.json').then(function(resp){
+    fetch('data/tabelas-2026.json?v=' + Date.now()).then(function(resp){
       if(!resp.ok) throw new Error('HTTP ' + resp.status);
       return resp.json();
     }).then(function(raw){
@@ -940,7 +940,7 @@ function loadHistorico(){
   $('cmpYear').addEventListener('change', renderCompare);
   $('cmpValue').addEventListener('input', renderCompare);
   try{
-    fetch('data/historico.json').then(function(resp){
+    fetch('data/historico.json?v=' + Date.now()).then(function(resp){
       if(!resp.ok) throw new Error('HTTP ' + resp.status);
       return resp.json();
     }).then(function(raw){
