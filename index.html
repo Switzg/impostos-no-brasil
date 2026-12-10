@@ -154,7 +154,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <div class="brand">Impostos <span>no Brasil</span></div>
   <nav aria-label="Seções">
     <a href="#salario">Salário</a><a href="#empresa">MEI e Simples</a><a href="#icms">ICMS</a>
-    <a href="#historico">Histórico</a><a href="#tabelas">Tabelas</a><a href="#reforma">Reforma</a>
+    <a href="#historico">Histórico</a><a href="#comparador">Ano X vs hoje</a><a href="#tabelas">Tabelas</a><a href="#reforma">Reforma</a>
   </nav>
 </div></header>
 
@@ -182,9 +182,9 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   </div>
 
   <div class="kpis">
-    <article class="kpi"><small>Imposto de Renda</small><b>Até R$ 5.000</b><p>Isenção mensal em 2026; redução parcial até R$ 7.350.</p></article>
-    <article class="kpi"><small>Salário mínimo</small><b>R$ 1.621</b><p>Alta de 6,79% sobre os R$ 1.518 de 2025.</p></article>
-    <article class="kpi"><small>Teto do INSS</small><b>R$ 8.475,55</b><p>Contribuição do empregado limitada a cerca de R$ 988/mês.</p></article>
+    <article class="kpi"><small>Imposto de Renda</small><b id="kpiIr">Até R$ 5.000</b><p id="kpiIrSub">Isenção mensal em 2026; redução parcial até R$ 7.350.</p></article>
+    <article class="kpi"><small>Salário mínimo</small><b id="kpiMinimo">R$ 1.621</b><p id="kpiMinimoSub">Alta de 6,79% sobre os R$ 1.518 de 2025.</p></article>
+    <article class="kpi"><small>Teto do INSS</small><b id="kpiTeto">R$ 8.475,55</b><p id="kpiTetoSub">Contribuição do empregado limitada a cerca de R$ 988/mês.</p></article>
     <article class="kpi"><small>ICMS interno</small><b>17% a 23%</b><p>Alíquota geral varia conforme o estado.</p></article>
   </div>
 </div>
@@ -252,7 +252,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
             <option value="86.05" selected>Serviços — DAS de R$ 86,05</option>
             <option value="87.05">Comércio e serviços — DAS de R$ 87,05</option>
           </select>
-          <p class="hint">Composição: INSS de R$ 81,05 (5% do salário mínimo) + R$ 1 de ICMS e/ou R$ 5 de ISS.</p>
+          <p class="hint" id="meiHint">Composição: INSS de R$ 81,05 (5% do salário mínimo) + R$ 1 de ICMS e/ou R$ 5 de ISS.</p>
         </div>
         <div class="field">
           <label for="meiRevenue">Faturamento mensal médio <output id="meiRevenueOut"></output></label>
@@ -342,24 +342,49 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   </div>
 </div></section>
 
+<section id="comparador"><div class="wrap">
+  <div class="sec-head"><h2>Ano X vs hoje</h2>
+  <p>Escolha um ano passado e veja o que mudou até 2026 — nos impostos, no salário mínimo e no poder de compra do real, já descontada a inflação.</p></div>
+  <div class="panel">
+    <div class="sim-grid">
+      <div>
+        <div class="field"><label for="cmpYear">Comparar o ano de</label>
+          <select id="cmpYear"></select>
+          <p class="hint">De 2010 a 2025. Anos sem dado oficial em algum indicador aparecem como “sem dado”.</p></div>
+        <div class="field"><label for="cmpValue">Um valor em reais daquele ano</label>
+          <input id="cmpValue" type="number" min="0" step="10" value="100">
+          <p class="hint">Ex.: quanto valiam R$ 100 daquele ano em 2026, já com a inflação do período.</p></div>
+        <div class="callout"><p><strong>Nominal ou real?</strong> Nominal é o número que subiu no papel; real é o que sobra depois de descontar a inflação. Se o salário subiu 10% e os preços subiram 10%, o poder de compra ficou igual — o ganho real foi zero. Por isso esta seção corrige os valores pelo IPCA antes de comparar.</p></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <small id="cmpTitle">2015 vs 2026</small>
+        <div id="cmpRows" class="rows"></div>
+      </div>
+    </div>
+    <div class="callout blue" style="margin-top:18px"><p id="cmpPower"></p></div>
+    <div class="callout" style="margin-top:12px"><p id="cmpMinimo"></p></div>
+    <p class="hint" style="margin-top:14px">Fontes: Tesouro Nacional (carga tributária), IBGE — IPCA, Receita Federal (isenção do IR) e decretos do salário mínimo. O IPCA de 2026 é parcial, até outubro, e a carga tributária de 2026 ainda não foi divulgada — por isso esses dois pontos aparecem marcados, e não com número inventado.</p>
+  </div>
+</div></section>
+
 <section id="tabelas"><div class="wrap">
   <div class="sec-head"><h2>As tabelas de 2026</h2>
   <p>Os números que alimentam os simuladores acima, direto das fontes oficiais.</p></div>
   <div class="table-grid">
     <article class="panel">
       <h3>Imposto de Renda mensal</h3>
-      <table class="mini-table"><thead><tr><th>Base de cálculo</th><th>Alíquota</th><th>Deduzir</th></tr></thead><tbody>
+      <table class="mini-table"><thead><tr><th>Base de cálculo</th><th>Alíquota</th><th>Deduzir</th></tr></thead><tbody id="irpfTableBody">
         <tr><td>Até R$ 2.428,80</td><td><span class="pill">Isento</span></td><td>—</td></tr>
         <tr><td>R$ 2.428,81 a R$ 2.826,65</td><td>7,5%</td><td>R$ 182,16</td></tr>
         <tr><td>R$ 2.826,66 a R$ 3.751,05</td><td>15%</td><td>R$ 394,16</td></tr>
         <tr><td>R$ 3.751,06 a R$ 4.664,68</td><td>22,5%</td><td>R$ 675,49</td></tr>
         <tr><td>Acima de R$ 4.664,68</td><td>27,5%</td><td>R$ 908,73</td></tr>
       </tbody></table>
-      <div class="callout"><p><strong>Nova redução:</strong> rendimentos de até R$ 5.000 têm o imposto zerado. Entre R$ 5.000,01 e R$ 7.350, a redução é de R$ 978,62 − (0,133145 × rendimento).</p></div>
+      <div class="callout"><p id="irpfReducaoText"><strong>Nova redução:</strong> rendimentos de até R$ 5.000 têm o imposto zerado. Entre R$ 5.000,01 e R$ 7.350, a redução é de R$ 978,62 − (0,133145 × rendimento).</p></div>
     </article>
     <article class="panel">
       <h3>INSS do empregado</h3>
-      <table class="mini-table"><thead><tr><th>Salário de contribuição</th><th>Alíquota</th><th>Na faixa</th></tr></thead><tbody>
+      <table class="mini-table"><thead><tr><th>Salário de contribuição</th><th>Alíquota</th><th>Na faixa</th></tr></thead><tbody id="inssTableBody">
         <tr><td>Até R$ 1.621,00</td><td>7,5%</td><td>progressiva</td></tr>
         <tr><td>R$ 1.621,01 a R$ 2.902,84</td><td>9%</td><td>progressiva</td></tr>
         <tr><td>R$ 2.902,85 a R$ 4.354,27</td><td>12%</td><td>progressiva</td></tr>
@@ -389,7 +414,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 
 <footer class="sources"><div class="wrap">
   <h2 style="font-size:1.4rem;margin-bottom:12px">Fontes e conferência</h2>
-  <p><strong>Sobre a atualização:</strong> esta versão é uma fotografia das tabelas conferidas em <strong>9 de dezembro de 2026</strong> e não busca dados novos sozinha. A atualização automática entra na exportação para o GitHub, com uma rotina gratuita (GitHub Actions) conferindo as fontes oficiais e republicando a página quando algo mudar.</p>
+  <p id="dataStatus"><strong>Sobre a atualização:</strong> esta página lê os valores de <strong>data/tabelas-2026.json</strong> e, se a leitura falhar, usa os valores conferidos embutidos nela. Uma rotina diária gratuita (GitHub Actions) confere a página oficial da Receita Federal e, se os valores mudarem e passarem na validação, atualiza o arquivo de dados e esta página automaticamente.</p>
   <p>Simulações são estimativas para a parcela fixa da remuneração e não substituem a folha oficial nem orientação contábil. Antes de recolher qualquer tributo, confirme na fonte oficial:</p>
   <ul>
     <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" target="_blank" rel="noopener">Receita Federal — tabelas do IRPF 2026</a></li>
@@ -400,6 +425,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     <li><a href="https://www.serasa.com.br/limpa-nome-online/blog/o-que-acontece-se-nao-pagar-o-das-mei/" target="_blank" rel="noopener">DAS-MEI 2026 — valores por atividade</a></li>
     <li><a href="https://www.barbieriadvogados.com/tabela-icms-2026/" target="_blank" rel="noopener">ICMS 2026 — alíquotas internas por estado</a></li>
     <li><a href="https://www.barbieriadvogados.com/ibs-e-cbs/" target="_blank" rel="noopener">IBS e CBS — cronograma da reforma tributária</a></li>
+    <li>IBGE — IPCA: índice oficial de inflação (série histórica anual)</li>
   </ul>
 </div></footer>
 </main>
@@ -410,9 +436,203 @@ var PCT = function(v,d){ return v.toLocaleString('pt-BR',{minimumFractionDigits:
 function $(id){ return document.getElementById(id); }
 function num(id){ var v = parseFloat($(id).value); return isNaN(v)||v<0 ? 0 : v; }
 
+/* ---------- Dados: data/tabelas-2026.json + fallback embutido ----------
+   O site busca data/tabelas-2026.json em tempo de execução e re-renderiza
+   tabelas e simuladores a partir dele. Se a busca falhar ou o JSON vier
+   inválido, DATA continua sendo FALLBACK_DATA (valores de 2026 conferidos),
+   então o site nunca fica em branco nem quebra. O bloco FALLBACK_DATA é
+   atualizado automaticamente por scripts/update-tables.py junto com o JSON. */
+// BEGIN FALLBACK DATA -- atualizado automaticamente por scripts/update-tables.py
+var FALLBACK_DATA = {
+  "ano": 2026,
+  "ultima_verificacao": "2026-12-09",
+  "salario_minimo": 1621,
+  "salario_minimo_2025": 1518,
+  "irpf": {
+    "desconto_simplificado": 607.2,
+    "faixas": [
+      {"ate": 2428.8, "aliquota": 0, "de": null, "deduzir": 0},
+      {"ate": 2826.65, "aliquota": 7.5, "de": 2428.81, "deduzir": 182.16},
+      {"ate": 3751.05, "aliquota": 15, "de": 2826.66, "deduzir": 394.16},
+      {"ate": 4664.68, "aliquota": 22.5, "de": 3751.06, "deduzir": 675.49},
+      {"ate": null, "aliquota": 27.5, "de": 4664.69, "deduzir": 908.73}
+    ],
+    "reducao": {"base": 978.62, "coeficiente": 0.133145, "isencao_ate": 5000, "reducao_ate": 7350}
+  },
+  "inss": {
+    "desconto_maximo": 988.09,
+    "faixas": [
+      {"ate": 1621, "aliquota": 7.5, "de": null},
+      {"ate": 2902.84, "aliquota": 9, "de": 1621.01},
+      {"ate": 4354.27, "aliquota": 12, "de": 2902.85},
+      {"ate": 8475.55, "aliquota": 14, "de": 4354.28}
+    ],
+    "teto": 8475.55
+  },
+  "mei": {
+    "icms": 1,
+    "inss_base": 81.05,
+    "iss": 5,
+    "limite_anual": 81000,
+    "totais": [
+      {"atividade": "Comércio ou indústria", "total": 82.05},
+      {"atividade": "Prestação de serviços", "total": 86.05},
+      {"atividade": "Comércio e serviços", "total": 87.05}
+    ]
+  }
+};
+// END FALLBACK DATA
+var DATA = FALLBACK_DATA;
+
+/* Converte o formato de data/tabelas-2026.json para o formato interno acima. */
+function normalize(raw){
+  if(!raw || typeof raw !== 'object') throw new Error('JSON inválido');
+  var ir = raw.irpf_mensal_2026, inss = raw.inss_2026, mei = raw.mei_das_2026, sm = raw.salario_minimo;
+  if(!ir || !ir.faixas || !inss || !inss.faixas_empregado || !mei || !sm) throw new Error('JSON sem as seções esperadas');
+  var faixas = ir.faixas.map(function(f){
+    return {de: (f.base_de_calculo_de==null?null:+f.base_de_calculo_de),
+            ate: (f.base_de_calculo_ate==null?null:+f.base_de_calculo_ate),
+            aliquota: +f.aliquota_percentual, deduzir: +f.parcela_a_deduzir};
+  });
+  var red = ir.reducao_2026_lei_15270 && ir.reducao_2026_lei_15270.faixas;
+  if(!red || red.length < 2) throw new Error('JSON sem a redução da Lei 15.270');
+  var formula = (red[1] && red[1].reducao_formula) || '';
+  var mm = formula.match(/R\$\s*([\d.,]+)\s*-\s*\(([\d.,]+)\s*x/);
+  if(!mm) throw new Error('Fórmula da redução não reconhecida');
+  var brNum = function(s){ return parseFloat(String(s).replace(/\./g,'').replace(',','.')); };
+  var inssFaixas = inss.faixas_empregado.map(function(f){
+    return {de: (f.salario_de_contribuicao_de==null?null:+f.salario_de_contribuicao_de),
+            ate: +f.salario_de_contribuicao_ate, aliquota: +f.aliquota_percentual};
+  });
+  var inssBase = +mei.inss_5_porcento_salario_minimo;
+  var icms = +mei.icms, iss = +mei.iss;
+  var round2 = function(v){ return Math.round(v*100)/100; };
+  return {
+    ano: +raw.ano || 2026,
+    ultima_verificacao: raw.ultima_verificacao || null,
+    salario_minimo: +sm.valor_mensal,
+    salario_minimo_2025: +sm.valor_2025,
+    irpf: {
+      desconto_simplificado: +ir.desconto_simplificado_mensal,
+      faixas: faixas,
+      reducao: {isencao_ate: +red[0].rendimentos_tributaveis_ate,
+                reducao_ate: +red[1].rendimentos_tributaveis_ate,
+                base: brNum(mm[1]), coeficiente: brNum(mm[2])}
+    },
+    inss: {
+      teto: +inss.teto_salario_de_contribuicao,
+      desconto_maximo: +inss.desconto_maximo_mensal_empregado,
+      faixas: inssFaixas
+    },
+    mei: {
+      inss_base: inssBase, icms: icms, iss: iss,
+      limite_anual: +mei.limite_faturamento_anual,
+      totais: [
+        {atividade: 'Comércio ou indústria', total: round2(inssBase + icms)},
+        {atividade: 'Prestação de serviços', total: round2(inssBase + iss)},
+        {atividade: 'Comércio e serviços', total: round2(inssBase + icms + iss)}
+      ]
+    }
+  };
+}
+
+/* Validação no navegador: só aceita o JSON se ele passar nestas checagens. */
+function validateData(d){
+  if(!d || !isFinite(d.salario_minimo) || d.salario_minimo <= 0) return false;
+  if(!d.irpf || !d.irpf.faixas || d.irpf.faixas.length !== 5) return false;
+  var aliq = [0, 7.5, 15, 22.5, 27.5];
+  var prevAte = 0;
+  for(var i=0;i<5;i++){
+    var f = d.irpf.faixas[i];
+    if(f.aliquota !== aliq[i] || !isFinite(f.deduzir) || f.deduzir < 0) return false;
+    if(i<4 && (!isFinite(f.ate) || f.ate <= prevAte)) return false;
+    prevAte = f.ate || prevAte;
+  }
+  if(d.irpf.faixas[4].ate !== null) return false;
+  var r = d.irpf.reducao;
+  if(!r || !(r.isencao_ate > 0) || !(r.reducao_ate > r.isencao_ate) || !(r.base > 0) || !(r.coeficiente > 0 && r.coeficiente < 1)) return false;
+  if(!d.inss || !d.inss.faixas || d.inss.faixas.length !== 4) return false;
+  var ia = [7.5, 9, 12, 14], prev = 0;
+  for(var j=0;j<4;j++){
+    var g = d.inss.faixas[j];
+    if(g.aliquota !== ia[j] || !isFinite(g.ate) || g.ate <= prev) return false;
+    prev = g.ate;
+  }
+  if(Math.abs(d.inss.teto - d.inss.faixas[3].ate) > 0.01) return false;
+  if(!d.mei || !d.mei.totais || d.mei.totais.length !== 3) return false;
+  return true;
+}
+
+function fmtBRL(v){ return BRL.format(v); }
+function fmtInt(v){ return 'R$ ' + Number(v).toLocaleString('pt-BR',{maximumFractionDigits:0}); }
+function fmtLimite(de, ate){
+  if(de == null && ate == null) return '—';
+  if(de == null) return 'Até ' + fmtBRL(ate);
+  if(ate == null) return 'Acima de ' + fmtBRL(de - 0.01);
+  return fmtBRL(de) + ' a ' + fmtBRL(ate);
+}
+
+/* Re-renderiza tudo que depende dos dados: KPIs, tabelas, MEI e histórico. */
+var currentSeries = 'carga';
+function renderData(){
+  var sm = DATA.salario_minimo, sm25 = DATA.salario_minimo_2025;
+  var alta = sm25 > 0 ? (sm - sm25) / sm25 * 100 : 0;
+  $('kpiIr').textContent = 'Até ' + fmtInt(DATA.irpf.reducao.isencao_ate);
+  $('kpiIrSub').textContent = 'Isenção mensal em ' + DATA.ano + '; redução parcial até ' + fmtInt(DATA.irpf.reducao.reducao_ate) + '.';
+  $('kpiMinimo').textContent = fmtInt(sm);
+  $('kpiMinimoSub').textContent = 'Alta de ' + PCT(alta, 2) + ' sobre os ' + fmtInt(sm25) + ' de 2025.';
+  $('kpiTeto').textContent = fmtBRL(DATA.inss.teto);
+  $('kpiTetoSub').textContent = 'Contribuição do empregado limitada a cerca de ' + fmtBRL(Math.round(DATA.inss.desconto_maximo)) + '/mês.';
+  $('irpfTableBody').innerHTML = DATA.irpf.faixas.map(function(f){
+    var aliq = f.aliquota === 0 ? '<span class="pill">Isento</span>' : PCT(f.aliquota);
+    var ded = f.aliquota === 0 ? '—' : fmtBRL(f.deduzir);
+    return '<tr><td>' + fmtLimite(f.de, f.ate) + '</td><td>' + aliq + '</td><td>' + ded + '</td></tr>';
+  }).join('');
+  $('irpfReducaoText').innerHTML = '<strong>Nova redução:</strong> rendimentos de até ' + fmtInt(DATA.irpf.reducao.isencao_ate) +
+    ' têm o imposto zerado. Entre ' + fmtBRL(DATA.irpf.reducao.isencao_ate + 0.01) + ' e ' + fmtInt(DATA.irpf.reducao.reducao_ate) +
+    ', a redução é de ' + fmtBRL(DATA.irpf.reducao.base) + ' − (' + String(DATA.irpf.reducao.coeficiente).replace('.', ',') + ' × rendimento).';
+  $('inssTableBody').innerHTML = DATA.inss.faixas.map(function(f){
+    return '<tr><td>' + fmtLimite(f.de, f.ate) + '</td><td>' + PCT(f.aliquota) + '</td><td>progressiva</td></tr>';
+  }).join('');
+  var sel = $('meiType'), keep = sel.value;
+  sel.innerHTML = '';
+  DATA.mei.totais.forEach(function(t){
+    var o = document.createElement('option');
+    o.value = String(t.total);
+    o.textContent = t.atividade + ' — DAS de ' + fmtBRL(t.total);
+    sel.appendChild(o);
+  });
+  var match = Array.prototype.slice.call(sel.options).some(function(o){ return o.value === keep; });
+  sel.value = match ? keep : String(DATA.mei.totais[1].total);
+  $('meiHint').textContent = 'Composição: INSS de ' + fmtBRL(DATA.mei.inss_base) + ' (5% do salário mínimo) + ' +
+    fmtInt(DATA.mei.icms) + ' de ICMS e/ou ' + fmtInt(DATA.mei.iss) + ' de ISS.';
+  SERIES.minimo.data[SERIES.minimo.data.length - 1][1] = DATA.salario_minimo;
+  SERIES.ir.data[SERIES.ir.data.length - 1][1] = DATA.irpf.reducao.isencao_ate;
+  chart(currentSeries);
+  salary(); mei();
+  var st = $('dataStatus');
+  if(st) st.textContent = 'Fonte dos valores desta página: data/tabelas-2026.json' +
+    (DATA.ultima_verificacao ? ' · última verificação ' + DATA.ultima_verificacao : '') +
+    '. Se a leitura do arquivo falhar, a página usa os valores conferidos embutidos nela mesma.';
+}
+
+/* Busca o JSON; em qualquer falha, mantém o fallback e segue normalmente. */
+function loadTables(){
+  renderData();
+  try{
+    fetch('data/tabelas-2026.json').then(function(resp){
+      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.json();
+    }).then(function(raw){
+      var d = normalize(raw);
+      if(validateData(d)){ DATA = d; renderData(); }
+    }).catch(function(){ /* mantém o fallback */ });
+  }catch(e){ /* mantém o fallback */ }
+}
+
 /* ---------- Salário ---------- */
-var INSS_2026 = [[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]];
 var INSS_2025 = [[1518,.075],[2793.88,.09],[4190.83,.12],[8157.41,.14]];
+function inssBrackets(){ return DATA.inss.faixas.map(function(f){ return [f.ate, f.aliquota/100]; }); }
 function inssCalc(gross,brackets){
   var total=0, prev=0;
   for(var i=0;i<brackets.length;i++){
@@ -423,26 +643,29 @@ function inssCalc(gross,brackets){
   return total;
 }
 function irTable(base){
-  if(base<=2428.80) return 0;
-  if(base<=2826.65) return base*.075-182.16;
-  if(base<=3751.05) return base*.15-394.16;
-  if(base<=4664.68) return base*.225-675.49;
-  return base*.275-908.73;
+  var fs = DATA.irpf.faixas;
+  for(var i=0;i<fs.length;i++){
+    if(fs[i].ate === null || base <= fs[i].ate){
+      return Math.max(0, base * fs[i].aliquota/100 - fs[i].deduzir);
+    }
+  }
+  return 0;
 }
 function irCalc(gross,inss,deps,withReduction){
   var legal = inss + deps*189.59;
-  var deduction = Math.max(legal,607.20);
+  var deduction = Math.max(legal, DATA.irpf.desconto_simplificado);
   var tax = Math.max(0, irTable(Math.max(0,gross-deduction)));
   if(withReduction){
-    if(gross<=5000) tax = 0;
-    else if(gross<=7350) tax = Math.max(0, tax - Math.max(0,978.62-0.133145*gross));
+    var r = DATA.irpf.reducao;
+    if(gross<=r.isencao_ate) tax = 0;
+    else if(gross<=r.reducao_ate) tax = Math.max(0, tax - Math.max(0, r.base - r.coeficiente*gross));
   }
   return tax;
 }
 function salary(){
   var gross = num('grossInput'), deps = parseInt($('dependents').value,10), other = num('otherInput');
   $('grossOut').textContent = BRL.format(gross);
-  var inss = inssCalc(gross,INSS_2026);
+  var inss = inssCalc(gross,inssBrackets());
   var ir = irCalc(gross,inss,deps,true);
   var net = Math.max(0,gross-inss-ir-other);
   var inss25 = inssCalc(gross,INSS_2025);
@@ -458,10 +681,10 @@ function salary(){
   $('diffValue').textContent = (diff>=0?'+ ':'− ') + BRL.format(Math.abs(diff)) + '/mês';
   var parts = [[net,'segNet'],[inss,'segInss'],[ir,'segIr'],[other,'segOther']];
   parts.forEach(function(p){ $(p[1]).style.width = gross>0 ? (p[0]/gross*100)+'%' : '0%'; });
-  var msg;
-  if(gross<=5000) msg = '<strong>Isento de Imposto de Renda.</strong> Em 2026, rendimentos de até R$ 5.000 têm o IR zerado pela Lei nº 15.270/2025. O desconto que resta é o INSS.';
-  else if(gross<=7350) msg = '<strong>Redução parcial do IR.</strong> Você está na faixa de transição: quanto mais perto de R$ 7.350, menor o desconto no imposto.';
-  else msg = '<strong>Sem a nova redução.</strong> Acima de R$ 7.350 vale a tabela progressiva cheia, com alíquota marginal de até 27,5% sobre a base.';
+  var r = DATA.irpf.reducao, msg;
+  if(gross<=r.isencao_ate) msg = '<strong>Isento de Imposto de Renda.</strong> Em ' + DATA.ano + ', rendimentos de até ' + BRL.format(r.isencao_ate) + ' têm o IR zerado pela Lei nº 15.270/2025. O desconto que resta é o INSS.';
+  else if(gross<=r.reducao_ate) msg = '<strong>Redução parcial do IR.</strong> Você está na faixa de transição: quanto mais perto de ' + BRL.format(r.reducao_ate) + ', menor o desconto no imposto.';
+  else msg = '<strong>Sem a nova redução.</strong> Acima de ' + BRL.format(r.reducao_ate) + ' vale a tabela progressiva cheia, com alíquota marginal de até 27,5% sobre a base.';
   $('salaryCallout').innerHTML = '<p>'+msg+'</p>';
 }
 $('grossRange').addEventListener('input',function(){ $('grossInput').value=this.value; salary(); });
@@ -485,12 +708,12 @@ function mei(){
   $('meiYear').textContent=BRL.format(das*12);
   var annual=rev*12;
   $('meiAnnual').textContent=BRL.format(annual);
-  var pctLimit=Math.min(100,annual/81000*100);
+  var pctLimit=Math.min(100,annual/DATA.mei.limite_anual*100);
   $('meiProgress').style.width=pctLimit+'%';
-  $('meiProgress').style.background=annual>81000?'var(--red)':'var(--green2)';
-  $('meiLimitText').textContent=annual>81000
-    ? 'Atenção: a projeção passa do limite de R$ 81.000/ano. Nesse ritmo, o MEI seria desenquadrado.'
-    : 'Você usaria '+PCT(pctLimit,0)+' do limite anual de R$ 81.000 do MEI.';
+  $('meiProgress').style.background=annual>DATA.mei.limite_anual?'var(--red)':'var(--green2)';
+  $('meiLimitText').textContent=annual>DATA.mei.limite_anual
+    ? 'Atenção: a projeção passa do limite de ' + BRL.format(DATA.mei.limite_anual) + '/ano. Nesse ritmo, o MEI seria desenquadrado.'
+    : 'Você usaria '+PCT(pctLimit,0)+' do limite anual de ' + BRL.format(DATA.mei.limite_anual) + ' do MEI.';
 }
 $('meiType').addEventListener('change',mei);
 $('meiRevenue').addEventListener('input',mei);
@@ -557,6 +780,7 @@ var SERIES={
     note:'<strong>O salto de 2026 é a maior mudança em décadas:</strong> a faixa de isenção da tabela foi de R$ 1.903,98 (congelada até 2023) para R$ 2.428,80 — e a nova redução zera o imposto de quem ganha até R$ 5.000.'}
 };
 function chart(key){
+  currentSeries = key;
   var s=SERIES[key], max=Math.max.apply(null,s.data.map(function(d){return d[1]}));
   $('chart').innerHTML=s.data.map(function(d){
     var w=((d[1]-s.min)/(max-s.min)*100).toFixed(1);
@@ -571,7 +795,155 @@ document.querySelectorAll('.hist-tab').forEach(function(b){
   b.addEventListener('click',function(){chart(b.dataset.series)});
 });
 
-salary(); mei(); simples(); icms(); chart('carga');
+
+/* ---------- Ano X vs hoje ---------- */
+// BEGIN HIST FALLBACK -- dados de data/historico.json embutidos como fallback
+var HIST_FALLBACK = {
+  "anoRef": 2026,
+  "carga": {"2010": 30.3, "2015": 29.7, "2016": 29.8, "2017": 29.9, "2018": 30.4, "2019": 30.4, "2020": 29.2, "2021": 30.9, "2022": 31.2, "2023": 30.3, "2024": 32.2, "2025": 32.4, "2026": null},
+  "isencao": {"2015": 1903.98, "2016": 1903.98, "2017": 1903.98, "2018": 1903.98, "2019": 1903.98, "2020": 1903.98, "2021": 1903.98, "2022": 1903.98, "2023": 2112, "2024": 2259.2, "2025": 2428.8, "2026": 5000},
+  "minimo": {"2015": 788, "2016": 880, "2017": 937, "2018": 954, "2019": 998, "2020": 1045, "2021": 1100, "2022": 1212, "2023": 1320, "2024": 1412, "2025": 1518, "2026": 1621},
+  "ipca": {"2015": 10.67, "2016": 6.29, "2017": 2.95, "2018": 3.75, "2019": 4.31, "2020": 4.52, "2021": 10.06, "2022": 5.78, "2023": 4.62, "2024": 4.83, "2025": 4.26, "2026": 4.1},
+  "ipcaParcial": true,
+  "carga2026": "ainda não divulgada"
+};
+// END HIST FALLBACK
+var HIST = HIST_FALLBACK;
+
+function normalizeHist(raw){
+  if(!raw || typeof raw !== 'object') throw new Error('histórico inválido');
+  var get = function(k){
+    var o = raw[k];
+    if(!o || typeof o !== 'object') throw new Error('sem ' + k);
+    var out = {};
+    for(var y in o){ out[y] = (o[y] == null ? null : +o[y]); }
+    return out;
+  };
+  return {
+    anoRef: +raw.ano_referencia || 2026,
+    carga: get('carga_tributaria_pct_pib'),
+    isencao: get('isencao_ir_mensal'),
+    minimo: get('salario_minimo'),
+    ipca: get('ipca_anual_pct'),
+    ipcaParcial: !!raw.ipca_2026_parcial,
+    carga2026: raw.carga_2026_status || 'ainda não divulgada'
+  };
+}
+function validateHist(h){
+  if(!h) return false;
+  if(h.carga['2025'] !== 32.4 || h.carga['2024'] !== 32.2) return false;
+  if(h.ipca['2015'] !== 10.67 || h.ipca['2021'] !== 10.06) return false;
+  if(h.minimo['2026'] !== 1621 || h.minimo['2015'] !== 788) return false;
+  if(h.isencao['2026'] !== 5000 || h.isencao['2015'] !== 1903.98) return false;
+  var y, v;
+  for(y in h.carga){ v = h.carga[y]; if(v != null && (v < 20 || v > 40)) return false; }
+  for(y in h.ipca){ v = h.ipca[y]; if(v != null && (v < -5 || v > 20)) return false; }
+  for(y in h.minimo){ v = h.minimo[y]; if(v != null && (v < 100 || v > 5000)) return false; }
+  return true;
+}
+
+/* IPCA acumulado do ano a até o ano b (inclusive), multiplicando (1+IPCA).
+   Retorna null se faltar o IPCA de algum ano do intervalo. */
+function ipcaFactorRange(a, b){
+  var f = 1;
+  for(var y = a; y <= b; y++){
+    var v = HIST.ipca[String(y)];
+    if(v == null || !isFinite(v)) return null;
+    f *= (1 + v / 100);
+  }
+  return f;
+}
+function fmtPP(v){
+  return (v >= 0 ? '+ ' : '− ') + Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' p.p.';
+}
+function fmtVarPct(v){
+  return (v >= 0 ? '+ ' : '− ') + PCT(Math.abs(v));
+}
+function cmpRow(label, vX, v26, variation){
+  var v;
+  if(variation == null){
+    v = 'sem dado para comparar';
+  } else if(variation.pp != null){
+    v = fmtPP(variation.pp) + ' (' + fmtVarPct(variation.pct) + ')';
+  } else {
+    v = fmtVarPct(variation.pct);
+    if(variation.diff != null) v += ' · ' + (variation.diff >= 0 ? '+ ' : '− ') + fmtBRL(Math.abs(variation.diff));
+  }
+  return '<div class="row"><span>' + label + '<br>' + (vX == null ? 'sem dado' : vX) + ' → ' + v26 +
+    '</span><b>' + v + '</b></div>';
+}
+function renderCompare(){
+  var year = parseInt($('cmpYear').value, 10), val = num('cmpValue');
+  $('cmpTitle').textContent = year + ' vs 2026';
+  var rows = [];
+  var cX = HIST.carga[String(year)], c26 = HIST.carga['2026'];
+  rows.push(cmpRow('Carga tributária (% do PIB)',
+    cX == null ? null : PCT(cX, 1),
+    c26 == null ? HIST.carga2026 : PCT(c26, 1),
+    (cX == null || c26 == null) ? null : {pp: c26 - cX, pct: (c26 / cX - 1) * 100}));
+  var iX = HIST.isencao[String(year)], i26 = HIST.isencao['2026'];
+  rows.push(cmpRow('Isenção mensal do IR',
+    iX == null ? null : fmtBRL(iX), fmtBRL(i26),
+    iX == null ? null : {pct: (i26 / iX - 1) * 100, diff: i26 - iX}));
+  var mX = HIST.minimo[String(year)], m26 = HIST.minimo['2026'];
+  rows.push(cmpRow('Salário mínimo',
+    mX == null ? null : fmtBRL(mX), fmtBRL(m26),
+    mX == null ? null : {pct: (m26 / mX - 1) * 100, diff: m26 - mX}));
+  var pX = HIST.ipca[String(year)];
+  rows.push(cmpRow('IPCA no ano',
+    pX == null ? null : PCT(pX, 2) + ' no ano',
+    PCT(HIST.ipca['2026'], 2) + ' em 2026 (parcial, até outubro)', null));
+  $('cmpRows').innerHTML = rows.join('');
+  var f = ipcaFactorRange(year, 2026);
+  if(f == null){
+    $('cmpPower').innerHTML = '<strong>Sem dado de IPCA para todo o período.</strong> Faltam anos no intervalo escolhido, então não dá para corrigir o valor pela inflação sem inventar número.';
+  } else {
+    var equiv = val * f, perda = (1 - 1 / f) * 100;
+    $('cmpPower').innerHTML = '<strong>' + fmtBRL(val) + ' em ' + year + ' equivalem a ' + fmtBRL(equiv) +
+      ' em 2026.</strong> Nesse período, o real perdeu ' + PCT(perda) + ' do poder de compra ' +
+      '(IPCA acumulado de ' + PCT((f - 1) * 100) + '; o IPCA de 2026 é parcial, até outubro).';
+  }
+  if(mX == null || f == null){
+    $('cmpMinimo').innerHTML = 'Sem dado suficiente para corrigir o salário mínimo desse ano.';
+  } else {
+    var corr = mX * f, ganho = (m26 / corr - 1) * 100;
+    var txt = 'O salário mínimo de ' + year + ' (' + fmtBRL(mX) + ') corrigido pela inflação vale ' +
+      fmtBRL(corr) + ' em 2026. O mínimo atual (' + fmtBRL(m26) + ') está ' +
+      fmtBRL(Math.abs(m26 - corr)) + (m26 >= corr ? ' acima' : ' abaixo') + ' disso: ' +
+      (ganho >= 0 ? 'ganho' : 'perda') + ' real de ' + PCT(Math.abs(ganho)) + '.';
+    var fFreeze = ipcaFactorRange(2015, 2022);
+    if(fFreeze != null){
+      var corrFreeze = 1903.98 * fFreeze, perdaFreeze = (1 - 1903.98 / corrFreeze) * 100;
+      txt += ' Já a isenção do IR ficou congelada em R$ 1.903,98 de 2015 a 2022: corrigida até 2022, ela valeria ' +
+        fmtBRL(corrFreeze) + ' — ou seja, perdeu ' + PCT(perdaFreeze) + ' do poder de compra nesse período, antes das correções de 2023 em diante.';
+    }
+    $('cmpMinimo').innerHTML = txt;
+  }
+}
+function loadHistorico(){
+  var sel = $('cmpYear');
+  for(var y = 2025; y >= 2010; y--){
+    var o = document.createElement('option');
+    o.value = String(y); o.textContent = String(y);
+    if(y === 2015) o.selected = true;
+    sel.appendChild(o);
+  }
+  renderCompare();
+  $('cmpYear').addEventListener('change', renderCompare);
+  $('cmpValue').addEventListener('input', renderCompare);
+  try{
+    fetch('data/historico.json').then(function(resp){
+      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.json();
+    }).then(function(raw){
+      var h = normalizeHist(raw);
+      if(validateHist(h)){ HIST = h; renderCompare(); }
+    }).catch(function(){ /* mantém o fallback */ });
+  }catch(e){ /* mantém o fallback */ }
+}
+
+loadTables(); loadHistorico(); simples(); icms(); chart('carga');
+
 </script>
 </body>
 </html>
