@@ -1,1 +1,225 @@
-{"ano": 2026, "aviso": "Valores de referência e estimativas a partir de fontes oficiais. Não substituem o cálculo oficial (PGDAS-D, programa da Receita Federal) nem consultoria tributária ou contábil.", "fontes": ["Receita Federal — Tabelas de tributação 2026: https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026", "INSS — Tabela de contribuição mensal 2026 (Portaria Interministerial MPS/MF nº 13, de 09/01/2026): https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/tabela-de-contribuicao-mensal", "Lei Complementar nº 123/2006 (Simples Nacional) e Lei nº 15.270/2025 (redução do IRPF 2026)", "Decreto nº 12.797/2025 (salário mínimo 2026)"], "inss_2026": {"base_legal": "Portaria Interministerial MPS/MF nº 13, de 09/01/2026", "contribuinte_individual_e_facultativo": [{"aliquota_percentual": 5.0, "base": 1621.0, "plano": "MEI e facultativo de baixa renda", "valor_mensal": 81.05}, {"aliquota_percentual": 11.0, "base": 1621.0, "plano": "Plano simplificado", "valor_mensal": 178.31}, {"aliquota_percentual": 20.0, "base_ate": 8475.55, "base_de": 1621.0, "plano": "Plano normal", "valor_mensal_ate": 1695.11, "valor_mensal_de": 324.2}], "desconto_maximo_mensal_empregado": 988.09, "faixas_empregado": [{"aliquota_percentual": 7.5, "parcela_a_deduzir": 0.0, "salario_de_contribuicao_ate": 1621.0}, {"aliquota_percentual": 9.0, "parcela_a_deduzir": 24.32, "salario_de_contribuicao_ate": 2902.84, "salario_de_contribuicao_de": 1621.01}, {"aliquota_percentual": 12.0, "parcela_a_deduzir": 111.4, "salario_de_contribuicao_ate": 4354.27, "salario_de_contribuicao_de": 2902.85}, {"aliquota_percentual": 14.0, "parcela_a_deduzir": 198.49, "salario_de_contribuicao_ate": 8475.55, "salario_de_contribuicao_de": 4354.28}], "observacao": "Alíquotas progressivas para empregado, empregado doméstico e trabalhador avulso. Cada alíquota incide apenas sobre a parte do salário dentro da faixa, até o teto.", "teto_2025": 8157.41, "teto_salario_de_contribuicao": 8475.55}, "irpf_mensal_2026": {"desconto_simplificado_mensal": 607.2, "faixas": [{"aliquota_percentual": 0, "base_de_calculo_ate": 2428.8, "parcela_a_deduzir": 0.0}, {"aliquota_percentual": 7.5, "base_de_calculo_ate": 2826.65, "base_de_calculo_de": 2428.81, "parcela_a_deduzir": 182.16}, {"aliquota_percentual": 15.0, "base_de_calculo_ate": 3751.05, "base_de_calculo_de": 2826.66, "parcela_a_deduzir": 394.16}, {"aliquota_percentual": 22.5, "base_de_calculo_ate": 4664.68, "base_de_calculo_de": 3751.06, "parcela_a_deduzir": 675.49}, {"aliquota_percentual": 27.5, "base_de_calculo_de": 4664.69, "parcela_a_deduzir": 908.73}], "observacao": "Tabela progressiva mensal de incidência do IRRF, vigente desde maio/2025 (Lei nº 15.191/2025) e mantida em 2026. A alíquota incide apenas sobre a parte da base dentro de cada faixa.", "reducao_2026_lei_15270": {"descricao": "Redução do imposto mensal a partir de 01/01/2026 (Lei nº 15.270/2025). Na prática, quem recebe até R$ 5.000 não tem IR retido na folha.", "faixas": [{"reducao": "até R$ 312,89, de modo que o imposto devido seja zero", "rendimentos_tributaveis_ate": 5000.0}, {"reducao_formula": "R$ 978,62 - (0,133145 x rendimentos tributáveis sujeitos à incidência mensal)", "rendimentos_tributaveis_ate": 7350.0, "rendimentos_tributaveis_de": 5000.01}, {"reducao": "nenhuma — vale a tabela progressiva acima", "rendimentos_tributaveis_de": 7350.01}]}, "tabela_anual_exercicio_2027_ano_calendario_2026": {"faixas": [{"aliquota_percentual": 0, "base_de_calculo_ate": 29145.6, "parcela_a_deduzir": 0.0}, {"aliquota_percentual": 7.5, "base_de_calculo_ate": 33919.8, "base_de_calculo_de": 29145.61, "parcela_a_deduzir": 2185.92}, {"aliquota_percentual": 15.0, "base_de_calculo_ate": 45012.6, "base_de_calculo_de": 33919.81, "parcela_a_deduzir": 4729.91}, {"aliquota_percentual": 22.5, "base_de_calculo_ate": 55976.16, "base_de_calculo_de": 45012.61, "parcela_a_deduzir": 8105.85}, {"aliquota_percentual": 27.5, "base_de_calculo_de": 55976.17, "parcela_a_deduzir": 10904.66}]}}, "mei_das_2026": {"icms": 1.0, "inss_5_porcento_salario_minimo": 81.05, "iss": 5.0, "limite_faturamento_anual": 81000.0, "mei_caminhoneiro": {"inss_12_porcento_salario_minimo": 194.52, "total_mensal_ate": 200.52, "total_mensal_de": 195.52}, "observacao": "DAS-MEI mensal: 5% do salário mínimo para o INSS, mais R$ 1,00 de ICMS (comércio/indústria) e/ou R$ 5,00 de ISS (serviços). Vencimento no dia 20 de cada mês.", "totais_mensais": [{"atividade": "Comércio e indústria", "total": 82.05}, {"atividade": "Prestação de serviços", "total": 86.05}, {"atividade": "Comércio e serviços", "total": 87.05}]}, "salario_minimo": {"base_legal": "Decreto nº 12.797, de 23/12/2025", "valor_2025": 1518.0, "valor_mensal": 1621.0, "vigencia": "2026-01-01"}, "simples_nacional": {"anexos": [{"aliquota_nominal_ate_percentual": 19.0, "aliquota_nominal_de_percentual": 4.0, "anexo": "I", "atividade": "Comércio"}, {"aliquota_nominal_ate_percentual": 30.0, "aliquota_nominal_de_percentual": 4.5, "anexo": "II", "atividade": "Indústria"}, {"aliquota_nominal_ate_percentual": 33.0, "aliquota_nominal_de_percentual": 6.0, "anexo": "III", "atividade": "Serviços (locação de bens móveis, agências de viagens, academias, etc.)"}, {"aliquota_nominal_ate_percentual": 33.0, "aliquota_nominal_de_percentual": 4.5, "anexo": "IV", "atividade": "Serviços (construção, limpeza, vigilância, advocacia, etc.)"}, {"aliquota_nominal_ate_percentual": 30.5, "aliquota_nominal_de_percentual": 15.5, "anexo": "V", "atividade": "Serviços (auditoria, jornalismo, tecnologia, etc.)"}], "base_legal": "Lei Complementar nº 123/2006", "fator_r": "Empresas de serviços: se a folha de salários dos últimos 12 meses for igual ou maior que 28% da receita bruta, tributam pelo Anexo III; abaixo disso, pelo Anexo V.", "observacao": "Resumo dos Anexos I a V da Lei Complementar nº 123/2006. A alíquota efetiva do mês é (RBT12 x alíquota nominal - parcela a deduzir) / RBT12, aplicada sobre a receita do mês. O DAS não é a alíquota nominal: quase sempre é menor que ela.", "teto_rbt12": 4800000.0}, "ultima_verificacao": "2026-12-10"}
+{
+  "ano": 2026,
+  "aviso": "Valores de referência e estimativas a partir de fontes oficiais. Não substituem o cálculo oficial (PGDAS-D, programa da Receita Federal) nem consultoria tributária ou contábil.",
+  "fontes": [
+    "Receita Federal — Tabelas de tributação 2026: https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+    "INSS — Tabela de contribuição mensal 2026 (Portaria Interministerial MPS/MF nº 13, de 09/01/2026): https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/tabela-de-contribuicao-mensal",
+    "Lei Complementar nº 123/2006 (Simples Nacional) e Lei nº 15.270/2025 (redução do IRPF 2026)",
+    "Decreto nº 12.797/2025 (salário mínimo 2026)"
+  ],
+  "inss_2026": {
+    "base_legal": "Portaria Interministerial MPS/MF nº 13, de 09/01/2026",
+    "contribuinte_individual_e_facultativo": [
+      {
+        "aliquota_percentual": 5.0,
+        "base": 1621.0,
+        "plano": "MEI e facultativo de baixa renda",
+        "valor_mensal": 81.05
+      },
+      {
+        "aliquota_percentual": 11.0,
+        "base": 1621.0,
+        "plano": "Plano simplificado",
+        "valor_mensal": 178.31
+      },
+      {
+        "aliquota_percentual": 20.0,
+        "base_ate": 8475.55,
+        "base_de": 1621.0,
+        "plano": "Plano normal",
+        "valor_mensal_ate": 1695.11,
+        "valor_mensal_de": 324.2
+      }
+    ],
+    "desconto_maximo_mensal_empregado": 988.09,
+    "faixas_empregado": [
+      {
+        "aliquota_percentual": 7.5,
+        "parcela_a_deduzir": 0.0,
+        "salario_de_contribuicao_ate": 1621.0
+      },
+      {
+        "aliquota_percentual": 9.0,
+        "parcela_a_deduzir": 24.32,
+        "salario_de_contribuicao_ate": 2902.84,
+        "salario_de_contribuicao_de": 1621.01
+      },
+      {
+        "aliquota_percentual": 12.0,
+        "parcela_a_deduzir": 111.4,
+        "salario_de_contribuicao_ate": 4354.27,
+        "salario_de_contribuicao_de": 2902.85
+      },
+      {
+        "aliquota_percentual": 14.0,
+        "parcela_a_deduzir": 198.49,
+        "salario_de_contribuicao_ate": 8475.55,
+        "salario_de_contribuicao_de": 4354.28
+      }
+    ],
+    "observacao": "Alíquotas progressivas para empregado, empregado doméstico e trabalhador avulso. Cada alíquota incide apenas sobre a parte do salário dentro da faixa, até o teto.",
+    "teto_2025": 8157.41,
+    "teto_salario_de_contribuicao": 8475.55
+  },
+  "irpf_mensal_2026": {
+    "desconto_simplificado_mensal": 607.2,
+    "faixas": [
+      {
+        "aliquota_percentual": 0,
+        "base_de_calculo_ate": 2428.8,
+        "parcela_a_deduzir": 0.0
+      },
+      {
+        "aliquota_percentual": 7.5,
+        "base_de_calculo_ate": 2826.65,
+        "base_de_calculo_de": 2428.81,
+        "parcela_a_deduzir": 182.16
+      },
+      {
+        "aliquota_percentual": 15.0,
+        "base_de_calculo_ate": 3751.05,
+        "base_de_calculo_de": 2826.66,
+        "parcela_a_deduzir": 394.16
+      },
+      {
+        "aliquota_percentual": 22.5,
+        "base_de_calculo_ate": 4664.68,
+        "base_de_calculo_de": 3751.06,
+        "parcela_a_deduzir": 675.49
+      },
+      {
+        "aliquota_percentual": 27.5,
+        "base_de_calculo_de": 4664.69,
+        "parcela_a_deduzir": 908.73
+      }
+    ],
+    "observacao": "Tabela progressiva mensal de incidência do IRRF, vigente desde maio/2025 (Lei nº 15.191/2025) e mantida em 2026. A alíquota incide apenas sobre a parte da base dentro de cada faixa.",
+    "reducao_2026_lei_15270": {
+      "descricao": "Redução do imposto mensal a partir de 01/01/2026 (Lei nº 15.270/2025). Na prática, quem recebe até R$ 5.000 não tem IR retido na folha.",
+      "faixas": [
+        {
+          "reducao": "até R$ 312,89, de modo que o imposto devido seja zero",
+          "rendimentos_tributaveis_ate": 5000.0
+        },
+        {
+          "reducao_formula": "R$ 978,62 - (0,133145 x rendimentos tributáveis sujeitos à incidência mensal)",
+          "rendimentos_tributaveis_ate": 7350.0,
+          "rendimentos_tributaveis_de": 5000.01
+        },
+        {
+          "reducao": "nenhuma — vale a tabela progressiva acima",
+          "rendimentos_tributaveis_de": 7350.01
+        }
+      ]
+    },
+    "tabela_anual_exercicio_2027_ano_calendario_2026": {
+      "faixas": [
+        {
+          "aliquota_percentual": 0,
+          "base_de_calculo_ate": 29145.6,
+          "parcela_a_deduzir": 0.0
+        },
+        {
+          "aliquota_percentual": 7.5,
+          "base_de_calculo_ate": 33919.8,
+          "base_de_calculo_de": 29145.61,
+          "parcela_a_deduzir": 2185.92
+        },
+        {
+          "aliquota_percentual": 15.0,
+          "base_de_calculo_ate": 45012.6,
+          "base_de_calculo_de": 33919.81,
+          "parcela_a_deduzir": 4729.91
+        },
+        {
+          "aliquota_percentual": 22.5,
+          "base_de_calculo_ate": 55976.16,
+          "base_de_calculo_de": 45012.61,
+          "parcela_a_deduzir": 8105.85
+        },
+        {
+          "aliquota_percentual": 27.5,
+          "base_de_calculo_de": 55976.17,
+          "parcela_a_deduzir": 10904.66
+        }
+      ]
+    }
+  },
+  "mei_das_2026": {
+    "icms": 1.0,
+    "inss_5_porcento_salario_minimo": 81.05,
+    "iss": 5.0,
+    "limite_faturamento_anual": 81000.0,
+    "mei_caminhoneiro": {
+      "inss_12_porcento_salario_minimo": 194.52,
+      "totais_mensais": {
+        "intermunicipal_interestadual": 195.52,
+        "municipal": 199.52,
+        "produtos_perigosos_mudancas": 200.52
+      },
+      "total_mensal_de": 195.52,
+      "total_mensal_ate": 200.52,
+      "limite_faturamento_anual": 251600.0
+    },
+    "observacao": "DAS-MEI mensal: 5% do salário mínimo para o INSS, mais R$ 1,00 de ICMS (comércio/indústria) e/ou R$ 5,00 de ISS (serviços). Vencimento no dia 20 de cada mês.",
+    "totais_mensais": [
+      {
+        "atividade": "Comércio e indústria",
+        "total": 82.05
+      },
+      {
+        "atividade": "Prestação de serviços",
+        "total": 86.05
+      },
+      {
+        "atividade": "Comércio e serviços",
+        "total": 87.05
+      }
+    ]
+  },
+  "salario_minimo": {
+    "base_legal": "Decreto nº 12.797, de 23/12/2025",
+    "valor_2025": 1518.0,
+    "valor_mensal": 1621.0,
+    "vigencia": "2026-01-01"
+  },
+  "simples_nacional": {
+    "anexos": [
+      {
+        "aliquota_nominal_ate_percentual": 19.0,
+        "aliquota_nominal_de_percentual": 4.0,
+        "anexo": "I",
+        "atividade": "Comércio"
+      },
+      {
+        "aliquota_nominal_ate_percentual": 30.0,
+        "aliquota_nominal_de_percentual": 4.5,
+        "anexo": "II",
+        "atividade": "Indústria"
+      },
+      {
+        "aliquota_nominal_ate_percentual": 33.0,
+        "aliquota_nominal_de_percentual": 6.0,
+        "anexo": "III",
+        "atividade": "Serviços (locação de bens móveis, agências de viagens, academias, etc.)"
+      },
+      {
+        "aliquota_nominal_ate_percentual": 33.0,
+        "aliquota_nominal_de_percentual": 4.5,
+        "anexo": "IV",
+        "atividade": "Serviços (construção, limpeza, vigilância, advocacia, etc.)"
+      },
+      {
+        "aliquota_nominal_ate_percentual": 30.5,
+        "aliquota_nominal_de_percentual": 15.5,
+        "anexo": "V",
+        "atividade": "Serviços (auditoria, jornalismo, tecnologia, etc.)"
+      }
+    ],
+    "base_legal": "Lei Complementar nº 123/2006",
+    "fator_r": "Empresas de serviços: se a folha de salários dos últimos 12 meses for igual ou maior que 28% da receita bruta, tributam pelo Anexo III; abaixo disso, pelo Anexo V.",
+    "observacao": "Resumo dos Anexos I a V da Lei Complementar nº 123/2006. A alíquota efetiva do mês é (RBT12 x alíquota nominal - parcela a deduzir) / RBT12, aplicada sobre a receita do mês. O DAS não é a alíquota nominal: quase sempre é menor que ela.",
+    "teto_rbt12": 4800000.0
+  },
+  "ultima_verificacao": "2026-12-10"
+}
