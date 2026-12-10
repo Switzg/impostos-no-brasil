@@ -162,7 +162,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 <div class="wrap hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><i class="dot"></i> Tabelas de 2026 · conferidas em 9 de dezembro de 2026</span>
+      <span class="eyebrow" id="sealDate"><i class="dot"></i> Tabelas de 2026 · conferidas em 10 de dezembro de 2026</span>
       <h1>Quanto imposto você <em>realmente</em> paga?</h1>
       <p class="lead">Valores, porcentagens e simuladores em linguagem direta: salário, MEI, Simples Nacional, ICMS por estado e a comparação com os anos anteriores.</p>
       <div class="hero-actions">
@@ -445,7 +445,7 @@ function num(id){ var v = parseFloat($(id).value); return isNaN(v)||v<0 ? 0 : v;
 // BEGIN FALLBACK DATA -- atualizado automaticamente por scripts/update-tables.py
 var FALLBACK_DATA = {
   "ano": 2026,
-  "ultima_verificacao": "2026-12-09",
+  "ultima_verificacao": "2026-12-10",
   "salario_minimo": 1621,
   "salario_minimo_2025": 1518,
   "irpf": {
@@ -575,6 +575,14 @@ function fmtLimite(de, ate){
 /* Re-renderiza tudo que depende dos dados: KPIs, tabelas, MEI e histórico. */
 var currentSeries = 'carga';
 function renderData(){
+  var seal = document.getElementById('sealDate');
+  if(seal && DATA.ultima_verificacao){
+    var parts = String(DATA.ultima_verificacao).split('-');
+    var meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    if(parts.length === 3 && meses[parseInt(parts[1],10)-1]){
+      seal.innerHTML = '<i class="dot"></i> Tabelas de 2026 · conferidas em ' + parseInt(parts[2],10) + ' de ' + meses[parseInt(parts[1],10)-1] + ' de ' + parts[0];
+    }
+  }
   var sm = DATA.salario_minimo, sm25 = DATA.salario_minimo_2025;
   var alta = sm25 > 0 ? (sm - sm25) / sm25 * 100 : 0;
   $('kpiIr').textContent = 'Até ' + fmtInt(DATA.irpf.reducao.isencao_ate);
