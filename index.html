@@ -258,7 +258,13 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
           <label for="meiRevenue">Faturamento mensal médio <output id="meiRevenueOut"></output></label>
           <input id="meiRevenue" type="range" min="500" max="10000" step="100" value="5000">
         </div>
-        <div class="callout blue"><p>O limite do MEI continua em <strong>R$ 81.000 por ano</strong> em 2026. O DAS vence no dia 20 de cada mês.</p></div>
+        <div class="callout blue"><p>O limite do MEI é de <strong>R$ 81.000 por ano</strong> em 2026. O DAS vence no dia 20 de cada mês. <strong>A partir de 2027</strong>, o teto sobe para R$ 110 mil por ano (Lei Complementar nº 238/2026) e o MEI poderá ter até 2 empregados. Para o MEI caminhoneiro, o limite é de R$ 251.600 por ano.</p></div>
+        <table class="mini-table" style="margin-top:18px"><thead><tr><th>MEI caminhoneiro</th><th>DAS mensal</th></tr></thead><tbody id="caminhoneiroBody">
+          <tr><td>Intermunicipal / interestadual</td><td>R$ 195,52</td></tr>
+          <tr><td>Municipal</td><td>R$ 199,52</td></tr>
+          <tr><td>Produtos perigosos / mudanças</td><td>R$ 200,52</td></tr>
+        </tbody></table>
+        <p class="hint">MEI caminhoneiro: INSS de 12% do salário mínimo (R$ 194,52) + R$ 1 de ICMS e/ou R$ 5 de ISS.</p>
       </div>
       <div class="result" aria-live="polite">
         <small>DAS mensal</small><div class="big" id="meiDas"></div>
@@ -311,7 +317,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <div class="panel sim-grid">
     <div>
       <div class="field"><label for="uf">Estado da compra</label><select id="uf"></select>
-      <p class="hint">Alíquota interna geral de 2026. Produtos específicos podem ter alíquota menor, maior ou adicional de fundo de combate à pobreza.</p></div>
+      <p class="hint">Alíquota interna geral de 2026. Produtos específicos podem ter alíquota menor, maior ou adicional de fundo de combate à pobreza.</p>
+      <p class="hint" id="ufNote"></p></div>
       <div class="field"><label for="purchase">Valor da compra</label>
       <input id="purchase" type="number" min="0" step="10" value="500"></div>
       <div class="callout blue"><p id="icmsCompare"></p></div>
@@ -353,7 +360,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
           <p class="hint">De 2010 a 2025. Anos sem dado oficial em algum indicador aparecem como “sem dado”.</p></div>
         <div class="field"><label for="cmpValue">Um valor em reais daquele ano</label>
           <input id="cmpValue" type="number" min="0" step="10" value="100">
-          <p class="hint">Ex.: quanto valiam R$ 100 daquele ano em 2026, já com a inflação do período.</p></div>
+          <p class="hint">Ex.: quanto valiam R$ 100 daquele ano em 2026, já com a inflação do período. R$ 100 refere-se a janeiro do ano escolhido.</p></div>
         <div class="callout"><p><strong>Nominal ou real?</strong> Nominal é o número que subiu no papel; real é o que sobra depois de descontar a inflação. Se o salário subiu 10% e os preços subiram 10%, o poder de compra ficou igual — o ganho real foi zero. Por isso esta seção corrige os valores pelo IPCA antes de comparar.</p></div>
       </div>
       <div class="result" aria-live="polite">
@@ -408,11 +415,11 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <div class="panel" style="margin-bottom:18px">
     <div class="callout" style="margin-top:0"><p><strong>Em uma frase:</strong> cinco impostos sobre o consumo — PIS, Cofins, IPI, ICMS e ISS — serão trocados por dois: a <strong>CBS</strong>, federal, e o <strong>IBS</strong>, de estados e municípios. Juntos, eles formam o chamado <strong>IVA dual</strong>: um imposto sobre o valor agregado, em que cada empresa paga sobre o que vende e abate o que já pagou nas compras.</p></div>
     <table class="mini-table" style="margin-top:18px"><thead><tr><th>Novo tributo</th><th>Quem cobra</th><th>Substitui</th><th>Alíquota de referência*</th></tr></thead><tbody>
-      <tr><td><strong>CBS</strong> — Contribuição sobre Bens e Serviços</td><td>União</td><td>PIS e Cofins (o IPI é zerado)</td><td>~8,8%</td></tr>
-      <tr><td><strong>IBS</strong> — Imposto sobre Bens e Serviços</td><td>Estados e municípios</td><td>ICMS e ISS</td><td>~17,7%</td></tr>
-      <tr><td><strong>Total (CBS + IBS)</strong></td><td>—</td><td>—</td><td><strong>~26,5%</strong></td></tr>
+      <tr><td><strong>CBS</strong> — Contribuição sobre Bens e Serviços</td><td>União</td><td>PIS e Cofins (o IPI é zerado)</td><td>~11,3%</td></tr>
+      <tr><td><strong>IBS</strong> — Imposto sobre Bens e Serviços</td><td>Estados e municípios</td><td>ICMS e ISS</td><td>~18,7%</td></tr>
+      <tr><td><strong>Total (CBS + IBS)</strong></td><td>—</td><td>—</td><td><strong>~30%</strong></td></tr>
     </tbody></table>
-    <p class="hint">* Estimativa de referência para 2033. O valor final será fixado por resolução do Senado, e a lei trava a soma das alíquotas de referência em 26,5% até 2030. Base legal: Emenda Constitucional nº 132/2023, Lei Complementar nº 214/2025 e Lei Complementar nº 227/2026 (Comitê Gestor do IBS).</p>
+    <p class="hint">* Estimativa de referência para 2033, com base no cálculo do TCU (Acórdão nº 2933/2026, de 28/10/2026: CBS de 11,3468%) e na referência do Comitê Gestor do IBS (~18,7%). Os 26,5% da LC nº 214/2025 são o teto de alerta — não a estimativa. O valor final será fixado por resolução do Senado, esperada até 15/12/2026; sem ela, vale provisoriamente o valor calculado pelo TCU. Base legal: Emenda Constitucional nº 132/2023, Lei Complementar nº 214/2025 e Lei Complementar nº 227/2026 (Comitê Gestor do IBS).</p>
   </div>
 
   <div class="panel" style="margin-bottom:18px">
@@ -421,9 +428,9 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     <h3>Onde é cobrado?</h3>
     <p><strong>No destino:</strong> no estado e no município de quem compra, e não de onde a empresa está. Hoje o ICMS é cobrado na origem, o que alimenta a guerra fiscal entre estados; com o IBS, essa disputa perde o sentido.</p>
     <h3>Como se calcula?</h3>
-    <p><strong>“Por fora”:</strong> a alíquota incide sobre o preço, e o imposto é somado a ele. Numa venda de R$ 1.000 com a alíquota cheia estimada de 26,5%, o imposto é R$ 265 e o cliente paga R$ 1.265. A empresa <strong>abate como crédito</strong> o IBS e a CBS que pagou nas compras com nota fiscal idônea — por isso o nome “valor agregado”: só se paga imposto sobre o valor que a empresa adicionou. Não gera crédito o que for comprado para uso pessoal (do sócio, por exemplo).</p>
+    <p><strong>“Por fora”:</strong> a alíquota incide sobre o preço, e o imposto é somado a ele. Numa venda de R$ 1.000 com a alíquota cheia estimada de 30%, o imposto é R$ 300 e o cliente paga R$ 1.300. A empresa <strong>abate como crédito</strong> o IBS e a CBS que pagou nas compras com nota fiscal idônea — por isso o nome “valor agregado”: só se paga imposto sobre o valor que a empresa adicionou. Não gera crédito o que for comprado para uso pessoal (do sócio, por exemplo).</p>
     <h3>Quanto custa?</h3>
-    <p>A alíquota de referência é <strong>estimada em ~26,5%</strong> no total (CBS ~8,8% + IBS ~17,7%). Ela <strong>ainda não é definitiva</strong>: o valor final será fixado por resolução do Senado, e a lei trava a soma em 26,5% até 2030. Nem todo mundo paga a alíquota cheia — há reduções de 30% e 60% e alíquota zero para alguns casos, como você vê em “o que muda por tipo de negócio” abaixo.</p>
+    <p>A alíquota de referência é <strong>estimada em ~30%</strong> no total (CBS ~11,3% + IBS ~18,7%). A CBS foi calculada pelo TCU em 11,3468% (Acórdão nº 2933/2026, de 28/10/2026) e o Senado deve fixar o valor final por resolução até 15/12/2026 — sem ela, vale provisoriamente o valor do TCU. Os 26,5% da LC nº 214/2025 são o teto de alerta, não a estimativa. Nem todo mundo paga a alíquota cheia — há reduções de 30% e 60% e alíquota zero para alguns casos, como você vê em “o que muda por tipo de negócio” abaixo.</p>
   </div>
 
   <div class="gov-grid" style="margin-bottom:18px">
@@ -435,11 +442,11 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <div class="panel" style="margin-bottom:18px">
     <h3>O que muda por tipo de negócio</h3>
     <table class="mini-table"><thead><tr><th>Negócio</th><th>O que muda</th></tr></thead><tbody>
-      <tr><td><strong>Comércio</strong></td><td>Paga a alíquota cheia (26,5% estimada) sobre a venda, com crédito integral sobre as compras com nota. Quem compra muito com nota sente menos o aumento.</td></tr>
-      <tr><td><strong>Prestadores de serviço</strong> (consultoria, software, marketing)</td><td>Pagam a alíquota cheia. Como a folha de salários <strong>não gera crédito</strong> de IBS/CBS, a carga sobre a receita tende a subir — é o perfil mais afetado.</td></tr>
-      <tr><td><strong>Saúde</strong></td><td><strong>Redução de 60%</strong>: paga 40% da alíquota de referência (cerca de 10,6% estimada).</td></tr>
-      <tr><td><strong>Profissões intelectuais</strong> (advocacia, contabilidade, engenharia e outras regulamentadas)</td><td><strong>Redução de 30%</strong> (art. 127 da LC nº 214/2025): paga 70% da alíquota de referência (cerca de 18,55% estimada).</td></tr>
-      <tr><td><strong>Simples Nacional</strong></td><td>Continua existindo. A partir de 2027, a empresa pode optar por recolher IBS e CBS <strong>fora do DAS</strong>, pelo regime regular, com crédito integral para o cliente. A opção vale por semestre e é irretratável em cada período; os prazos são definidos pelo Comitê Gestor do Simples Nacional (CGSN) — confirme o prazo vigente no Portal do Simples Nacional antes de decidir. Dentro do DAS, a empresa não toma crédito sobre as compras e o cliente só aproveita o imposto efetivamente pago no DAS.</td></tr>
+      <tr><td><strong>Comércio</strong></td><td>Paga a alíquota cheia (30% estimada) sobre a venda, com crédito integral sobre as compras com nota. Quem compra muito com nota sente menos o aumento.</td></tr>
+      <tr><td><strong>Prestadores de serviço</strong> (consultoria, software, marketing)</td><td>Pagam a alíquota cheia, exceto profissões regulamentadas do art. 127, com redução de 30%. Como a folha de salários <strong>não gera crédito</strong> de IBS/CBS, a carga sobre a receita tende a subir — é o perfil mais afetado.</td></tr>
+      <tr><td><strong>Saúde</strong></td><td><strong>Redução de 60%</strong>: paga 40% da alíquota de referência (cerca de 12% estimada).</td></tr>
+      <tr><td><strong>Profissões intelectuais</strong> (advocacia, contabilidade, engenharia e outras regulamentadas)</td><td><strong>Redução de 30%</strong> (art. 127 da LC nº 214/2025): paga 70% da alíquota de referência (cerca de 21% estimada).</td></tr>
+      <tr><td><strong>Simples Nacional</strong></td><td>Continua existindo. A partir de 2027, a empresa pode optar por recolher IBS e CBS <strong>fora do DAS</strong>, pelo regime regular, com crédito integral para o cliente. A opção para o 1º semestre de 2027 foi até 30/10/2026 (Resoluções CGSN nº 186 e nº 194/2026); quem optou pode desistir até 20/12/2026. Para os semestres seguintes, o prazo é definido pelo CGSN — confirme o prazo vigente no Portal do Simples Nacional antes de decidir. Dentro do DAS, a empresa não toma crédito sobre as compras e o cliente só aproveita o imposto efetivamente pago no DAS.</td></tr>
     </tbody></table>
   </div>
 
@@ -447,8 +454,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <p>ICMS, ISS, PIS, Cofins e IPI não somem de uma vez: a troca é gradual até 2033.</p></div>
   <div class="timeline">
     <article class="step"><b class="year">2026</b><h3>Ano de teste</h3><p>CBS de 0,9% e IBS de 0,1% destacados na nota fiscal, sem cobrança para quem cumpre as obrigações. Simples e MEI não recolhem as alíquotas de teste. Os tributos atuais continuam.</p></article>
-    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e começa o Imposto Seletivo. A CBS passa a ser cobrada pela alíquota de referência.</p></article>
-    <article class="step"><b class="year">2027–2028</b><h3>IBS segue em teste</h3><p>O IBS continua em 0,1% (0,05% estadual + 0,05% municipal) enquanto a CBS já vale cheia.</p></article>
+    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e começa o Imposto Seletivo. A CBS passa a ser cobrada pela alíquota de referência menos 0,1 p.p. (cerca de 11,2%, se confirmada a referência de 11,3%).</p></article>
+    <article class="step"><b class="year">2027–2028</b><h3>IBS segue em teste</h3><p>A CBS continua em referência menos 0,1 p.p. e o IBS segue em 0,1% (0,05% estadual + 0,05% municipal).</p></article>
     <article class="step"><b class="year">2029–2032</b><h3>Transição</h3><p>ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais, e o IBS sobe para 10%, 20%, 30% e 40% (veja a tabela abaixo).</p></article>
     <article class="step"><b class="year">2033</b><h3>Sistema pleno</h3><p>ICMS e ISS deixam de existir. Ficam IBS (estados e municípios) e CBS (União), com imposto cobrado no destino.</p></article>
   </div>
@@ -478,6 +485,10 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
           <option value="alimentacao">Alimentação / restaurante</option>
         </select>
       </div>
+      <div class="field" id="refReguladaField" hidden>
+        <label style="display:flex;align-items:center;gap:10px;font-weight:600;justify-content:flex-start"><input type="checkbox" id="refRegulada" style="min-height:0;width:20px;height:20px;accent-color:var(--green2)"> Profissão regulamentada (art. 127 da LC 214/2025)</label>
+        <p class="hint">Advocacia, contabilidade, engenharia e outras profissões regulamentadas têm redução de 30% na alíquota de IBS/CBS.</p>
+      </div>
       <div class="field"><label for="refRegime">Regime atual</label>
         <select id="refRegime">
           <option value="simples" selected>Simples Nacional</option>
@@ -491,7 +502,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
       <div class="field"><label for="refInputs">Compras e insumos mensais com nota fiscal</label>
         <input id="refInputs" type="number" min="0" step="500" value="5000">
         <p class="hint">Só o que vem com nota fiscal idônea gera crédito de IBS/CBS. Salários e encargos não geram crédito.</p></div>
-      <div class="callout"><p><strong>Estimativa, não cálculo final.</strong> A simulação usa a alíquota de referência estimada de 26,5% (CBS ~8,8% + IBS ~17,7%). IRPJ, CSLL, INSS e o restante do Simples <strong>não mudam</strong> com a reforma — aqui só entram os tributos sobre o consumo.</p></div>
+      <div class="callout"><p><strong>Estimativa, não cálculo final.</strong> A simulação usa a alíquota de referência estimada de 30% (CBS ~11,3% + IBS ~18,7%), com base no cálculo do TCU (Acórdão nº 2933/2026) e na referência do Comitê Gestor do IBS. Os 26,5% da LC nº 214/2025 são o teto de alerta, não a estimativa; o valor final depende de resolução do Senado, esperada até 15/12/2026. IRPJ, CSLL, INSS e o restante do Simples <strong>não mudam</strong> com a reforma — aqui só entram os tributos sobre o consumo.</p></div>
+      <p class="hint"><strong>Simplificações deste simulador:</strong> no Lucro Real, o ICMS/ISS de hoje é calculado sem crédito sobre as compras; na consultoria, o Simples usa o Anexo V, sem considerar o fator R (o Anexo III vale quando a folha de salários é de pelo menos 28% da receita).</p>
     </div>
     <div class="result" aria-live="polite">
       <small>Hoje — só tributos sobre o consumo</small>
@@ -503,6 +515,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
         <div class="row"><span>Débito de IBS/CBS sobre as vendas</span><b id="refDebito"></b></div>
         <div class="row"><span>Crédito sobre as compras com nota</span><b id="refCredito"></b></div>
         <div class="row"><span>Diferença por mês</span><b id="refDiff"></b></div>
+        <div class="row" id="refSaldoRow" hidden><span>Saldo de crédito para os próximos meses</span><b id="refSaldo"></b></div>
       </div>
       <div class="callout" style="margin-top:16px"><p id="refVerdict"></p></div>
     </div>
@@ -511,7 +524,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 
 <footer class="sources"><div class="wrap">
   <h2 style="font-size:1.4rem;margin-bottom:12px">Fontes e conferência</h2>
-  <p id="dataStatus"><strong>Sobre a atualização:</strong> esta página lê os valores de <strong>data/tabelas-2026.json</strong> e, se a leitura falhar, usa os valores conferidos embutidos nela. Uma rotina diária gratuita (GitHub Actions) confere a página oficial da Receita Federal e, se os valores mudarem e passarem na validação, atualiza o arquivo de dados e esta página automaticamente.</p>
+  <p><strong>Sobre a atualização:</strong> esta página lê os valores de <strong>data/tabelas-2026.json</strong> e, se a leitura falhar, usa os valores conferidos embutidos nela. Uma rotina diária gratuita (GitHub Actions) confere a página oficial da Receita Federal e, se os valores mudarem e passarem na validação, atualiza o arquivo de dados e esta página automaticamente.</p>
+  <p id="dataStatus" class="hint"></p>
   <div class="gov-grid" style="margin:20px 0">
     <article class="gov"><h3>Sobre o site</h3><p><strong>Impostos no Brasil</strong> é um site gratuito e sem cadastro. Ele reúne valores, porcentagens e simuladores dos principais impostos brasileiros, com os dados conferidos todos os dias nas fontes oficiais. Não pedimos nenhum dado pessoal: tudo o que você digita fica só na sua tela.</p></article>
     <article class="gov"><h3>Aviso importante</h3><p>Os valores e simulações são de <strong>referência</strong> e não substituem o cálculo oficial (programa da Receita Federal, PGDAS-D) nem orientação contábil ou jurídica. Antes de recolher qualquer tributo, confirme na fonte oficial.</p></article>
@@ -579,10 +593,11 @@ var FALLBACK_DATA = {
     "iss": 5,
     "limite_anual": 81000,
     "totais": [
-      {"atividade": "Comércio ou indústria", "total": 82.05},
+      {"atividade": "Comércio e indústria", "total": 82.05},
       {"atividade": "Prestação de serviços", "total": 86.05},
       {"atividade": "Comércio e serviços", "total": 87.05}
-    ]
+    ],
+    "caminhoneiro": {"inss12": 194.52, "intermunicipal": 195.52, "municipal": 199.52, "perigosos": 200.52, "limite_anual": 251600}
   }
 };
 // END FALLBACK DATA
@@ -611,6 +626,16 @@ function normalize(raw){
   var inssBase = +mei.inss_5_porcento_salario_minimo;
   var icms = +mei.icms, iss = +mei.iss;
   var round2 = function(v){ return Math.round(v*100)/100; };
+  var camJson = mei.mei_caminhoneiro || {};
+  var camTot = camJson.totais_mensais || {};
+  var inss12 = round2(+sm.valor_mensal * 0.12);
+  var caminhoneiro = {
+    inss12: (camJson.inss_12_porcento_salario_minimo != null ? +camJson.inss_12_porcento_salario_minimo : inss12),
+    intermunicipal: (camTot.intermunicipal_interestadual != null ? +camTot.intermunicipal_interestadual : round2(inss12 + icms)),
+    municipal: (camTot.municipal != null ? +camTot.municipal : round2(inss12 + iss)),
+    perigosos: (camTot.produtos_perigosos_mudancas != null ? +camTot.produtos_perigosos_mudancas : round2(inss12 + icms + iss)),
+    limite_anual: (camJson.limite_faturamento_anual != null ? +camJson.limite_faturamento_anual : 251600)
+  };
   return {
     ano: +raw.ano || 2026,
     ultima_verificacao: raw.ultima_verificacao || null,
@@ -635,7 +660,8 @@ function normalize(raw){
         {atividade: 'Comércio ou indústria', total: round2(inssBase + icms)},
         {atividade: 'Prestação de serviços', total: round2(inssBase + iss)},
         {atividade: 'Comércio e serviços', total: round2(inssBase + icms + iss)}
-      ]
+      ],
+      caminhoneiro: caminhoneiro
     }
   };
 }
@@ -718,8 +744,15 @@ function renderData(){
   sel.value = match ? keep : String(DATA.mei.totais[1].total);
   $('meiHint').textContent = 'Composição: INSS de ' + fmtBRL(DATA.mei.inss_base) + ' (5% do salário mínimo) + ' +
     fmtInt(DATA.mei.icms) + ' de ICMS e/ou ' + fmtInt(DATA.mei.iss) + ' de ISS.';
-  SERIES.minimo.data[SERIES.minimo.data.length - 1][1] = DATA.salario_minimo;
-  SERIES.ir.data[SERIES.ir.data.length - 1][1] = DATA.irpf.reducao.isencao_ate;
+  var cam = DATA.mei.caminhoneiro;
+  if(cam){
+    $('caminhoneiroBody').innerHTML =
+      '<tr><td>Intermunicipal / interestadual</td><td>' + fmtBRL(cam.intermunicipal) + '</td></tr>' +
+      '<tr><td>Municipal</td><td>' + fmtBRL(cam.municipal) + '</td></tr>' +
+      '<tr><td>Produtos perigosos / mudanças</td><td>' + fmtBRL(cam.perigosos) + '</td></tr>';
+  }
+  HIST.minimo['2026'] = DATA.salario_minimo;
+  HIST.isencao['2026'] = DATA.irpf.reducao.isencao_ate;
   chart(currentSeries);
   salary(); mei();
   var st = $('dataStatus');
@@ -857,12 +890,12 @@ $('monthRevenue').addEventListener('input',simples);
 var UFS=[['AC','Acre',19],['AL','Alagoas',20.5],['AP','Amapá',18],['AM','Amazonas',20],['BA','Bahia',20.5],
 ['CE','Ceará',20],['DF','Distrito Federal',20],['ES','Espírito Santo',17],['GO','Goiás',19],['MA','Maranhão',23],
 ['MT','Mato Grosso',17],['MS','Mato Grosso do Sul',17],['MG','Minas Gerais',18],['PA','Pará',19],['PB','Paraíba',20],
-['PR','Paraná',19.5],['PE','Pernambuco',20.5],['PI','Piauí',22.5],['RJ','Rio de Janeiro',22],['RN','Rio Grande do Norte',20],
+['PR','Paraná',19.5],['PE','Pernambuco',20.5],['PI','Piauí',22.5],['RJ','Rio de Janeiro',22,'20% + 2% FECP'],['RN','Rio Grande do Norte',20],
 ['RS','Rio Grande do Sul',17],['RO','Rondônia',19.5],['RR','Roraima',20],['SC','Santa Catarina',17],['SP','São Paulo',18],
 ['SE','Sergipe',19],['TO','Tocantins',20]];
 var ufSel=$('uf');
 UFS.forEach(function(u){
-  var o=document.createElement('option'); o.value=u[2]; o.textContent=u[1]+' ('+u[0]+') — '+PCT(u[2]);
+  var o=document.createElement('option'); o.value=u[2]; o.textContent=u[1]+' ('+u[0]+') — '+PCT(u[2]) + (u[3] ? ' (' + u[3] + ')' : '');
   if(u[0]==='SP') o.selected=true;
   ufSel.appendChild(o);
 });
@@ -872,6 +905,8 @@ function icms(){
   $('icmsValue').textContent=BRL.format(tax);
   $('icmsRate').textContent=PCT(rate*100);
   $('priceWithout').textContent=BRL.format(price-tax);
+  var u=UFS[ufSel.selectedIndex];
+  $('ufNote').textContent = (u && u[3]) ? ('No Rio de Janeiro, os 22% são ' + u[3] + ' (Fundo Estadual de Combate à Pobreza).') : '';
   var cheapest=price*0.17, priciest=price*0.23;
   $('icmsCompare').innerHTML='Na mesma compra, o ICMS embutido iria de <strong>'+BRL.format(cheapest)+
     '</strong> num estado de 17% a <strong>'+BRL.format(priciest)+'</strong> no Maranhão (23%).';
@@ -881,20 +916,27 @@ $('purchase').addEventListener('input',icms);
 
 /* ---------- Histórico ---------- */
 var SERIES={
-  carga:{data:[[2019,30.4],[2020,29.2],[2021,30.9],[2022,31.2],[2023,30.3],[2024,32.2],[2025,32.4]],
-    fmt:function(v){return PCT(v)}, min:26,
+  carga:{fmt:function(v){return PCT(v)}, min:26,
     note:'<strong>2025 bateu o recorde da série:</strong> 32,4% do PIB, puxado pelo Imposto de Renda retido na fonte e pelas contribuições à Previdência. A queda de 2023 reflete, em parte, a redução de tributos sobre combustíveis.'},
-  minimo:{data:[[2022,1212],[2023,1320],[2024,1412],[2025,1518],[2026,1621]],
-    fmt:function(v){return BRL.format(v)}, min:0,
-    note:'<strong>De R$ 1.212 para R$ 1.621 em cinco anos:</strong> alta nominal de 33,7%. Como INSS do MEI e vários benefícios acompanham o mínimo, ele mexe direto no bolso de milhões de pessoas.'},
-  ir:{data:[[2022,1903.98],[2023,2112],[2024,2259.20],[2025,2428.80],[2026,5000]],
-    fmt:function(v){return BRL.format(v)}, min:0,
-    note:'<strong>O salto de 2026 é a maior mudança em décadas:</strong> a faixa de isenção da tabela foi de R$ 1.903,98 (congelada até 2023) para R$ 2.428,80 — e a nova redução zera o imposto de quem ganha até R$ 5.000.'}
+  minimo:{fmt:function(v){return BRL.format(v)}, min:0,
+    note:'<strong>De R$ 788 em 2015 para R$ 1.621 em 2026:</strong> alta nominal de 105,7%. Como INSS do MEI e vários benefícios acompanham o mínimo, ele mexe direto no bolso de milhões de pessoas.'},
+  ir:{fmt:function(v){return BRL.format(v)}, min:0,
+    note:'<strong>O salto de 2026 é a maior mudança em décadas:</strong> a faixa de isenção da tabela foi de R$ 1.903,98 (congelada de 2015 a 2022) para R$ 2.428,80 — e a nova redução zera o imposto de quem ganha até R$ 5.000.'}
 };
+/* Os dados do gráfico vêm de HIST (data/historico.json, com HIST_FALLBACK
+   como reserva) — nunca de valores fixos aqui: assim, corrigir o histórico
+   num só lugar atualiza o gráfico e o comparador "Ano X vs hoje" juntos. */
+function seriesData(key){
+  var src = key === 'carga' ? HIST.carga : key === 'minimo' ? HIST.minimo : HIST.isencao;
+  var arr = [];
+  for(var y in src){ if(src[y] != null) arr.push([+y, src[y]]); }
+  arr.sort(function(a,b){ return a[0]-b[0]; });
+  return arr;
+}
 function chart(key){
   currentSeries = key;
-  var s=SERIES[key], max=Math.max.apply(null,s.data.map(function(d){return d[1]}));
-  $('chart').innerHTML=s.data.map(function(d){
+  var s=SERIES[key], data=seriesData(key), max=Math.max.apply(null,data.map(function(d){return d[1]}));
+  $('chart').innerHTML=data.map(function(d){
     var w=((d[1]-s.min)/(max-s.min)*100).toFixed(1);
     return '<div class="bar-row"><span>'+d[0]+'</span><div class="track"><div class="fill" style="width:'+w+'%"></div></div><b>'+s.fmt(d[1])+'</b></div>';
   }).join('');
@@ -909,10 +951,10 @@ document.querySelectorAll('.hist-tab').forEach(function(b){
 
 
 /* ---------- Ano X vs hoje ---------- */
-// BEGIN HIST FALLBACK -- dados de data/historico.json embutidos como fallback
+// BEGIN HIST FALLBACK -- MANUAL: manter igual a data/historico.json; o atualizador automático não o toca
 var HIST_FALLBACK = {
   "anoRef": 2026,
-  "carga": {"2010": 30.3, "2015": 29.7, "2016": 29.8, "2017": 29.9, "2018": 30.4, "2019": 30.4, "2020": 29.2, "2021": 30.9, "2022": 31.2, "2023": 30.3, "2024": 32.2, "2025": 32.4, "2026": null},
+  "carga": {"2010": 30.3, "2011": 31.0, "2012": 30.6, "2013": 30.3, "2014": 29.5, "2015": 29.7, "2016": 29.8, "2017": 29.9, "2018": 30.4, "2019": 30.4, "2020": 29.2, "2021": 30.9, "2022": 31.2, "2023": 30.3, "2024": 32.2, "2025": 32.4, "2026": null},
   "isencao": {"2015": 1903.98, "2016": 1903.98, "2017": 1903.98, "2018": 1903.98, "2019": 1903.98, "2020": 1903.98, "2021": 1903.98, "2022": 1903.98, "2023": 2112, "2024": 2259.2, "2025": 2428.8, "2026": 5000},
   "minimo": {"2015": 788, "2016": 880, "2017": 937, "2018": 954, "2019": 998, "2020": 1045, "2021": 1100, "2022": 1212, "2023": 1320, "2024": 1412, "2025": 1518, "2026": 1621},
   "ipca": {"2015": 10.67, "2016": 6.29, "2017": 2.95, "2018": 3.75, "2019": 4.31, "2020": 4.52, "2021": 10.06, "2022": 5.78, "2023": 4.62, "2024": 4.83, "2025": 4.26, "2026": 4.1},
@@ -944,6 +986,7 @@ function normalizeHist(raw){
 function validateHist(h){
   if(!h) return false;
   if(h.carga['2025'] !== 32.4 || h.carga['2024'] !== 32.2) return false;
+  if(h.carga['2011'] !== 31.0 || h.carga['2012'] !== 30.6 || h.carga['2013'] !== 30.3 || h.carga['2014'] !== 29.5) return false;
   if(h.ipca['2015'] !== 10.67 || h.ipca['2021'] !== 10.06) return false;
   if(h.minimo['2026'] !== 1621 || h.minimo['2015'] !== 788) return false;
   if(h.isencao['2026'] !== 5000 || h.isencao['2015'] !== 1903.98) return false;
@@ -1007,6 +1050,11 @@ function renderCompare(){
     PCT(HIST.ipca['2026'], 2) + ' em 2026 (parcial, até outubro)', null));
   $('cmpRows').innerHTML = rows.join('');
   var f = ipcaFactorRange(year, 2026);
+  /* O salário mínimo é um valor de janeiro: para corrigi-lo até janeiro de
+     2026 usam-se só anos cheios (até 2025). Usar o IPCA parcial de 2026 aqui
+     mostraria uma perda real falsa — em 2025, por exemplo, o ganho real
+     Jan-a-Jan é de +2,42%, não uma perda. */
+  var fMin = ipcaFactorRange(year, 2025);
   if(f == null){
     $('cmpPower').innerHTML = '<strong>Sem dado de IPCA para todo o período.</strong> Faltam anos no intervalo escolhido, então não dá para corrigir o valor pela inflação sem inventar número.';
   } else {
@@ -1015,14 +1063,14 @@ function renderCompare(){
       ' em 2026.</strong> Nesse período, o real perdeu ' + PCT(perda) + ' do poder de compra ' +
       '(IPCA acumulado de ' + PCT((f - 1) * 100) + '; o IPCA de 2026 é parcial, até outubro).';
   }
-  if(mX == null || f == null){
+  if(mX == null || fMin == null){
     $('cmpMinimo').innerHTML = 'Sem dado suficiente para corrigir o salário mínimo desse ano.';
   } else {
-    var corr = mX * f, ganho = (m26 / corr - 1) * 100;
-    var txt = 'O salário mínimo de ' + year + ' (' + fmtBRL(mX) + ') corrigido pela inflação vale ' +
+    var corr = mX * fMin, ganho = (m26 / corr - 1) * 100;
+    var txt = 'O salário mínimo de ' + year + ' (' + fmtBRL(mX) + ') corrigido pela inflação até janeiro de 2026 vale ' +
       fmtBRL(corr) + ' em 2026. O mínimo atual (' + fmtBRL(m26) + ') está ' +
       fmtBRL(Math.abs(m26 - corr)) + (m26 >= corr ? ' acima' : ' abaixo') + ' disso: ' +
-      (ganho >= 0 ? 'ganho' : 'perda') + ' real de ' + PCT(Math.abs(ganho)) + '.';
+      (ganho >= 0 ? 'ganho' : 'perda') + ' real de ' + PCT(Math.abs(ganho), 2) + '.';
     var fFreeze = ipcaFactorRange(2015, 2022);
     if(fFreeze != null){
       var corrFreeze = 1903.98 * fFreeze, perdaFreeze = (1 - 1903.98 / corrFreeze) * 100;
@@ -1049,7 +1097,7 @@ function loadHistorico(){
       return resp.json();
     }).then(function(raw){
       var h = normalizeHist(raw);
-      if(validateHist(h)){ HIST = h; renderCompare(); }
+      if(validateHist(h)){ HIST = h; renderCompare(); chart(currentSeries); }
     }).catch(function(){ /* mantém o fallback */ });
   }catch(e){ /* mantém o fallback */ }
 }
@@ -1058,16 +1106,19 @@ function loadHistorico(){
    Modelo: HOJE = tributos sobre o consumo (ISS ou ICMS + PIS/Cofins, ou
    DAS efetivo do Simples, calculado com a mesma tabela ANNEXES da seção
    de MEI/Simples). 2033 = IBS+CBS à alíquota de referência ESTIMADA de
-   26,5% sobre o faturamento, menos crédito de 26,5% sobre as compras com
-   nota. IRPJ, CSLL, INSS e o restante do Simples não entram na conta. */
-var REF_TOTAL = 0.265, REF_CBS = 0.088, REF_IBS = 0.177;
+   30% sobre o faturamento, menos crédito de 30% sobre as compras com
+   nota. IRPJ, CSLL, INSS e o restante do Simples não entram na conta.
+   Referência: CBS ~11,3% (cálculo do TCU, Acórdão 2933/2026) + IBS
+   ~18,7% (Comitê Gestor); os 26,5% da LC 214/2025 são o teto de alerta,
+   não a estimativa. */
+var REF_TOTAL = 0.30, REF_CBS = 0.113, REF_IBS = 0.187;
 var REF_ACT = {
-  comercio:   {annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'},
-  consultoria:{annex:4, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0, reducaoLabel:'alíquota cheia (26,5% estimada)'},
-  salao:      {annex:2, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'},
+  comercio:   {annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (30% estimada)'},
+  consultoria:{annex:4, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0, reducaoLabel:'alíquota cheia (30% estimada)'},
+  salao:      {annex:2, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0,    reducaoLabel:'alíquota cheia (30% estimada)'},
   saude:      {annex:2, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0.60, reducaoLabel:'redução de 60% (serviços de saúde)'},
-  construcao: {annex:3, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'},
-  alimentacao:{annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'}
+  construcao: {annex:3, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0,    reducaoLabel:'alíquota cheia (30% estimada)'},
+  alimentacao:{annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (30% estimada)'}
 };
 function simplesEffective(annexIdx, rbt12){
   var table = ANNEXES[annexIdx];
@@ -1081,6 +1132,10 @@ function reformSim(){
   var act = REF_ACT[actKey];
   var regime = $('refRegime').value;
   var fat = num('refRevenue'), ins = num('refInputs');
+  $('refReguladaField').hidden = actKey !== 'consultoria';
+  var regulada = actKey === 'consultoria' && $('refRegulada').checked;
+  var reducao = regulada ? 0.30 : act.reducao;
+  var reducaoLabel = regulada ? 'redução de 30% (profissão regulamentada, art. 127)' : act.reducaoLabel;
   var hoje, hojeDet;
   if(regime === 'simples'){
     var rbt = fat * 12;
@@ -1094,18 +1149,23 @@ function reformSim(){
     hoje = fat * act.baseRate + 0.0925 * Math.max(0, fat - ins);
     hojeDet = act.baseLabel + ' + PIS/Cofins de 9,25% (não cumulativo, Lucro Real) sobre o faturamento menos as compras com nota. O ' + (act.base === 'icms' ? 'ICMS' : 'ISS') + ' de hoje está calculado sem crédito sobre as compras (simplificação).';
   }
-  var rate2033 = REF_TOTAL * (1 - act.reducao);
+  var rate2033 = REF_TOTAL * (1 - reducao);
   var debito = fat * rate2033;
   var credito = ins * REF_TOTAL;
-  var liquido = debito - credito;
+  /* O imposto nunca é negativo: se o crédito passar do débito, o que sobra
+     vira saldo para abater nos próximos meses. */
+  var liquido = Math.max(0, debito - credito);
+  var saldo = Math.max(0, credito - debito);
   var diff = liquido - hoje;
   var diffPct = hoje > 0 ? diff / hoje * 100 : 0;
   $('refToday').textContent = fmtBRL(hoje);
   $('refTodayDet').textContent = hojeDet;
-  $('refDebito').textContent = fmtBRL(debito) + ' · ' + PCT(rate2033*100, 2) + ' sobre o faturamento (' + act.reducaoLabel + ')';
-  $('refCredito').textContent = '− ' + fmtBRL(credito) + ' · 26,5% sobre as compras com nota';
+  $('refDebito').textContent = fmtBRL(debito) + ' · ' + PCT(rate2033*100, 2) + ' sobre o faturamento (' + reducaoLabel + ')';
+  $('refCredito').textContent = '− ' + fmtBRL(credito) + ' · ' + PCT(REF_TOTAL*100, 1) + ' sobre as compras com nota';
   $('ref2033').textContent = fmtBRL(liquido);
   $('refDiff').textContent = (diff >= 0 ? '+ ' : '− ') + fmtBRL(Math.abs(diff)) + ' · ' + fmtVarPct(diffPct) + ' por mês';
+  $('refSaldoRow').hidden = saldo <= 0;
+  if(saldo > 0) $('refSaldo').textContent = fmtBRL(saldo);
   var v, insRatio = fat > 0 ? ins / fat : 0;
   if(diffPct > 5){
     v = '<strong>Para este perfil, a carga tende a subir.</strong> ';
@@ -1117,14 +1177,24 @@ function reformSim(){
   } else {
     v = '<strong>Para este perfil, a carga tende a ficar parecida.</strong> O crédito das compras com nota compensa boa parte do aumento da alíquota sobre as vendas.';
   }
-  if(act.reducao > 0){
-    v += ' A redução de ' + PCT(act.reducao*100, 0) + ' na alíquota ajuda: sem ela, o imposto de 2033 seria ' + fmtBRL(fat * REF_TOTAL - credito) + '.';
+  if(saldo > 0){
+    v += ' O crédito superou o débito: sobram ' + fmtBRL(saldo) + ' de crédito para abater nos próximos meses.';
+  }
+  if(reducao > 0){
+    v += ' A redução de ' + PCT(reducao*100, 0) + ' na alíquota ajuda: sem ela, o imposto de 2033 seria ' + fmtBRL(Math.max(0, fat * REF_TOTAL - credito)) + '.';
   }
   if(regime === 'simples'){
     v += ' Atenção: o DAS de hoje inclui IRPJ, CSLL e INSS patronal, que continuam existindo em 2033 — a comparação não é direta. E o cenário de 2033 acima, com crédito integral, só vale se a empresa optar por recolher IBS e CBS fora do DAS; dentro do DAS, não há crédito integral sobre as compras.';
+    if(rbt > 3600000){
+      v += ' Atenção: com RBT12 acima de R$ 3,6 milhões, ICMS e ISS saem do DAS pelo sublimite — o valor de hoje acima está superestimado, pois inclui ICMS/ISS que já seriam pagos fora do DAS.';
+    }
   }
   if(actKey === 'consultoria'){
-    v += ' Profissões intelectuais regulamentadas (advocacia, contabilidade, engenharia) têm redução de 30% (art. 127 da LC 214/2025) — para elas, a alíquota de 2033 seria 18,55%.';
+    if(regulada){
+      v += ' A redução de 30% (art. 127) já está aplicada: a alíquota de 2033 é de ' + PCT(rate2033*100, 2) + '.';
+    } else {
+      v += ' Profissões intelectuais regulamentadas (advocacia, contabilidade, engenharia) têm redução de 30% (art. 127 da LC 214/2025) — marque a opção acima e a alíquota de 2033 cai para ' + PCT(REF_TOTAL*0.7*100, 2) + '.';
+    }
   }
   $('refVerdict').innerHTML = v;
 }
@@ -1132,6 +1202,7 @@ $('refActivity').addEventListener('change', reformSim);
 $('refRegime').addEventListener('change', reformSim);
 $('refRevenue').addEventListener('input', reformSim);
 $('refInputs').addEventListener('input', reformSim);
+$('refRegulada').addEventListener('change', reformSim);
 
 loadTables(); loadHistorico(); simples(); icms(); chart('carga'); reformSim();
 
