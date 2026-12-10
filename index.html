@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Impostos no Brasil — valores, taxas e simuladores 2026</title>
+<meta name="description" content="Simule salário líquido, MEI, Simples Nacional e ICMS. Tabelas de 2026, porcentagens e comparação com anos anteriores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --surface2:#eef3ea; --ink:#10231a; --muted:#5b6b60;
+  --line:#d9e2d5; --green:#075e3a; --green2:#0a7a4b; --deep:#063324; --yellow:#f2c230;
+  --blue:#174ea6; --red:#c2410c; --soft-yellow:#fff3cf; --soft-blue:#e7eefc; --soft-red:#fdeadd;
+  --shadow:0 18px 45px rgba(6,51,36,.10); --radius:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1511;--surface:#13211a;--surface2:#182a20;--ink:#edf5ee;--muted:#a9bcae;--line:#294033;
+  --green:#35c37d;--green2:#55d696;--deep:#0d2b1e;--yellow:#f2c230;--blue:#7aa7ff;--red:#fb923c;
+  --soft-yellow:#332a10;--soft-blue:#172845;--soft-red:#3a2113;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select{font:inherit}
+button,select,input{min-height:44px}
+.wrap{width:min(1180px,calc(100% - 32px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;min-height:58px}
+.brand{font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.brand span{color:var(--green2)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 11px;white-space:nowrap;border-radius:999px}
+nav a:hover{background:var(--surface2);color:var(--ink)}
+.hero{padding:54px 0 34px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--soft-yellow);border:1px solid color-mix(in srgb,var(--yellow) 55%,transparent);
+  padding:6px 11px;border-radius:999px;font-size:.82rem;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green2)}
+h1{font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:.96;letter-spacing:-.055em;margin:20px 0 18px;max-width:760px}
+h1 em{font-style:normal;color:var(--green2)}
+.lead{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--muted);max-width:680px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;
+  font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+@media(prefers-color-scheme:dark){.btn.primary{background:var(--green2);color:#062015;border-color:var(--green2)}}
+.hero-note{color:var(--muted);font-size:.9rem;margin-top:14px}
+.donut-card{background:var(--deep);color:#f4fff7;border-radius:28px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow:hidden;position:relative}
+.donut-card:after{content:"";position:absolute;width:260px;height:260px;border:46px solid rgba(242,194,48,.16);border-radius:50%;right:-110px;top:-110px}
+.donut-card small{color:#b9d8c4;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+.donut-flex{display:flex;align-items:center;gap:22px;position:relative;z-index:1}
+.donut{width:148px;height:148px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--yellow) 0 32.4%,rgba(255,255,255,.16) 32.4% 100%)}
+.donut b{width:104px;height:104px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-size:1.55rem;letter-spacing:-.04em}
+.donut-card p{margin:0;color:#d7eadc}
+.donut-card strong{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kpi small{display:block;color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.kpi b{display:block;font-size:clamp(1.35rem,2.6vw,1.9rem);letter-spacing:-.04em;margin:5px 0 2px}
+.kpi p{margin:0;color:var(--muted);font-size:.9rem}
+section{padding:44px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.02;letter-spacing:-.045em;margin:0}
+.sec-head p{color:var(--muted);max-width:520px;margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.field{margin-bottom:20px}
+.field label{display:flex;justify-content:space-between;gap:14px;font-weight:800;margin-bottom:8px}
+.field label output{font-family:"IBM Plex Mono",monospace;color:var(--green);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--green2);height:44px;margin:0}
+.money-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=number],select{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);padding:0 13px;font-weight:700}
+.hint{color:var(--muted);font-size:.88rem;margin-top:6px}
+.result{background:var(--surface2);border-radius:18px;padding:22px}
+.result small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.74rem}
+.big{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.055em;line-height:1.05;margin:4px 0}
+.stack{display:flex;height:18px;border-radius:999px;overflow:hidden;background:var(--line);margin:18px 0 10px}
+.stack i{display:block;height:100%}
+.seg-net{background:var(--green2)} .seg-inss{background:var(--blue)} .seg-ir{background:var(--yellow)} .seg-other{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:.88rem}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row span{color:var(--muted)} .row b{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+.callout{border-radius:16px;padding:16px 18px;margin-top:16px;background:var(--soft-yellow)}
+.callout.blue{background:var(--soft-blue)} .callout.red{background:var(--soft-red)}
+.callout p{margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 18px;font-weight:800;cursor:pointer}
+.tab[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+@media(prefers-color-scheme:dark){.tab[aria-selected=true]{background:var(--green2);color:#062015}}
+[hidden]{display:none!important}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:var(--green2);border-radius:999px}
+.chart{display:grid;gap:12px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:54px 1fr 92px;gap:12px;align-items:center}
+.bar-row b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.track{height:30px;background:var(--surface2);border-radius:9px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:9px;transition:width .45s ease}
+.bar-row:last-child .fill{background:linear-gradient(90deg,#d99a06,var(--yellow))}
+.table-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mini-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.mini-table th,.mini-table td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mini-table th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:"IBM Plex Mono",monospace}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--surface2);font-weight:800;font-size:.82rem}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step b.year{font-size:1.7rem;letter-spacing:-.04em;color:var(--green)}
+.step h3{margin:6px 0 8px}.step p{margin:0;color:var(--muted)}
+.gov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gov{border-radius:18px;padding:22px;border:1px solid var(--line);background:var(--surface)}
+.gov h3{margin:0 0 6px;font-size:1.25rem}.gov .share{font-size:2rem;font-weight:900;letter-spacing:-.04em}
+.gov p{color:var(--muted);margin:8px 0 0}
+.sources{border-top:1px solid var(--line);padding:34px 0 54px;color:var(--muted)}
+.sources ul{columns:2;column-gap:40px;padding-left:18px}
+.sources li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:900px){
+  .hero-grid,.sim-grid,.table-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .gov-grid{grid-template-columns:1fr}
+  .sec-head{display:block}.sec-head p{margin-top:10px}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 24px)}
+  .brand{font-size:.95rem}
+  .topbar-in{flex-wrap:wrap;gap:0 10px;padding:8px 0 4px}
+  nav{order:2;width:100%;margin-left:0;flex-wrap:wrap;overflow:visible}
+  nav a{padding:8px 8px;font-size:.84rem}
+  .hero{padding-top:34px}.panel{padding:20px}.donut-card{padding:22px}
+  .donut-flex{align-items:flex-start}.donut{width:118px;height:118px}.donut b{width:82px;height:82px;font-size:1.25rem}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi p{font-size:.82rem}
+  .money-row{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:40px 1fr 98px;gap:8px;font-size:.9rem}
+  .bar-row b{font-size:.82rem;white-space:nowrap;text-align:right}
+  .sources ul{columns:1}
+  .mini-table{font-size:.88rem}.mini-table th,.mini-table td{padding:10px 4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <div class="brand">Impostos <span>no Brasil</span></div>
+  <nav aria-label="Seções">
+    <a href="#salario">Salário</a><a href="#empresa">MEI e Simples</a><a href="#icms">ICMS</a>
+    <a href="#historico">Histórico</a><a href="#tabelas">Tabelas</a><a href="#reforma">Reforma</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><i class="dot"></i> Tabelas de 2026 · conferidas em 9 de dezembro de 2026</span>
+      <h1>Quanto imposto você <em>realmente</em> paga?</h1>
+      <p class="lead">Valores, porcentagens e simuladores em linguagem direta: salário, MEI, Simples Nacional, ICMS por estado e a comparação com os anos anteriores.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#salario">Simular meu salário</a>
+        <a class="btn" href="#empresa">Simular minha empresa</a>
+      </div>
+      <p class="hero-note">Sem cadastro. Os valores que você digita ficam só nesta tela.</p>
+    </div>
+    <aside class="donut-card" aria-label="Carga tributária brasileira">
+      <small>Carga tributária · 2025</small>
+      <div class="donut-flex">
+        <div class="donut"><b>32,4%</b></div>
+        <p>De cada <strong>R$ 100</strong> produzidos no país, <strong>R$ 32,40</strong> foram arrecadados em tributos pela União, estados e municípios.</p>
+      </div>
+      <p>É o maior percentual da série do Tesouro Nacional desde 2010. Em 2024, eram 32,2% do PIB.</p>
+    </aside>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi"><small>Imposto de Renda</small><b>Até R$ 5.000</b><p>Isenção mensal em 2026; redução parcial até R$ 7.350.</p></article>
+    <article class="kpi"><small>Salário mínimo</small><b>R$ 1.621</b><p>Alta de 6,79% sobre os R$ 1.518 de 2025.</p></article>
+    <article class="kpi"><small>Teto do INSS</small><b>R$ 8.475,55</b><p>Contribuição do empregado limitada a cerca de R$ 988/mês.</p></article>
+    <article class="kpi"><small>ICMS interno</small><b>17% a 23%</b><p>Alíquota geral varia conforme o estado.</p></article>
+  </div>
+</div>
+
+<section id="salario"><div class="wrap">
+  <div class="sec-head"><h2>Salário líquido CLT</h2>
+  <p>INSS progressivo de 2026 + Imposto de Renda com a nova redução da Lei nº 15.270/2025. O cálculo escolhe automaticamente entre deduções legais e desconto simplificado de R$ 607,20.</p></div>
+  <div class="panel sim-grid">
+    <div>
+      <div class="field">
+        <label for="grossRange">Salário bruto mensal <output id="grossOut"></output></label>
+        <input id="grossRange" type="range" min="1600" max="30000" step="50" value="6000">
+        <div class="money-row">
+          <input id="grossInput" type="number" min="0" step="50" value="6000" aria-label="Salário bruto em reais">
+          <select id="dependents" aria-label="Número de dependentes">
+            <option value="0">Sem dependentes</option><option value="1">1 dependente</option>
+            <option value="2">2 dependentes</option><option value="3">3 dependentes</option><option value="4">4 dependentes</option>
+          </select>
+        </div>
+        <p class="hint">Cada dependente reduz a base do IR em R$ 189,59/mês, quando as deduções legais são mais vantajosas.</p>
+      </div>
+      <div class="field">
+        <label for="otherInput">Outros descontos mensais</label>
+        <input id="otherInput" type="number" min="0" step="10" value="0" placeholder="Ex.: vale-transporte, plano de saúde">
+        <p class="hint">Opcional. Não entra na base do INSS nem do IR nesta simulação.</p>
+      </div>
+      <div class="callout" id="salaryCallout"><p></p></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <small>Você recebe aproximadamente</small>
+      <div class="big" id="netValue"></div>
+      <div class="stack" aria-hidden="true">
+        <i class="seg-net" id="segNet"></i><i class="seg-inss" id="segInss"></i><i class="seg-ir" id="segIr"></i><i class="seg-other" id="segOther"></i>
+      </div>
+      <div class="legend">
+        <span><i class="seg-net"></i>Líquido</span><span><i class="seg-inss"></i>INSS</span>
+        <span><i class="seg-ir"></i>IR</span><span><i class="seg-other"></i>Outros</span>
+      </div>
+      <div class="rows">
+        <div class="row"><span>INSS</span><b id="inssValue"></b></div>
+        <div class="row"><span>Imposto de Renda</span><b id="irValue"></b></div>
+        <div class="row"><span>Desconto total</span><b id="discountValue"></b></div>
+        <div class="row"><span>Peso dos descontos no bruto</span><b id="effectiveValue"></b></div>
+        <div class="row"><span>Mesmo salário pelas regras de 2025</span><b id="net2025Value"></b></div>
+        <div class="row"><span>Diferença em 2026</span><b id="diffValue"></b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="empresa"><div class="wrap">
+  <div class="sec-head"><h2>MEI e Simples Nacional</h2>
+  <p>Para quem empreende: o DAS fixo do MEI em 2026 e a alíquota efetiva do Simples, que quase nunca é a alíquota nominal da tabela.</p></div>
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Tipo de empresa">
+      <button class="tab" id="tabMei" role="tab" aria-selected="true" aria-controls="panelMei">MEI</button>
+      <button class="tab" id="tabSimples" role="tab" aria-selected="false" aria-controls="panelSimples">Simples Nacional</button>
+    </div>
+
+    <div id="panelMei" role="tabpanel" class="sim-grid">
+      <div>
+        <div class="field"><label for="meiType">Atividade</label>
+          <select id="meiType">
+            <option value="82.05">Comércio ou indústria — DAS de R$ 82,05</option>
+            <option value="86.05" selected>Serviços — DAS de R$ 86,05</option>
+            <option value="87.05">Comércio e serviços — DAS de R$ 87,05</option>
+          </select>
+          <p class="hint">Composição: INSS de R$ 81,05 (5% do salário mínimo) + R$ 1 de ICMS e/ou R$ 5 de ISS.</p>
+        </div>
+        <div class="field">
+          <label for="meiRevenue">Faturamento mensal médio <output id="meiRevenueOut"></output></label>
+          <input id="meiRevenue" type="range" min="500" max="10000" step="100" value="5000">
+        </div>
+        <div class="callout blue"><p>O limite do MEI continua em <strong>R$ 81.000 por ano</strong> em 2026. O DAS vence no dia 20 de cada mês.</p></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <small>DAS mensal</small><div class="big" id="meiDas"></div>
+        <div class="rows">
+          <div class="row"><span>Peso sobre o faturamento do mês</span><b id="meiPercent"></b></div>
+          <div class="row"><span>DAS em 12 meses</span><b id="meiYear"></b></div>
+          <div class="row"><span>Faturamento anual projetado</span><b id="meiAnnual"></b></div>
+        </div>
+        <p class="hint" id="meiLimitText"></p>
+        <div class="progress" aria-hidden="true"><i id="meiProgress"></i></div>
+      </div>
+    </div>
+
+    <div id="panelSimples" role="tabpanel" class="sim-grid" hidden>
+      <div>
+        <div class="field"><label for="annex">Anexo do Simples</label>
+          <select id="annex">
+            <option value="0">Anexo I — Comércio</option>
+            <option value="1">Anexo II — Indústria</option>
+            <option value="2" selected>Anexo III — Serviços</option>
+            <option value="3">Anexo IV — Serviços específicos*</option>
+            <option value="4">Anexo V — Serviços intelectuais/TI</option>
+          </select>
+          <p class="hint">*No Anexo IV, a contribuição patronal ao INSS fica fora do DAS.</p>
+        </div>
+        <div class="field">
+          <label for="rbt12">Receita dos últimos 12 meses (RBT12) <output id="rbt12Out"></output></label>
+          <input id="rbt12" type="range" min="30000" max="4800000" step="10000" value="360000">
+        </div>
+        <div class="field"><label for="monthRevenue">Receita deste mês</label>
+          <input id="monthRevenue" type="number" min="0" step="500" value="30000">
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <small>DAS estimado no mês</small><div class="big" id="simplesDas"></div>
+        <div class="rows">
+          <div class="row"><span>Faixa</span><b id="simplesBand"></b></div>
+          <div class="row"><span>Alíquota nominal da tabela</span><b id="simplesNominal"></b></div>
+          <div class="row"><span>Alíquota efetiva que você paga</span><b id="simplesEffective"></b></div>
+        </div>
+        <div class="callout"><p>Fórmula oficial: <strong>(RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12</strong>. Acima de R$ 3,6 milhões, ICMS/ISS saem do DAS pelo sublimite.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="icms"><div class="wrap">
+  <div class="sec-head"><h2>ICMS dentro do preço</h2>
+  <p>O ICMS é calculado “por dentro”: numa compra de R$ 100 com alíquota de 18%, são R$ 18 de imposto embutidos no preço — não R$ 18 somados depois.</p></div>
+  <div class="panel sim-grid">
+    <div>
+      <div class="field"><label for="uf">Estado da compra</label><select id="uf"></select>
+      <p class="hint">Alíquota interna geral de 2026. Produtos específicos podem ter alíquota menor, maior ou adicional de fundo de combate à pobreza.</p></div>
+      <div class="field"><label for="purchase">Valor da compra</label>
+      <input id="purchase" type="number" min="0" step="10" value="500"></div>
+      <div class="callout blue"><p id="icmsCompare"></p></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <small>ICMS embutido</small><div class="big" id="icmsValue"></div>
+      <div class="rows">
+        <div class="row"><span>Alíquota geral</span><b id="icmsRate"></b></div>
+        <div class="row"><span>Preço sem esse ICMS</span><b id="priceWithout"></b></div>
+        <div class="row"><span>Menor alíquota do país</span><b>17% · ES, MT, MS, RS e SC</b></div>
+        <div class="row"><span>Maior alíquota do país</span><b>23% · Maranhão</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="historico"><div class="wrap">
+  <div class="sec-head"><h2>Comparação com anos anteriores</h2>
+  <p>Troque o indicador e veja a evolução. A carga tributária usa a série revisada do Tesouro Nacional; os demais valores são os vigentes em cada ano.</p></div>
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Indicador histórico">
+      <button class="tab hist-tab" data-series="carga" aria-selected="true">Carga tributária (% do PIB)</button>
+      <button class="tab hist-tab" data-series="minimo" aria-selected="false">Salário mínimo</button>
+      <button class="tab hist-tab" data-series="ir" aria-selected="false">Isenção do IR</button>
+    </div>
+    <div class="chart" id="chart" aria-live="polite"></div>
+    <div class="callout" id="chartNote"><p></p></div>
+  </div>
+</div></section>
+
+<section id="tabelas"><div class="wrap">
+  <div class="sec-head"><h2>As tabelas de 2026</h2>
+  <p>Os números que alimentam os simuladores acima, direto das fontes oficiais.</p></div>
+  <div class="table-grid">
+    <article class="panel">
+      <h3>Imposto de Renda mensal</h3>
+      <table class="mini-table"><thead><tr><th>Base de cálculo</th><th>Alíquota</th><th>Deduzir</th></tr></thead><tbody>
+        <tr><td>Até R$ 2.428,80</td><td><span class="pill">Isento</span></td><td>—</td></tr>
+        <tr><td>R$ 2.428,81 a R$ 2.826,65</td><td>7,5%</td><td>R$ 182,16</td></tr>
+        <tr><td>R$ 2.826,66 a R$ 3.751,05</td><td>15%</td><td>R$ 394,16</td></tr>
+        <tr><td>R$ 3.751,06 a R$ 4.664,68</td><td>22,5%</td><td>R$ 675,49</td></tr>
+        <tr><td>Acima de R$ 4.664,68</td><td>27,5%</td><td>R$ 908,73</td></tr>
+      </tbody></table>
+      <div class="callout"><p><strong>Nova redução:</strong> rendimentos de até R$ 5.000 têm o imposto zerado. Entre R$ 5.000,01 e R$ 7.350, a redução é de R$ 978,62 − (0,133145 × rendimento).</p></div>
+    </article>
+    <article class="panel">
+      <h3>INSS do empregado</h3>
+      <table class="mini-table"><thead><tr><th>Salário de contribuição</th><th>Alíquota</th><th>Na faixa</th></tr></thead><tbody>
+        <tr><td>Até R$ 1.621,00</td><td>7,5%</td><td>progressiva</td></tr>
+        <tr><td>R$ 1.621,01 a R$ 2.902,84</td><td>9%</td><td>progressiva</td></tr>
+        <tr><td>R$ 2.902,85 a R$ 4.354,27</td><td>12%</td><td>progressiva</td></tr>
+        <tr><td>R$ 4.354,28 a R$ 8.475,55</td><td>14%</td><td>progressiva</td></tr>
+      </tbody></table>
+      <div class="callout blue"><p>Cada alíquota vale só para a fatia do salário dentro da faixa. Quem ganha R$ 6.000 não paga 14% sobre tudo: paga cerca de <strong>10,7%</strong> no total.</p></div>
+    </article>
+  </div>
+
+  <div class="gov-grid" style="margin-top:18px">
+    <article class="gov"><h3>União</h3><div class="share">21,6% do PIB</div><p>IR, INSS, PIS/Cofins, IPI, IOF e contribuições. É a maior fatia da arrecadação de 2025.</p></article>
+    <article class="gov"><h3>Estados</h3><div class="share">8,38% do PIB</div><p>Principalmente ICMS, além de IPVA e ITCMD sobre heranças e doações.</p></article>
+    <article class="gov"><h3>Municípios</h3><div class="share">2,42% do PIB</div><p>ISS sobre serviços, IPTU e ITBI na compra de imóveis.</p></article>
+  </div>
+</div></section>
+
+<section id="reforma"><div class="wrap">
+  <div class="sec-head"><h2>Reforma tributária: o que vem aí</h2>
+  <p>ICMS, ISS, PIS, Cofins e IPI serão substituídos gradualmente pelo IBS e pela CBS. 2026 é o ano de teste.</p></div>
+  <div class="timeline">
+    <article class="step"><b class="year">2026</b><h3>Ano de teste</h3><p>CBS de 0,9% e IBS de 0,1% destacados na nota fiscal, com dispensa de recolhimento para quem cumpre as obrigações. Os tributos atuais continuam.</p></article>
+    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e a CBS passa a ser cobrada pela alíquota de referência.</p></article>
+    <article class="step"><b class="year">2029–2032</b><h3>Transição</h3><p>ICMS e ISS diminuem ano a ano enquanto o IBS cresce na mesma proporção.</p></article>
+    <article class="step"><b class="year">2033</b><h3>Novo sistema completo</h3><p>ICMS e ISS deixam de existir. Ficam IBS (estados e municípios) e CBS (União), com imposto cobrado no destino.</p></article>
+  </div>
+</div></section>
+
+<footer class="sources"><div class="wrap">
+  <h2 style="font-size:1.4rem;margin-bottom:12px">Fontes e conferência</h2>
+  <p><strong>Sobre a atualização:</strong> esta versão é uma fotografia das tabelas conferidas em <strong>9 de dezembro de 2026</strong> e não busca dados novos sozinha. A atualização automática entra na exportação para o GitHub, com uma rotina gratuita (GitHub Actions) conferindo as fontes oficiais e republicando a página quando algo mudar.</p>
+  <p>Simulações são estimativas para a parcela fixa da remuneração e não substituem a folha oficial nem orientação contábil. Antes de recolher qualquer tributo, confirme na fonte oficial:</p>
+  <ul>
+    <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" target="_blank" rel="noopener">Receita Federal — tabelas do IRPF 2026</a></li>
+    <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025" target="_blank" rel="noopener">Receita Federal — exemplos da Lei nº 15.270/2025</a></li>
+    <li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal" target="_blank" rel="noopener">INSS — tabela de contribuição mensal 2026</a></li>
+    <li><a href="https://www.gov.br/tesouronacional/pt-br/noticias/carga-tributaria-bruta-do-governo-geral-atinge-32-40-do-pib-em-2025" target="_blank" rel="noopener">Tesouro Nacional — carga tributária de 2025</a></li>
+    <li><a href="https://contaazul.com/blog/tabela-simples-nacional-completa/" target="_blank" rel="noopener">Simples Nacional — anexos e alíquotas (LC nº 123/2006)</a></li>
+    <li><a href="https://www.serasa.com.br/limpa-nome-online/blog/o-que-acontece-se-nao-pagar-o-das-mei/" target="_blank" rel="noopener">DAS-MEI 2026 — valores por atividade</a></li>
+    <li><a href="https://www.barbieriadvogados.com/tabela-icms-2026/" target="_blank" rel="noopener">ICMS 2026 — alíquotas internas por estado</a></li>
+    <li><a href="https://www.barbieriadvogados.com/ibs-e-cbs/" target="_blank" rel="noopener">IBS e CBS — cronograma da reforma tributária</a></li>
+  </ul>
+</div></footer>
+</main>
+
+<script>
+var BRL = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+var PCT = function(v,d){ return v.toLocaleString('pt-BR',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d}) + '%'; };
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isNaN(v)||v<0 ? 0 : v; }
+
+/* ---------- Salário ---------- */
+var INSS_2026 = [[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]];
+var INSS_2025 = [[1518,.075],[2793.88,.09],[4190.83,.12],[8157.41,.14]];
+function inssCalc(gross,brackets){
+  var total=0, prev=0;
+  for(var i=0;i<brackets.length;i++){
+    var cap=brackets[i][0], rate=brackets[i][1];
+    if(gross>prev) total += (Math.min(gross,cap)-prev)*rate;
+    prev=cap;
+  }
+  return total;
+}
+function irTable(base){
+  if(base<=2428.80) return 0;
+  if(base<=2826.65) return base*.075-182.16;
+  if(base<=3751.05) return base*.15-394.16;
+  if(base<=4664.68) return base*.225-675.49;
+  return base*.275-908.73;
+}
+function irCalc(gross,inss,deps,withReduction){
+  var legal = inss + deps*189.59;
+  var deduction = Math.max(legal,607.20);
+  var tax = Math.max(0, irTable(Math.max(0,gross-deduction)));
+  if(withReduction){
+    if(gross<=5000) tax = 0;
+    else if(gross<=7350) tax = Math.max(0, tax - Math.max(0,978.62-0.133145*gross));
+  }
+  return tax;
+}
+function salary(){
+  var gross = num('grossInput'), deps = parseInt($('dependents').value,10), other = num('otherInput');
+  $('grossOut').textContent = BRL.format(gross);
+  var inss = inssCalc(gross,INSS_2026);
+  var ir = irCalc(gross,inss,deps,true);
+  var net = Math.max(0,gross-inss-ir-other);
+  var inss25 = inssCalc(gross,INSS_2025);
+  var ir25 = irCalc(gross,inss25,deps,false);
+  var net25 = Math.max(0,gross-inss25-ir25-other);
+  $('netValue').textContent = BRL.format(net);
+  $('inssValue').textContent = BRL.format(inss) + (gross>0?' · '+PCT(inss/gross*100):'');
+  $('irValue').textContent = BRL.format(ir) + (gross>0?' · '+PCT(ir/gross*100):'');
+  $('discountValue').textContent = BRL.format(gross-net);
+  $('effectiveValue').textContent = gross>0 ? PCT((gross-net)/gross*100) : '0%';
+  $('net2025Value').textContent = BRL.format(net25);
+  var diff = net-net25;
+  $('diffValue').textContent = (diff>=0?'+ ':'− ') + BRL.format(Math.abs(diff)) + '/mês';
+  var parts = [[net,'segNet'],[inss,'segInss'],[ir,'segIr'],[other,'segOther']];
+  parts.forEach(function(p){ $(p[1]).style.width = gross>0 ? (p[0]/gross*100)+'%' : '0%'; });
+  var msg;
+  if(gross<=5000) msg = '<strong>Isento de Imposto de Renda.</strong> Em 2026, rendimentos de até R$ 5.000 têm o IR zerado pela Lei nº 15.270/2025. O desconto que resta é o INSS.';
+  else if(gross<=7350) msg = '<strong>Redução parcial do IR.</strong> Você está na faixa de transição: quanto mais perto de R$ 7.350, menor o desconto no imposto.';
+  else msg = '<strong>Sem a nova redução.</strong> Acima de R$ 7.350 vale a tabela progressiva cheia, com alíquota marginal de até 27,5% sobre a base.';
+  $('salaryCallout').innerHTML = '<p>'+msg+'</p>';
+}
+$('grossRange').addEventListener('input',function(){ $('grossInput').value=this.value; salary(); });
+$('grossInput').addEventListener('input',function(){ $('grossRange').value=Math.min(30000,Math.max(1600,num('grossInput'))); salary(); });
+$('dependents').addEventListener('change',salary);
+$('otherInput').addEventListener('input',salary);
+
+/* ---------- MEI / Simples ---------- */
+function showTab(mei){
+  $('tabMei').setAttribute('aria-selected',mei); $('tabSimples').setAttribute('aria-selected',!mei);
+  $('panelMei').hidden=!mei; $('panelSimples').hidden=mei;
+}
+$('tabMei').addEventListener('click',function(){showTab(true)});
+$('tabSimples').addEventListener('click',function(){showTab(false)});
+
+function mei(){
+  var das=parseFloat($('meiType').value), rev=num('meiRevenue');
+  $('meiRevenueOut').textContent=BRL.format(rev);
+  $('meiDas').textContent=BRL.format(das);
+  $('meiPercent').textContent=rev>0?PCT(das/rev*100,2):'—';
+  $('meiYear').textContent=BRL.format(das*12);
+  var annual=rev*12;
+  $('meiAnnual').textContent=BRL.format(annual);
+  var pctLimit=Math.min(100,annual/81000*100);
+  $('meiProgress').style.width=pctLimit+'%';
+  $('meiProgress').style.background=annual>81000?'var(--red)':'var(--green2)';
+  $('meiLimitText').textContent=annual>81000
+    ? 'Atenção: a projeção passa do limite de R$ 81.000/ano. Nesse ritmo, o MEI seria desenquadrado.'
+    : 'Você usaria '+PCT(pctLimit,0)+' do limite anual de R$ 81.000 do MEI.';
+}
+$('meiType').addEventListener('change',mei);
+$('meiRevenue').addEventListener('input',mei);
+
+var ANNEXES=[
+  [[180000,.04,0],[360000,.073,5940],[720000,.095,13860],[1800000,.107,22500],[3600000,.143,87300],[4800000,.19,378000]],
+  [[180000,.045,0],[360000,.078,5940],[720000,.10,13860],[1800000,.112,22500],[3600000,.147,85500],[4800000,.30,720000]],
+  [[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]],
+  [[180000,.045,0],[360000,.09,8100],[720000,.102,12420],[1800000,.14,39780],[3600000,.22,183780],[4800000,.33,828000]],
+  [[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]]
+];
+function simples(){
+  var table=ANNEXES[parseInt($('annex').value,10)], rbt=num('rbt12'), month=num('monthRevenue');
+  $('rbt12Out').textContent=BRL.format(rbt);
+  var idx=table.findIndex(function(b){return rbt<=b[0]});
+  if(idx<0) idx=table.length-1;
+  var band=table[idx], nominal=band[1], deduct=band[2];
+  var effective=rbt>0?Math.max(0,(rbt*nominal-deduct)/rbt):nominal;
+  $('simplesDas').textContent=BRL.format(month*effective);
+  $('simplesBand').textContent=(idx+1)+'ª faixa · até '+BRL.format(band[0]);
+  $('simplesNominal').textContent=PCT(nominal*100,2);
+  $('simplesEffective').textContent=PCT(effective*100,2);
+}
+$('annex').addEventListener('change',simples);
+$('rbt12').addEventListener('input',simples);
+$('monthRevenue').addEventListener('input',simples);
+
+/* ---------- ICMS ---------- */
+var UFS=[['AC','Acre',19],['AL','Alagoas',20.5],['AP','Amapá',18],['AM','Amazonas',20],['BA','Bahia',20.5],
+['CE','Ceará',20],['DF','Distrito Federal',20],['ES','Espírito Santo',17],['GO','Goiás',19],['MA','Maranhão',23],
+['MT','Mato Grosso',17],['MS','Mato Grosso do Sul',17],['MG','Minas Gerais',18],['PA','Pará',19],['PB','Paraíba',20],
+['PR','Paraná',19.5],['PE','Pernambuco',20.5],['PI','Piauí',22.5],['RJ','Rio de Janeiro',22],['RN','Rio Grande do Norte',20],
+['RS','Rio Grande do Sul',17],['RO','Rondônia',19.5],['RR','Roraima',20],['SC','Santa Catarina',17],['SP','São Paulo',18],
+['SE','Sergipe',19],['TO','Tocantins',20]];
+var ufSel=$('uf');
+UFS.forEach(function(u){
+  var o=document.createElement('option'); o.value=u[2]; o.textContent=u[1]+' ('+u[0]+') — '+PCT(u[2]);
+  if(u[0]==='SP') o.selected=true;
+  ufSel.appendChild(o);
+});
+function icms(){
+  var rate=parseFloat(ufSel.value)/100, price=num('purchase');
+  var tax=price*rate;
+  $('icmsValue').textContent=BRL.format(tax);
+  $('icmsRate').textContent=PCT(rate*100);
+  $('priceWithout').textContent=BRL.format(price-tax);
+  var cheapest=price*0.17, priciest=price*0.23;
+  $('icmsCompare').innerHTML='Na mesma compra, o ICMS embutido iria de <strong>'+BRL.format(cheapest)+
+    '</strong> num estado de 17% a <strong>'+BRL.format(priciest)+'</strong> no Maranhão (23%).';
+}
+ufSel.addEventListener('change',icms);
+$('purchase').addEventListener('input',icms);
+
+/* ---------- Histórico ---------- */
+var SERIES={
+  carga:{data:[[2019,30.4],[2020,29.2],[2021,30.9],[2022,31.2],[2023,30.3],[2024,32.2],[2025,32.4]],
+    fmt:function(v){return PCT(v)}, min:26,
+    note:'<strong>2025 bateu o recorde da série:</strong> 32,4% do PIB, puxado pelo Imposto de Renda retido na fonte e pelas contribuições à Previdência. A queda de 2023 reflete, em parte, a redução de tributos sobre combustíveis.'},
+  minimo:{data:[[2022,1212],[2023,1320],[2024,1412],[2025,1518],[2026,1621]],
+    fmt:function(v){return BRL.format(v)}, min:0,
+    note:'<strong>De R$ 1.212 para R$ 1.621 em cinco anos:</strong> alta nominal de 33,7%. Como INSS do MEI e vários benefícios acompanham o mínimo, ele mexe direto no bolso de milhões de pessoas.'},
+  ir:{data:[[2022,1903.98],[2023,2112],[2024,2259.20],[2025,2428.80],[2026,5000]],
+    fmt:function(v){return BRL.format(v)}, min:0,
+    note:'<strong>O salto de 2026 é a maior mudança em décadas:</strong> a faixa de isenção da tabela foi de R$ 1.903,98 (congelada até 2023) para R$ 2.428,80 — e a nova redução zera o imposto de quem ganha até R$ 5.000.'}
+};
+function chart(key){
+  var s=SERIES[key], max=Math.max.apply(null,s.data.map(function(d){return d[1]}));
+  $('chart').innerHTML=s.data.map(function(d){
+    var w=((d[1]-s.min)/(max-s.min)*100).toFixed(1);
+    return '<div class="bar-row"><span>'+d[0]+'</span><div class="track"><div class="fill" style="width:'+w+'%"></div></div><b>'+s.fmt(d[1])+'</b></div>';
+  }).join('');
+  $('chartNote').innerHTML='<p>'+s.note+'</p>';
+  document.querySelectorAll('.hist-tab').forEach(function(b){
+    b.setAttribute('aria-selected', b.dataset.series===key);
+  });
+}
+document.querySelectorAll('.hist-tab').forEach(function(b){
+  b.addEventListener('click',function(){chart(b.dataset.series)});
+});
+
+salary(); mei(); simples(); icms(); chart('carga');
+</script>
+</body>
+</html>
