@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Impostos no Brasil — valores, taxas e simuladores 2026</title>
-<meta name="description" content="Simule salário líquido, MEI, Simples Nacional e ICMS. Tabelas de 2026, porcentagens e comparação com anos anteriores.">
+<meta name="description" content="Simule salário líquido, MEI, Simples Nacional, ICMS e a reforma tributária (IBS e CBS). Tabelas de 2026, porcentagens e comparação com anos anteriores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <div class="brand">Impostos <span>no Brasil</span></div>
   <nav aria-label="Seções">
     <a href="#salario">Salário</a><a href="#empresa">MEI e Simples</a><a href="#icms">ICMS</a>
-    <a href="#historico">Histórico</a><a href="#comparador">Ano X vs hoje</a><a href="#tabelas">Tabelas</a><a href="#reforma">Reforma</a>
+    <a href="#historico">Histórico</a><a href="#comparador">Ano X vs hoje</a><a href="#tabelas">Tabelas</a><a href="#reforma">Reforma</a><a href="#simular-reforma">Simular reforma</a>
   </nav>
 </div></header>
 
@@ -402,19 +402,121 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 </div></section>
 
 <section id="reforma"><div class="wrap">
-  <div class="sec-head"><h2>Reforma tributária: o que vem aí</h2>
-  <p>ICMS, ISS, PIS, Cofins e IPI serão substituídos gradualmente pelo IBS e pela CBS. 2026 é o ano de teste.</p></div>
+  <div class="sec-head"><h2>IBS e CBS: como funciona</h2>
+  <p>A maior mudança nos impostos do Brasil em décadas, explicada sem juridiquês. Os valores da reforma abaixo são <strong>estimativas</strong> — a alíquota final ainda será fixada.</p></div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <div class="callout" style="margin-top:0"><p><strong>Em uma frase:</strong> cinco impostos sobre o consumo — PIS, Cofins, IPI, ICMS e ISS — serão trocados por dois: a <strong>CBS</strong>, federal, e o <strong>IBS</strong>, de estados e municípios. Juntos, eles formam o chamado <strong>IVA dual</strong>: um imposto sobre o valor agregado, em que cada empresa paga sobre o que vende e abate o que já pagou nas compras.</p></div>
+    <table class="mini-table" style="margin-top:18px"><thead><tr><th>Novo tributo</th><th>Quem cobra</th><th>Substitui</th><th>Alíquota de referência*</th></tr></thead><tbody>
+      <tr><td><strong>CBS</strong> — Contribuição sobre Bens e Serviços</td><td>União</td><td>PIS e Cofins (o IPI é zerado)</td><td>~8,8%</td></tr>
+      <tr><td><strong>IBS</strong> — Imposto sobre Bens e Serviços</td><td>Estados e municípios</td><td>ICMS e ISS</td><td>~17,7%</td></tr>
+      <tr><td><strong>Total (CBS + IBS)</strong></td><td>—</td><td>—</td><td><strong>~26,5%</strong></td></tr>
+    </tbody></table>
+    <p class="hint">* Estimativa de referência para 2033. O valor final será fixado por resolução do Senado, e a lei trava a soma das alíquotas de referência em 26,5% até 2030. Base legal: Emenda Constitucional nº 132/2023, Lei Complementar nº 214/2025 e Lei Complementar nº 227/2026 (Comitê Gestor do IBS).</p>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h3>Sobre o que incide?</h3>
+    <p>Sobre a <strong>venda de bens</strong> e a <strong>prestação de serviços</strong>. Entram também a locação de imóveis, o arrendamento e o licenciamento de software. O que não é venda nem serviço — como o salário — não entra no IBS/CBS.</p>
+    <h3>Onde é cobrado?</h3>
+    <p><strong>No destino:</strong> no estado e no município de quem compra, e não de onde a empresa está. Hoje o ICMS é cobrado na origem, o que alimenta a guerra fiscal entre estados; com o IBS, essa disputa perde o sentido.</p>
+    <h3>Como se calcula?</h3>
+    <p><strong>“Por fora”:</strong> a alíquota incide sobre o preço, e o imposto é somado a ele. Numa venda de R$ 1.000 com a alíquota cheia estimada de 26,5%, o imposto é R$ 265 e o cliente paga R$ 1.265. A empresa <strong>abate como crédito</strong> o IBS e a CBS que pagou nas compras com nota fiscal idônea — por isso o nome “valor agregado”: só se paga imposto sobre o valor que a empresa adicionou. Não gera crédito o que for comprado para uso pessoal (do sócio, por exemplo).</p>
+    <h3>Quanto custa?</h3>
+    <p>A alíquota de referência é <strong>estimada em ~26,5%</strong> no total (CBS ~8,8% + IBS ~17,7%). Ela <strong>ainda não é definitiva</strong>: o valor final será fixado por resolução do Senado, e a lei trava a soma em 26,5% até 2030. Nem todo mundo paga a alíquota cheia — há reduções de 30% e 60% e alíquota zero para alguns casos, como você vê em “o que muda por tipo de negócio” abaixo.</p>
+  </div>
+
+  <div class="gov-grid" style="margin-bottom:18px">
+    <article class="gov"><h3>Imposto Seletivo</h3><p>Um imposto federal a mais, cobrado <strong>uma única vez</strong>, sobre produtos que fazem mal à saúde ou ao meio ambiente: cigarros, bebidas alcoólicas e açucaradas, veículos e bens minerais. Começa em 2027 e <strong>não gera crédito</strong> para quem compra.</p></article>
+    <article class="gov"><h3>Split payment</h3><p>O <strong>pagamento dividido</strong>: quando o cliente paga com cartão ou outro meio eletrônico, o banco separa na hora a parte do imposto e manda direto para o fisco; o vendedor recebe só o valor líquido. Entre empresas, é opcional a partir de 2027.</p></article>
+    <article class="gov"><h3>Cashback</h3><p>Devolução de imposto para famílias de baixa renda inscritas no <strong>CadÚnico</strong>: parte do IBS e da CBS pagos volta para a família nas contas de energia elétrica, água, esgoto e gás de cozinha e na compra de itens da cesta básica.</p></article>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h3>O que muda por tipo de negócio</h3>
+    <table class="mini-table"><thead><tr><th>Negócio</th><th>O que muda</th></tr></thead><tbody>
+      <tr><td><strong>Comércio</strong></td><td>Paga a alíquota cheia (26,5% estimada) sobre a venda, com crédito integral sobre as compras com nota. Quem compra muito com nota sente menos o aumento.</td></tr>
+      <tr><td><strong>Prestadores de serviço</strong> (consultoria, software, marketing)</td><td>Pagam a alíquota cheia. Como a folha de salários <strong>não gera crédito</strong> de IBS/CBS, a carga sobre a receita tende a subir — é o perfil mais afetado.</td></tr>
+      <tr><td><strong>Saúde</strong></td><td><strong>Redução de 60%</strong>: paga 40% da alíquota de referência (cerca de 10,6% estimada).</td></tr>
+      <tr><td><strong>Profissões intelectuais</strong> (advocacia, contabilidade, engenharia e outras regulamentadas)</td><td><strong>Redução de 30%</strong> (art. 127 da LC nº 214/2025): paga 70% da alíquota de referência (cerca de 18,55% estimada).</td></tr>
+      <tr><td><strong>Simples Nacional</strong></td><td>Continua existindo. A partir de 2027, a empresa pode optar por recolher IBS e CBS <strong>fora do DAS</strong>, pelo regime regular, com crédito integral para o cliente. A opção vale por semestre e é irretratável em cada período; os prazos são definidos pelo Comitê Gestor do Simples Nacional (CGSN) — confirme o prazo vigente no Portal do Simples Nacional antes de decidir. Dentro do DAS, a empresa não toma crédito sobre as compras e o cliente só aproveita o imposto efetivamente pago no DAS.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec-head" style="margin-top:8px"><h2 style="font-size:1.6rem">O calendário da transição</h2>
+  <p>ICMS, ISS, PIS, Cofins e IPI não somem de uma vez: a troca é gradual até 2033.</p></div>
   <div class="timeline">
-    <article class="step"><b class="year">2026</b><h3>Ano de teste</h3><p>CBS de 0,9% e IBS de 0,1% destacados na nota fiscal, com dispensa de recolhimento para quem cumpre as obrigações. Os tributos atuais continuam.</p></article>
-    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e a CBS passa a ser cobrada pela alíquota de referência.</p></article>
-    <article class="step"><b class="year">2029–2032</b><h3>Transição</h3><p>ICMS e ISS diminuem ano a ano enquanto o IBS cresce na mesma proporção.</p></article>
-    <article class="step"><b class="year">2033</b><h3>Novo sistema completo</h3><p>ICMS e ISS deixam de existir. Ficam IBS (estados e municípios) e CBS (União), com imposto cobrado no destino.</p></article>
+    <article class="step"><b class="year">2026</b><h3>Ano de teste</h3><p>CBS de 0,9% e IBS de 0,1% destacados na nota fiscal, sem cobrança para quem cumpre as obrigações. Simples e MEI não recolhem as alíquotas de teste. Os tributos atuais continuam.</p></article>
+    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e começa o Imposto Seletivo. A CBS passa a ser cobrada pela alíquota de referência.</p></article>
+    <article class="step"><b class="year">2027–2028</b><h3>IBS segue em teste</h3><p>O IBS continua em 0,1% (0,05% estadual + 0,05% municipal) enquanto a CBS já vale cheia.</p></article>
+    <article class="step"><b class="year">2029–2032</b><h3>Transição</h3><p>ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais, e o IBS sobe para 10%, 20%, 30% e 40% (veja a tabela abaixo).</p></article>
+    <article class="step"><b class="year">2033</b><h3>Sistema pleno</h3><p>ICMS e ISS deixam de existir. Ficam IBS (estados e municípios) e CBS (União), com imposto cobrado no destino.</p></article>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <table class="mini-table"><thead><tr><th>Ano</th><th>ICMS e ISS</th><th>IBS</th></tr></thead><tbody>
+      <tr><td>2029</td><td>90% da alíquota atual</td><td>10% da alíquota cheia</td></tr>
+      <tr><td>2030</td><td>80% da alíquota atual</td><td>20% da alíquota cheia</td></tr>
+      <tr><td>2031</td><td>70% da alíquota atual</td><td>30% da alíquota cheia</td></tr>
+      <tr><td>2032</td><td>60% da alíquota atual</td><td>40% da alíquota cheia</td></tr>
+      <tr><td><strong>2033</strong></td><td><strong>extintos</strong></td><td><strong>100% — sistema pleno</strong></td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section id="simular-reforma"><div class="wrap">
+  <div class="sec-head"><h2>Simule a reforma no seu negócio</h2>
+  <p>Compare o que o seu negócio paga hoje em tributos sobre o consumo com o que pagaria em 2033, com IBS e CBS. É uma <strong>estimativa</strong>, não o cálculo final do imposto.</p></div>
+  <div class="panel sim-grid">
+    <div>
+      <div class="field"><label for="refActivity">Tipo de atividade</label>
+        <select id="refActivity">
+          <option value="comercio" selected>Comércio</option>
+          <option value="consultoria">Consultoria, software ou marketing</option>
+          <option value="salao">Salão e beleza</option>
+          <option value="saude">Saúde (clínica, consultório)</option>
+          <option value="construcao">Construção</option>
+          <option value="alimentacao">Alimentação / restaurante</option>
+        </select>
+      </div>
+      <div class="field"><label for="refRegime">Regime atual</label>
+        <select id="refRegime">
+          <option value="simples" selected>Simples Nacional</option>
+          <option value="presumido">Lucro Presumido</option>
+          <option value="real">Lucro Real</option>
+        </select>
+      </div>
+      <div class="field"><label for="refRevenue">Faturamento mensal</label>
+        <input id="refRevenue" type="number" min="0" step="500" value="50000">
+        <p class="hint">Valor das vendas ou dos serviços no mês (o preço cobrado do cliente).</p></div>
+      <div class="field"><label for="refInputs">Compras e insumos mensais com nota fiscal</label>
+        <input id="refInputs" type="number" min="0" step="500" value="5000">
+        <p class="hint">Só o que vem com nota fiscal idônea gera crédito de IBS/CBS. Salários e encargos não geram crédito.</p></div>
+      <div class="callout"><p><strong>Estimativa, não cálculo final.</strong> A simulação usa a alíquota de referência estimada de 26,5% (CBS ~8,8% + IBS ~17,7%). IRPJ, CSLL, INSS e o restante do Simples <strong>não mudam</strong> com a reforma — aqui só entram os tributos sobre o consumo.</p></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <small>Hoje — só tributos sobre o consumo</small>
+      <div class="big" id="refToday"></div>
+      <p class="hint" id="refTodayDet"></p>
+      <small style="margin-top:14px;display:block">2033 estimado — IBS + CBS</small>
+      <div class="big" id="ref2033"></div>
+      <div class="rows">
+        <div class="row"><span>Débito de IBS/CBS sobre as vendas</span><b id="refDebito"></b></div>
+        <div class="row"><span>Crédito sobre as compras com nota</span><b id="refCredito"></b></div>
+        <div class="row"><span>Diferença por mês</span><b id="refDiff"></b></div>
+      </div>
+      <div class="callout" style="margin-top:16px"><p id="refVerdict"></p></div>
+    </div>
   </div>
 </div></section>
 
 <footer class="sources"><div class="wrap">
   <h2 style="font-size:1.4rem;margin-bottom:12px">Fontes e conferência</h2>
   <p id="dataStatus"><strong>Sobre a atualização:</strong> esta página lê os valores de <strong>data/tabelas-2026.json</strong> e, se a leitura falhar, usa os valores conferidos embutidos nela. Uma rotina diária gratuita (GitHub Actions) confere a página oficial da Receita Federal e, se os valores mudarem e passarem na validação, atualiza o arquivo de dados e esta página automaticamente.</p>
+  <div class="gov-grid" style="margin:20px 0">
+    <article class="gov"><h3>Sobre o site</h3><p><strong>Impostos no Brasil</strong> é um site gratuito e sem cadastro. Ele reúne valores, porcentagens e simuladores dos principais impostos brasileiros, com os dados conferidos todos os dias nas fontes oficiais. Não pedimos nenhum dado pessoal: tudo o que você digita fica só na sua tela.</p></article>
+    <article class="gov"><h3>Aviso importante</h3><p>Os valores e simulações são de <strong>referência</strong> e não substituem o cálculo oficial (programa da Receita Federal, PGDAS-D) nem orientação contábil ou jurídica. Antes de recolher qualquer tributo, confirme na fonte oficial.</p></article>
+    <article class="gov"><h3>Contato</h3><p>Encontrou um erro, tem uma sugestão ou quer pedir um novo imposto no site? Fale com a gente pelo GitHub:</p><p><a href="https://github.com/Switzg/impostos-no-brasil" target="_blank" rel="noopener">Repositório do projeto</a><br><a href="https://github.com/Switzg/impostos-no-brasil/issues" target="_blank" rel="noopener">Abrir uma sugestão ou reportar um erro</a></p></article>
+  </div>
   <p>Simulações são estimativas para a parcela fixa da remuneração e não substituem a folha oficial nem orientação contábil. Antes de recolher qualquer tributo, confirme na fonte oficial:</p>
   <ul>
     <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" target="_blank" rel="noopener">Receita Federal — tabelas do IRPF 2026</a></li>
@@ -425,6 +527,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     <li><a href="https://www.serasa.com.br/limpa-nome-online/blog/o-que-acontece-se-nao-pagar-o-das-mei/" target="_blank" rel="noopener">DAS-MEI 2026 — valores por atividade</a></li>
     <li><a href="https://www.barbieriadvogados.com/tabela-icms-2026/" target="_blank" rel="noopener">ICMS 2026 — alíquotas internas por estado</a></li>
     <li><a href="https://www.barbieriadvogados.com/ibs-e-cbs/" target="_blank" rel="noopener">IBS e CBS — cronograma da reforma tributária</a></li>
+    <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/legislacao/principais-marcos-regulatorios" target="_blank" rel="noopener">Receita Federal — reforma tributária do consumo (marcos regulatórios)</a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">Planalto — Lei Complementar nº 214/2025 (IBS, CBS e Imposto Seletivo)</a></li>
     <li>IBGE — IPCA: índice oficial de inflação (série histórica anual)</li>
   </ul>
 </div></footer>
@@ -950,7 +1054,86 @@ function loadHistorico(){
   }catch(e){ /* mantém o fallback */ }
 }
 
-loadTables(); loadHistorico(); simples(); icms(); chart('carga');
+/* ---------- Simular reforma (IBS/CBS 2033, ESTIMATIVA) ----------
+   Modelo: HOJE = tributos sobre o consumo (ISS ou ICMS + PIS/Cofins, ou
+   DAS efetivo do Simples, calculado com a mesma tabela ANNEXES da seção
+   de MEI/Simples). 2033 = IBS+CBS à alíquota de referência ESTIMADA de
+   26,5% sobre o faturamento, menos crédito de 26,5% sobre as compras com
+   nota. IRPJ, CSLL, INSS e o restante do Simples não entram na conta. */
+var REF_TOTAL = 0.265, REF_CBS = 0.088, REF_IBS = 0.177;
+var REF_ACT = {
+  comercio:   {annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'},
+  consultoria:{annex:4, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0, reducaoLabel:'alíquota cheia (26,5% estimada)'},
+  salao:      {annex:2, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'},
+  saude:      {annex:2, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0.60, reducaoLabel:'redução de 60% (serviços de saúde)'},
+  construcao: {annex:3, base:'iss',  baseRate:0.05, baseLabel:'ISS de 5% (teto; varia de 2% a 5% por município)', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'},
+  alimentacao:{annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (26,5% estimada)'}
+};
+function simplesEffective(annexIdx, rbt12){
+  var table = ANNEXES[annexIdx];
+  var idx = table.findIndex(function(b){ return rbt12 <= b[0]; });
+  if(idx < 0) idx = table.length - 1;
+  var band = table[idx];
+  return rbt12 > 0 ? Math.max(0, (rbt12 * band[1] - band[2]) / rbt12) : band[1];
+}
+function reformSim(){
+  var actKey = $('refActivity').value;
+  var act = REF_ACT[actKey];
+  var regime = $('refRegime').value;
+  var fat = num('refRevenue'), ins = num('refInputs');
+  var hoje, hojeDet;
+  if(regime === 'simples'){
+    var rbt = fat * 12;
+    var eff = simplesEffective(act.annex, rbt);
+    hoje = fat * eff;
+    hojeDet = 'DAS do Simples (Anexo ' + ['I','II','III','IV','V'][act.annex] + ') — alíquota efetiva de ' + PCT(eff*100, 2) + ' sobre o faturamento, com RBT12 de ' + fmtBRL(rbt) + '.';
+  } else if(regime === 'presumido'){
+    hoje = fat * (act.baseRate + 0.0365);
+    hojeDet = act.baseLabel + ' + PIS/Cofins de 3,65% (cumulativo, Lucro Presumido) sobre o faturamento.';
+  } else {
+    hoje = fat * act.baseRate + 0.0925 * Math.max(0, fat - ins);
+    hojeDet = act.baseLabel + ' + PIS/Cofins de 9,25% (não cumulativo, Lucro Real) sobre o faturamento menos as compras com nota. O ' + (act.base === 'icms' ? 'ICMS' : 'ISS') + ' de hoje está calculado sem crédito sobre as compras (simplificação).';
+  }
+  var rate2033 = REF_TOTAL * (1 - act.reducao);
+  var debito = fat * rate2033;
+  var credito = ins * REF_TOTAL;
+  var liquido = debito - credito;
+  var diff = liquido - hoje;
+  var diffPct = hoje > 0 ? diff / hoje * 100 : 0;
+  $('refToday').textContent = fmtBRL(hoje);
+  $('refTodayDet').textContent = hojeDet;
+  $('refDebito').textContent = fmtBRL(debito) + ' · ' + PCT(rate2033*100, 2) + ' sobre o faturamento (' + act.reducaoLabel + ')';
+  $('refCredito').textContent = '− ' + fmtBRL(credito) + ' · 26,5% sobre as compras com nota';
+  $('ref2033').textContent = fmtBRL(liquido);
+  $('refDiff').textContent = (diff >= 0 ? '+ ' : '− ') + fmtBRL(Math.abs(diff)) + ' · ' + fmtVarPct(diffPct) + ' por mês';
+  var v, insRatio = fat > 0 ? ins / fat : 0;
+  if(diffPct > 5){
+    v = '<strong>Para este perfil, a carga tende a subir.</strong> ';
+    v += insRatio < 0.2
+      ? 'As compras com nota são uma parte pequena do faturamento, então o crédito abate pouco do imposto sobre as vendas — e a folha de salários não gera crédito de IBS/CBS.'
+      : 'Mesmo com o crédito das compras, a alíquota sobre as vendas pesa mais do que os tributos de hoje.';
+  } else if(diffPct < -5){
+    v = '<strong>Para este perfil, a carga tende a cair.</strong> As compras com nota geram bastante crédito, que abate boa parte do imposto sobre as vendas.';
+  } else {
+    v = '<strong>Para este perfil, a carga tende a ficar parecida.</strong> O crédito das compras com nota compensa boa parte do aumento da alíquota sobre as vendas.';
+  }
+  if(act.reducao > 0){
+    v += ' A redução de ' + PCT(act.reducao*100, 0) + ' na alíquota ajuda: sem ela, o imposto de 2033 seria ' + fmtBRL(fat * REF_TOTAL - credito) + '.';
+  }
+  if(regime === 'simples'){
+    v += ' Atenção: o DAS de hoje inclui IRPJ, CSLL e INSS patronal, que continuam existindo em 2033 — a comparação não é direta. E o cenário de 2033 acima, com crédito integral, só vale se a empresa optar por recolher IBS e CBS fora do DAS; dentro do DAS, não há crédito integral sobre as compras.';
+  }
+  if(actKey === 'consultoria'){
+    v += ' Profissões intelectuais regulamentadas (advocacia, contabilidade, engenharia) têm redução de 30% (art. 127 da LC 214/2025) — para elas, a alíquota de 2033 seria 18,55%.';
+  }
+  $('refVerdict').innerHTML = v;
+}
+$('refActivity').addEventListener('change', reformSim);
+$('refRegime').addEventListener('change', reformSim);
+$('refRevenue').addEventListener('input', reformSim);
+$('refInputs').addEventListener('input', reformSim);
+
+loadTables(); loadHistorico(); simples(); icms(); chart('carga'); reformSim();
 
 </script>
 </body>
