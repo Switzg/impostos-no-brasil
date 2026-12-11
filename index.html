@@ -370,7 +370,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     </div>
     <div class="callout blue" style="margin-top:18px"><p id="cmpPower"></p></div>
     <div class="callout" style="margin-top:12px"><p id="cmpMinimo"></p></div>
-    <p class="hint" style="margin-top:14px">Fontes: Tesouro Nacional (carga tributária), IBGE — IPCA, Receita Federal (isenção do IR) e decretos do salário mínimo. O IPCA de 2026 é parcial, até outubro, e a carga tributária de 2026 ainda não foi divulgada — por isso esses dois pontos aparecem marcados, e não com número inventado.</p>
+    <p class="hint" style="margin-top:14px">Fontes: Tesouro Nacional (carga tributária), IBGE — IPCA, Receita Federal (isenção do IR) e decretos do salário mínimo. O IPCA de 2026 é parcial, até novembro, e a carga tributária de 2026 ainda não foi divulgada — por isso esses dois pontos aparecem marcados, e não com número inventado.</p>
   </div>
 </div></section>
 
@@ -957,7 +957,7 @@ var HIST_FALLBACK = {
   "carga": {"2010": 30.3, "2011": 31.0, "2012": 30.6, "2013": 30.3, "2014": 29.5, "2015": 29.7, "2016": 29.8, "2017": 29.9, "2018": 30.4, "2019": 30.4, "2020": 29.2, "2021": 30.9, "2022": 31.2, "2023": 30.3, "2024": 32.2, "2025": 32.4, "2026": null},
   "isencao": {"2015": 1903.98, "2016": 1903.98, "2017": 1903.98, "2018": 1903.98, "2019": 1903.98, "2020": 1903.98, "2021": 1903.98, "2022": 1903.98, "2023": 2112, "2024": 2259.2, "2025": 2428.8, "2026": 5000},
   "minimo": {"2015": 788, "2016": 880, "2017": 937, "2018": 954, "2019": 998, "2020": 1045, "2021": 1100, "2022": 1212, "2023": 1320, "2024": 1412, "2025": 1518, "2026": 1621},
-  "ipca": {"2015": 10.67, "2016": 6.29, "2017": 2.95, "2018": 3.75, "2019": 4.31, "2020": 4.52, "2021": 10.06, "2022": 5.78, "2023": 4.62, "2024": 4.83, "2025": 4.26, "2026": 4.1},
+  "ipca": {"2015": 10.67, "2016": 6.29, "2017": 2.95, "2018": 3.75, "2019": 4.31, "2020": 4.52, "2021": 10.06, "2022": 5.78, "2023": 4.62, "2024": 4.83, "2025": 4.26, "2026": 4.47},
   "ipcaParcial": true,
   "carga2026": "ainda não divulgada"
 };
@@ -1047,7 +1047,7 @@ function renderCompare(){
   var pX = HIST.ipca[String(year)];
   rows.push(cmpRow('IPCA no ano',
     pX == null ? null : PCT(pX, 2) + ' no ano',
-    PCT(HIST.ipca['2026'], 2) + ' em 2026 (parcial, até outubro)', null));
+    PCT(HIST.ipca['2026'], 2) + ' em 2026 (parcial, até novembro)', null));
   $('cmpRows').innerHTML = rows.join('');
   var f = ipcaFactorRange(year, 2026);
   /* O salário mínimo é um valor de janeiro: para corrigi-lo até janeiro de
@@ -1061,7 +1061,7 @@ function renderCompare(){
     var equiv = val * f, perda = (1 - 1 / f) * 100;
     $('cmpPower').innerHTML = '<strong>' + fmtBRL(val) + ' em ' + year + ' equivalem a ' + fmtBRL(equiv) +
       ' em 2026.</strong> Nesse período, o real perdeu ' + PCT(perda) + ' do poder de compra ' +
-      '(IPCA acumulado de ' + PCT((f - 1) * 100) + '; o IPCA de 2026 é parcial, até outubro).';
+      '(IPCA acumulado de ' + PCT((f - 1) * 100) + '; o IPCA de 2026 é parcial, até novembro).';
   }
   if(mX == null || fMin == null){
     $('cmpMinimo').innerHTML = 'Sem dado suficiente para corrigir o salário mínimo desse ano.';
