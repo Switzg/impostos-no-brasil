@@ -370,7 +370,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     </div>
     <div class="callout blue" style="margin-top:18px"><p id="cmpPower"></p></div>
     <div class="callout" style="margin-top:12px"><p id="cmpMinimo"></p></div>
-    <p class="hint" style="margin-top:14px">Fontes: Tesouro Nacional (carga tributária), IBGE — IPCA, Receita Federal (isenção do IR) e decretos do salário mínimo. O IPCA de 2026 é parcial, até novembro, e a carga tributária de 2026 ainda não foi divulgada — por isso esses dois pontos aparecem marcados, e não com número inventado.</p>
+    <p class="hint" style="margin-top:14px">Fontes: Tesouro Nacional (carga tributária), IBGE — IPCA, Receita Federal (isenção do IR) e decretos do salário mínimo. O IPCA de 2026 é parcial, <span id="ipcaParcialNote">até novembro</span>, e a carga tributária de 2026 ainda não foi divulgada — por isso esses dois pontos aparecem marcados, e não com número inventado.</p>
   </div>
 </div></section>
 
@@ -410,16 +410,16 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 
 <section id="reforma"><div class="wrap">
   <div class="sec-head"><h2>IBS e CBS: como funciona</h2>
-  <p>A maior mudança nos impostos do Brasil em décadas, explicada sem juridiquês. Os valores da reforma abaixo são <strong>estimativas</strong> — a alíquota final ainda será fixada.</p></div>
+  <p>A maior mudança nos impostos do Brasil em décadas, explicada sem juridiquês. A CBS de 2027 <strong>já foi fixada</strong> pelo Senado; já o total do sistema pleno, em 2033, continua sendo <strong>estimativa</strong> — a referência é refixada ano a ano.</p></div>
 
   <div class="panel" style="margin-bottom:18px">
     <div class="callout" style="margin-top:0"><p><strong>Em uma frase:</strong> cinco impostos sobre o consumo — PIS, Cofins, IPI, ICMS e ISS — serão trocados por dois: a <strong>CBS</strong>, federal, e o <strong>IBS</strong>, de estados e municípios. Juntos, eles formam o chamado <strong>IVA dual</strong>: um imposto sobre o valor agregado, em que cada empresa paga sobre o que vende e abate o que já pagou nas compras.</p></div>
     <table class="mini-table" style="margin-top:18px"><thead><tr><th>Novo tributo</th><th>Quem cobra</th><th>Substitui</th><th>Alíquota de referência*</th></tr></thead><tbody>
-      <tr><td><strong>CBS</strong> — Contribuição sobre Bens e Serviços</td><td>União</td><td>PIS e Cofins (o IPI é zerado)</td><td>~11,3%</td></tr>
+      <tr><td><strong>CBS</strong> — Contribuição sobre Bens e Serviços</td><td>União</td><td>PIS e Cofins (o IPI é zerado)</td><td>~11,3%*</td></tr>
       <tr><td><strong>IBS</strong> — Imposto sobre Bens e Serviços</td><td>Estados e municípios</td><td>ICMS e ISS</td><td>~18,7%</td></tr>
       <tr><td><strong>Total (CBS + IBS)</strong></td><td>—</td><td>—</td><td><strong>~30%</strong></td></tr>
     </tbody></table>
-    <p class="hint">* Estimativa de referência para 2033, com base no cálculo do TCU (Acórdão nº 2933/2026, de 28/10/2026: CBS de 11,3468%) e na referência do Comitê Gestor do IBS (~18,7%). Os 26,5% da LC nº 214/2025 são o teto de alerta — não a estimativa. O valor final será fixado por resolução do Senado, esperada até 15/12/2026; sem ela, vale provisoriamente o valor calculado pelo TCU. Base legal: Emenda Constitucional nº 132/2023, Lei Complementar nº 214/2025 e Lei Complementar nº 227/2026 (Comitê Gestor do IBS).</p>
+    <p class="hint">* Estimativa de referência para <strong>2033</strong> (sistema pleno), com base no cálculo do TCU para 2027 (Acórdão nº 2933/2026, de 28/10/2026: CBS de 11,3468%, arredondada para 11,3%) e na referência do Comitê Gestor do IBS (~18,7%). <strong>Fato de 2027:</strong> o Senado aprovou em 9/12/2026 o PRS nº 76/2026 e promulgou a <strong>Resolução do Senado nº 61/2026</strong> (DOU de 11/12/2026), fixando a alíquota de referência da CBS de <strong>2027 em 10,5%</strong> — abaixo dos 11,3% do TCU. Esse 10,5% vale <strong>só para 2027</strong>: a referência é refixada ano a ano até 2033, por isso o total de ~30% segue como estimativa de 2033, sujeita a refixação anual. Os 26,5% da LC nº 214/2025 são o teto de alerta — não a estimativa. Base legal: Emenda Constitucional nº 132/2023, Lei Complementar nº 214/2025 e Lei Complementar nº 227/2026 (Comitê Gestor do IBS).</p>
   </div>
 
   <div class="panel" style="margin-bottom:18px">
@@ -430,7 +430,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     <h3>Como se calcula?</h3>
     <p><strong>“Por fora”:</strong> a alíquota incide sobre o preço, e o imposto é somado a ele. Numa venda de R$ 1.000 com a alíquota cheia estimada de 30%, o imposto é R$ 300 e o cliente paga R$ 1.300. A empresa <strong>abate como crédito</strong> o IBS e a CBS que pagou nas compras com nota fiscal idônea — por isso o nome “valor agregado”: só se paga imposto sobre o valor que a empresa adicionou. Não gera crédito o que for comprado para uso pessoal (do sócio, por exemplo).</p>
     <h3>Quanto custa?</h3>
-    <p>A alíquota de referência é <strong>estimada em ~30%</strong> no total (CBS ~11,3% + IBS ~18,7%). A CBS foi calculada pelo TCU em 11,3468% (Acórdão nº 2933/2026, de 28/10/2026) e o Senado deve fixar o valor final por resolução até 15/12/2026 — sem ela, vale provisoriamente o valor do TCU. Os 26,5% da LC nº 214/2025 são o teto de alerta, não a estimativa. Nem todo mundo paga a alíquota cheia — há reduções de 30% e 60% e alíquota zero para alguns casos, como você vê em “o que muda por tipo de negócio” abaixo.</p>
+    <p>Para <strong>2027</strong>, o número já é fato: a Resolução do Senado nº 61/2026 fixou a referência da CBS em <strong>10,5%</strong> (o TCU havia calculado 11,3468%, Acórdão nº 2933/2026). Como em 2027 a CBS é reduzida em 0,1 ponto percentual, a alíquota-padrão cobrada será <strong>10,4%</strong>, mais <strong>0,1% de IBS</strong>. Já o total do sistema pleno continua <strong>estimado em ~30%</strong> (CBS ~11,3% + IBS ~18,7%): é uma estimativa para 2033, e a referência será refixada ano a ano até lá — não confunda o 10,5% de 2027 com o total final. Os 26,5% da LC nº 214/2025 são o teto de alerta, não a estimativa. Nem todo mundo paga a alíquota cheia — há reduções de 30% e 60% e alíquota zero para alguns casos, como você vê em “o que muda por tipo de negócio” abaixo.</p>
   </div>
 
   <div class="gov-grid" style="margin-bottom:18px">
@@ -446,7 +446,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
       <tr><td><strong>Prestadores de serviço</strong> (consultoria, software, marketing)</td><td>Pagam a alíquota cheia, exceto profissões regulamentadas do art. 127, com redução de 30%. Como a folha de salários <strong>não gera crédito</strong> de IBS/CBS, a carga sobre a receita tende a subir — é o perfil mais afetado.</td></tr>
       <tr><td><strong>Saúde</strong></td><td><strong>Redução de 60%</strong>: paga 40% da alíquota de referência (cerca de 12% estimada).</td></tr>
       <tr><td><strong>Profissões intelectuais</strong> (advocacia, contabilidade, engenharia e outras regulamentadas)</td><td><strong>Redução de 30%</strong> (art. 127 da LC nº 214/2025): paga 70% da alíquota de referência (cerca de 21% estimada).</td></tr>
-      <tr><td><strong>Simples Nacional</strong></td><td>Continua existindo. A partir de 2027, a empresa pode optar por recolher IBS e CBS <strong>fora do DAS</strong>, pelo regime regular, com crédito integral para o cliente. A opção para o 1º semestre de 2027 foi até 30/10/2026 (Resoluções CGSN nº 186 e nº 194/2026); quem optou pode desistir até 20/12/2026. Para os semestres seguintes, o prazo é definido pelo CGSN — confirme o prazo vigente no Portal do Simples Nacional antes de decidir. Dentro do DAS, a empresa não toma crédito sobre as compras e o cliente só aproveita o imposto efetivamente pago no DAS.</td></tr>
+      <tr><td><strong>Simples Nacional</strong></td><td>Continua existindo. A partir de 2027, a empresa pode optar por recolher IBS e CBS <strong>fora do DAS</strong>, pelo regime regular, com crédito integral para o cliente. A opção excepcional para o 1º semestre de 2027 foi de 01/09 a 30/10/2026 (Resoluções CGSN nº 186 e nº 194/2026); quem optou pode desistir até 20/12/2026. Daí em diante, a regra é fixa e semestral: <strong>opção (ou renúncia) de 1º a 30 de setembro</strong> para valer a partir de janeiro do ano seguinte, com desistência <strong>até 30 de novembro</strong>; e <strong>de 1º a 31 de março</strong> para valer a partir de julho do mesmo ano, com desistência <strong>até 31 de maio</strong> (Resolução CGSN nº 190/2026, que alterou a Resolução CGSN nº 140/2018). Ou seja: a próxima janela abre em <strong>1º de março de 2027</strong>, para o 2º semestre de 2027. Quem já optou continua no regime regular nos semestres seguintes, salvo renúncia nesses prazos. Dentro do DAS, a empresa não toma crédito sobre as compras e o cliente só aproveita o imposto efetivamente pago no DAS.</td></tr>
     </tbody></table>
   </div>
 
@@ -454,8 +454,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   <p>ICMS, ISS, PIS, Cofins e IPI não somem de uma vez: a troca é gradual até 2033.</p></div>
   <div class="timeline">
     <article class="step"><b class="year">2026</b><h3>Ano de teste</h3><p>CBS de 0,9% e IBS de 0,1% destacados na nota fiscal, sem cobrança para quem cumpre as obrigações. Simples e MEI não recolhem as alíquotas de teste. Os tributos atuais continuam.</p></article>
-    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e começa o Imposto Seletivo. A CBS passa a ser cobrada pela alíquota de referência menos 0,1 p.p. (cerca de 11,2%, se confirmada a referência de 11,3%).</p></article>
-    <article class="step"><b class="year">2027–2028</b><h3>IBS segue em teste</h3><p>A CBS continua em referência menos 0,1 p.p. e o IBS segue em 0,1% (0,05% estadual + 0,05% municipal).</p></article>
+    <article class="step"><b class="year">2027</b><h3>CBS entra de verdade</h3><p>PIS e Cofins acabam, o IPI é zerado (exceto Zona Franca de Manaus) e começa o Imposto Seletivo. A CBS passa a ser cobrada a <strong>10,4%</strong> na operação padrão: a referência de 2027 foi fixada em 10,5% pela Resolução do Senado nº 61/2026, menos a redução de 0,1 ponto percentual prevista para 2027 e 2028. Somando o IBS de 0,1%, o total padrão de 2027 é 10,5%.</p></article>
+    <article class="step"><b class="year">2027–2028</b><h3>IBS segue em teste</h3><p>O IBS segue em 0,1% (0,05% estadual + 0,05% municipal) e a CBS continua com a redução de 0,1 ponto percentual sobre a referência do ano. Atenção: os 10,5% valem só para 2027 — a referência de 2028 será refixada pelo Senado, então a CBS cobrada em 2028 ainda não é um número fechado.</p></article>
     <article class="step"><b class="year">2029–2032</b><h3>Transição</h3><p>ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais, e o IBS sobe para 10%, 20%, 30% e 40% (veja a tabela abaixo).</p></article>
     <article class="step"><b class="year">2033</b><h3>Sistema pleno</h3><p>ICMS e ISS deixam de existir. Ficam IBS (estados e municípios) e CBS (União), com imposto cobrado no destino.</p></article>
   </div>
@@ -502,7 +502,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
       <div class="field"><label for="refInputs">Compras e insumos mensais com nota fiscal</label>
         <input id="refInputs" type="number" min="0" step="500" value="5000">
         <p class="hint">Só o que vem com nota fiscal idônea gera crédito de IBS/CBS. Salários e encargos não geram crédito.</p></div>
-      <div class="callout"><p><strong>Estimativa, não cálculo final.</strong> A simulação usa a alíquota de referência estimada de 30% (CBS ~11,3% + IBS ~18,7%), com base no cálculo do TCU (Acórdão nº 2933/2026) e na referência do Comitê Gestor do IBS. Os 26,5% da LC nº 214/2025 são o teto de alerta, não a estimativa; o valor final depende de resolução do Senado, esperada até 15/12/2026. IRPJ, CSLL, INSS e o restante do Simples <strong>não mudam</strong> com a reforma — aqui só entram os tributos sobre o consumo.</p></div>
+      <div class="callout"><p><strong>Estimativa, não cálculo final.</strong> A simulação usa a alíquota de referência <strong>estimada de 30% para 2033</strong> (CBS ~11,3% + IBS ~18,7%), com base no cálculo do TCU (Acórdão nº 2933/2026) e na referência do Comitê Gestor do IBS. Não use aqui os 10,5% da Resolução do Senado nº 61/2026: esse é o fato de <strong>2027</strong> (CBS cobrada a 10,4% + IBS de 0,1%), e a referência é refixada ano a ano até 2033 — por isso o total de 2033 segue estimativa, sujeita a refixação anual. Os 26,5% da LC nº 214/2025 são o teto de alerta, não a estimativa. IRPJ, CSLL, INSS e o restante do Simples <strong>não mudam</strong> com a reforma — aqui só entram os tributos sobre o consumo.</p></div>
       <p class="hint"><strong>Simplificações deste simulador:</strong> no Lucro Real, o ICMS/ISS de hoje é calculado sem crédito sobre as compras; na consultoria, o Simples usa o Anexo V, sem considerar o fator R (o Anexo III vale quando a folha de salários é de pelo menos 28% da receita).</p>
     </div>
     <div class="result" aria-live="polite">
@@ -524,7 +524,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 
 <footer class="sources"><div class="wrap">
   <h2 style="font-size:1.4rem;margin-bottom:12px">Fontes e conferência</h2>
-  <p><strong>Sobre a atualização:</strong> esta página lê os valores de <strong>data/tabelas-2026.json</strong> e, se a leitura falhar, usa os valores conferidos embutidos nela. Uma rotina diária gratuita (GitHub Actions) confere a página oficial da Receita Federal e, se os valores mudarem e passarem na validação, atualiza o arquivo de dados e esta página automaticamente.</p>
+  <p><strong>Sobre a atualização:</strong> esta página lê os valores de <strong>data/tabelas-2026.json</strong> e, se a leitura falhar, usa os valores conferidos embutidos nela. Uma rotina diária gratuita (GitHub Actions) confere as fontes oficiais — a página de tabelas da Receita Federal e o IPCA na API do IBGE (SIDRA) — e, se os valores mudarem e passarem na validação, atualiza os arquivos de dados e esta página automaticamente. Número que não passa na validação não é publicado: vira alerta para revisão.</p>
   <p id="dataStatus" class="hint"></p>
   <div class="gov-grid" style="margin:20px 0">
     <article class="gov"><h3>Sobre o site</h3><p><strong>Impostos no Brasil</strong> é um site gratuito e sem cadastro. Ele reúne valores, porcentagens e simuladores dos principais impostos brasileiros, com os dados conferidos todos os dias nas fontes oficiais. Não pedimos nenhum dado pessoal: tudo o que você digita fica só na sua tela.</p></article>
@@ -543,7 +543,8 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
     <li><a href="https://www.barbieriadvogados.com/ibs-e-cbs/" target="_blank" rel="noopener">IBS e CBS — cronograma da reforma tributária</a></li>
     <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/legislacao/principais-marcos-regulatorios" target="_blank" rel="noopener">Receita Federal — reforma tributária do consumo (marcos regulatórios)</a></li>
     <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">Planalto — Lei Complementar nº 214/2025 (IBS, CBS e Imposto Seletivo)</a></li>
-    <li>IBGE — IPCA: índice oficial de inflação (série histórica anual)</li>
+    <li><a href="https://sidra.ibge.gov.br/pesquisa/snipc/ipca/tabelas" target="_blank" rel="noopener">IBGE — IPCA (SIDRA): índice oficial de inflação</a></li>
+    <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo" target="_blank" rel="noopener">Receita Federal — CGSN: prazos de opção do Simples para IBS/CBS (Resolução CGSN nº 190/2026)</a></li>
   </ul>
 </div></footer>
 </main>
@@ -951,7 +952,7 @@ document.querySelectorAll('.hist-tab').forEach(function(b){
 
 
 /* ---------- Ano X vs hoje ---------- */
-// BEGIN HIST FALLBACK -- MANUAL: manter igual a data/historico.json; o atualizador automático não o toca
+// BEGIN HIST FALLBACK -- atualizado automaticamente por scripts/update-tables.py (IPCA via API do IBGE); manter igual a data/historico.json
 var HIST_FALLBACK = {
   "anoRef": 2026,
   "carga": {"2010": 30.3, "2011": 31.0, "2012": 30.6, "2013": 30.3, "2014": 29.5, "2015": 29.7, "2016": 29.8, "2017": 29.9, "2018": 30.4, "2019": 30.4, "2020": 29.2, "2021": 30.9, "2022": 31.2, "2023": 30.3, "2024": 32.2, "2025": 32.4, "2026": null},
@@ -959,6 +960,7 @@ var HIST_FALLBACK = {
   "minimo": {"2015": 788, "2016": 880, "2017": 937, "2018": 954, "2019": 998, "2020": 1045, "2021": 1100, "2022": 1212, "2023": 1320, "2024": 1412, "2025": 1518, "2026": 1621},
   "ipca": {"2015": 10.67, "2016": 6.29, "2017": 2.95, "2018": 3.75, "2019": 4.31, "2020": 4.52, "2021": 10.06, "2022": 5.78, "2023": 4.62, "2024": 4.83, "2025": 4.26, "2026": 4.47},
   "ipcaParcial": true,
+  "ipcaPeriodo": "até novembro",
   "carga2026": "ainda não divulgada"
 };
 // END HIST FALLBACK
@@ -980,6 +982,7 @@ function normalizeHist(raw){
     minimo: get('salario_minimo'),
     ipca: get('ipca_anual_pct'),
     ipcaParcial: !!raw.ipca_2026_parcial,
+    ipcaPeriodo: String(raw.ipca_2026_periodo || '').replace(/ de \d{4}$/, ''),
     carga2026: raw.carga_2026_status || 'ainda não divulgada'
   };
 }
@@ -1028,6 +1031,8 @@ function cmpRow(label, vX, v26, variation){
     '</span><b>' + v + '</b></div>';
 }
 function renderCompare(){
+  var ipn = document.getElementById('ipcaParcialNote');
+  if(ipn) ipn.textContent = HIST.ipcaParcial ? (HIST.ipcaPeriodo || 'parcial') : 'ano fechado';
   var year = parseInt($('cmpYear').value, 10), val = num('cmpValue');
   $('cmpTitle').textContent = year + ' vs 2026';
   var rows = [];
@@ -1047,7 +1052,7 @@ function renderCompare(){
   var pX = HIST.ipca[String(year)];
   rows.push(cmpRow('IPCA no ano',
     pX == null ? null : PCT(pX, 2) + ' no ano',
-    PCT(HIST.ipca['2026'], 2) + ' em 2026 (parcial, até novembro)', null));
+    PCT(HIST.ipca['2026'], 2) + ' em 2026' + (HIST.ipcaParcial ? ' (parcial, ' + (HIST.ipcaPeriodo || 'parcial') + ')' : ' (ano fechado)'), null));
   $('cmpRows').innerHTML = rows.join('');
   var f = ipcaFactorRange(year, 2026);
   /* O salário mínimo é um valor de janeiro: para corrigi-lo até janeiro de
@@ -1061,7 +1066,7 @@ function renderCompare(){
     var equiv = val * f, perda = (1 - 1 / f) * 100;
     $('cmpPower').innerHTML = '<strong>' + fmtBRL(val) + ' em ' + year + ' equivalem a ' + fmtBRL(equiv) +
       ' em 2026.</strong> Nesse período, o real perdeu ' + PCT(perda) + ' do poder de compra ' +
-      '(IPCA acumulado de ' + PCT((f - 1) * 100) + '; o IPCA de 2026 é parcial, até novembro).';
+      '(IPCA acumulado de ' + PCT((f - 1) * 100) + (HIST.ipcaParcial ? '; o IPCA de 2026 é parcial, ' + (HIST.ipcaPeriodo || '') : '; IPCA de 2026 fechado') + ').';
   }
   if(mX == null || fMin == null){
     $('cmpMinimo').innerHTML = 'Sem dado suficiente para corrigir o salário mínimo desse ano.';
@@ -1108,9 +1113,12 @@ function loadHistorico(){
    de MEI/Simples). 2033 = IBS+CBS à alíquota de referência ESTIMADA de
    30% sobre o faturamento, menos crédito de 30% sobre as compras com
    nota. IRPJ, CSLL, INSS e o restante do Simples não entram na conta.
-   Referência: CBS ~11,3% (cálculo do TCU, Acórdão 2933/2026) + IBS
-   ~18,7% (Comitê Gestor); os 26,5% da LC 214/2025 são o teto de alerta,
-   não a estimativa. */
+   Referência ESTIMADA p/ 2033: CBS ~11,3% (cálculo do TCU, Acórdão
+   2933/2026) + IBS ~18,7% (Comitê Gestor); os 26,5% da LC 214/2025 são o
+   teto de alerta, não a estimativa. A Resolução do Senado nº 61/2026
+   fixou a referência da CBS de 2027 em 10,5% (cobrada a 10,4% + IBS
+   0,1%) — fato de 2027, refixado ano a ano; NÃO substitui a estimativa
+   de 2033 deste simulador. */
 var REF_TOTAL = 0.30, REF_CBS = 0.113, REF_IBS = 0.187;
 var REF_ACT = {
   comercio:   {annex:0, base:'icms', baseRate:0.18, baseLabel:'ICMS médio de 18%', reducao:0,    reducaoLabel:'alíquota cheia (30% estimada)'},
