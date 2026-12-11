@@ -10,6 +10,13 @@ O que faz (todos os dias, via GitHub Actions):
      da redução da Lei 15.270/2025 (R$ 5.000 / R$ 7.350) ainda presentes.
   3. Tenta também a tabela do INSS (teto e faixas); se falhar, mantém os
      valores atuais e só registra — nunca reprova a execução por isso.
+  3b. Busca o IPCA mensal na API oficial do IBGE (SIDRA, tabela 7060,
+     índice geral, variáveis 63 = variação no mês e 69 = acumulado no
+     ano) e atualiza data/historico.json + o bloco HIST_FALLBACK de
+     index.html juntos, só com mês novo validado (meses sequenciais,
+     valores plausíveis e acumulado consistente com os meses). Falha de
+     rede é transitória (log, sem mudar número); estrutura/valores fora
+     da validação não publicam e contam para o alerta de revisão.
   4. Se os valores validados mudarem: atualiza data/tabelas-2026.json, o
      bloco FALLBACK DATA embutido em index.html e data/last-check.json.
   5. Se nada mudar: só atualiza data/last-check.json.
@@ -19,10 +26,13 @@ O que faz (todos os dias, via GitHub Actions):
      data/check-failures.json acompanha falhas de validação consecutivas;
      só ao chegar a 3 é que o workflow abre uma issue para revisão humana.
 
-NOTA: o bloco HIST_FALLBACK em index.html (espelho manual de
-data/historico.json, usado pelo gráfico "Histórico" e pelo comparador
-"Ano X vs hoje") é MANUAL — este script não o atualiza. Ao editar
-data/historico.json, copie os mesmos valores para HIST_FALLBACK.
+NOTA: o bloco HIST_FALLBACK em index.html é o espelho de
+data/historico.json (gráfico "Histórico" e comparador "Ano X vs hoje").
+Este script o regenera a partir do JSON a cada execução, junto com o
+IPCA novo validado — os dois nunca divergem. Os demais indicadores do
+histórico (carga tributária, isenção, salário mínimo) continuam
+manuais: ao editá-los em data/historico.json, a próxima execução
+diária sincroniza o HIST_FALLBACK.
 
 Regras de segurança (nunca violar):
   - Nenhum número que reprove a validação chega a ser gravado.
@@ -30,9 +40,10 @@ Regras de segurança (nunca violar):
 
 Uso:
   python3 scripts/update-tables.py [--root DIR] [--dry-run]
-      [--receita-url URL] [--inss-url URL]
-  --dry-run: só lê a fonte oficial e mostra o que mudaria; não grava nada.
-  --receita-url / --inss-url: sobrescrevem as URLs oficiais (para testes).
+      [--receita-url URL] [--inss-url URL] [--ipca-url URL]
+  --dry-run: só lê as fontes oficiais e mostra o que mudaria; não grava.
+  --receita-url / --inss-url / --ipca-url: sobrescrevem as URLs oficiais
+  (para testes; --ipca-url aceita file:// com um payload SIDRA simulado).
 """
 
 import argparse
@@ -52,6 +63,8 @@ RECEITA_URL = ("https://www.gov.br/receitafederal/pt-br/assuntos/"
 INSS_URL = ("https://www.gov.br/inss/pt-br/direitos-e-deveres/"
             "inscricao-e-contribuicao/tabela-de-contribuicao-mensal/"
             "tabela-de-contribuicao-mensal")
+IBGE_IPCA_URL = ("https://apisidra.ibge.gov.br/values/t/7060/n1/all/"
+                 "v/63,69/p/{ano}01-{ano}12/c315/7169")
 USER_AGENT = ("impostos-no-brasil-updater/1.0 "
               "(+https://switzg.github.io/impostos-no-brasil/)")
 
@@ -551,7 +564,157 @@ def fallback_js(data):
     return "\n".join(lines)
 
 
-def compute_index_fallback(root, data, today):
+
+def parse_ipca(payload, ano, today):
+    """Valida o payload SIDRA do IPCA do ano de referência.
+
+    Retorna (mes, acumulado_no_ano, mensal_do_mes). Levanta ValueError
+    se a estrutura ou os valores reprovarem — nesse caso NADA é publicado.
+    Tabela 7060, índice geral (c315/7169): variável 63 = variação no mês,
+    69 = acumulado no ano (a 66 é peso mensal, não usar).
+    """
+    try:
+        rows = json.loads(payload)
+    except Exception as e:
+        raise ValueError(f"resposta do IBGE não é JSON válido: {e}")
+    if not isinstance(rows, list) or len(rows) < 2:
+        raise ValueError("resposta do IBGE sem registros do IPCA")
+    meses = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("registro do IBGE em formato inesperado")
+        if row.get("V") == "Valor":  # primeira linha é o cabeçalho
+            continue
+        var, periodo, categoria = row.get("D2C"), row.get("D3C"), row.get("D4C")
+        if categoria != "7169" or var not in ("63", "69"):
+            raise ValueError(f"registro inesperado do IBGE: variável={var} categoria={categoria}")
+        if row.get("MN") != "%":
+            raise ValueError(f"unidade inesperada do IBGE: {row.get('MN')}")
+        if not (isinstance(periodo, str) and re.fullmatch(r"\d{6}", periodo)):
+            raise ValueError(f"período inesperado do IBGE: {periodo}")
+        ano_row, mes = int(periodo[:4]), int(periodo[4:])
+        if ano_row != ano or not (1 <= mes <= 12):
+            raise ValueError(f"período fora do ano de referência: {periodo}")
+        try:
+            valor = float(row["V"])
+        except Exception:
+            raise ValueError(f"valor não numérico do IBGE em {periodo}: {row.get('V')}")
+        meses.setdefault(mes, {})[var] = valor
+    if not meses:
+        raise ValueError("nenhum mês de IPCA na resposta do IBGE")
+    ultimo = max(meses)
+    if sorted(meses) != list(range(1, ultimo + 1)):
+        raise ValueError(f"meses do IPCA não sequenciais: {sorted(meses)}")
+    for mes in range(1, ultimo + 1):
+        if set(meses[mes]) != {"63", "69"}:
+            raise ValueError(f"mês {mes} sem variação mensal/acumulado no IBGE")
+        mensal, acumulado = meses[mes]["63"], meses[mes]["69"]
+        if not (-2.0 <= mensal <= 3.0):
+            raise ValueError(f"IPCA mensal implausível em {ano}-{mes:02d}: {mensal}%")
+        if not (-5.0 <= acumulado <= 20.0):
+            raise ValueError(f"IPCA acumulado implausível em {ano}-{mes:02d}: {acumulado}%")
+    if ano == today.year and ultimo > today.month:
+        raise ValueError(f"IBGE retornou mês futuro: {ano}-{ultimo:02d}")
+    # O acumulado tem que bater com a composição dos meses (±0,06 p.p.
+    # de arredondamento das casas publicadas).
+    fator = 1.0
+    for mes in range(1, ultimo + 1):
+        fator *= 1 + meses[mes]["63"] / 100.0
+        composto = (fator - 1) * 100
+        if abs(composto - meses[mes]["69"]) > 0.06:
+            raise ValueError(
+                f"IPCA acumulado de {ano}-{mes:02d} ({meses[mes]['69']}%) "
+                f"inconsistente com os meses ({composto:.2f}%)")
+    return ultimo, round2(meses[ultimo]["69"]), meses[ultimo]["63"]
+
+
+def ipca_periodo_atual(hist):
+    """Mês já publicado no histórico, a partir de ipca_2026_periodo."""
+    texto = str(hist.get("ipca_2026_periodo", "")).lower()
+    if "fechado" in texto:
+        return 12
+    for i, nome in enumerate(MESES_PT, start=1):
+        if nome in texto:
+            return i
+    return 0
+
+
+def apply_ipca(hist, mes, acumulado, today):
+    """Aplica o IPCA validado ao histórico (em memória).
+
+    Só avança para mês novo; mês igual com valor diferente é tratado
+    como revisão da fonte e NÃO publica (alerta para revisão humana).
+    Retorna lista de mudanças; levanta ValueError em regressão/conflito.
+    """
+    ano = int(hist.get("ano_referencia", today.year))
+    mes_atual = ipca_periodo_atual(hist)
+    valor_atual = hist.get("ipca_anual_pct", {}).get(str(ano))
+    if mes < mes_atual:
+        raise ValueError(
+            f"IBGE retornou {ano}-{mes:02d}, anterior ao já publicado "
+            f"({ano}-{mes_atual:02d}); nada será alterado")
+    if mes == mes_atual and valor_atual is not None \
+            and abs(acumulado - float(valor_atual)) > 0.011:
+        raise ValueError(
+            f"IPCA acumulado de {ano}-{mes:02d} mudou na fonte "
+            f"({valor_atual}% -> {acumulado}%); revisão da fonte exige "
+            "conferência humana, nada será publicado automaticamente")
+    changes = []
+    parcial = mes < 12
+    periodo = (f"até {MESES_PT[mes - 1]} de {ano}" if parcial
+               else f"ano fechado de {ano}")
+    if valor_atual != acumulado:
+        changes.append(f"IPCA {ano} acumulado até {MESES_PT[mes - 1]}: "
+                       f"{valor_atual}% -> {acumulado}%")
+        hist.setdefault("ipca_anual_pct", {})[str(ano)] = acumulado
+    if hist.get("ipca_2026_parcial") != parcial:
+        changes.append(f"IPCA {ano} parcial: {hist.get('ipca_2026_parcial')} -> {parcial}")
+        hist["ipca_2026_parcial"] = parcial
+    if hist.get("ipca_2026_periodo") != periodo:
+        changes.append(f"IPCA {ano} período: {hist.get('ipca_2026_periodo')} -> {periodo}")
+        hist["ipca_2026_periodo"] = periodo
+    obs = hist.get("observacao", "")
+    nova_obs = re.sub(r"O IPCA de \d{4} é parcial \(até [a-zç]+\)",
+                      (f"O IPCA de {ano} é parcial (até {MESES_PT[mes - 1]})"
+                       if parcial else f"O IPCA de {ano} está fechado"), obs)
+    nova_obs = re.sub(r"O IPCA de \d{4} está fechado",
+                      (f"O IPCA de {ano} é parcial (até {MESES_PT[mes - 1]})"
+                       if parcial else f"O IPCA de {ano} está fechado"), nova_obs)
+    if nova_obs != obs:
+        hist["observacao"] = nova_obs
+        changes.append("observação do histórico atualizada (período do IPCA)")
+    if changes:
+        hist["ultima_verificacao"] = today.isoformat()
+    return changes
+
+
+def hist_fallback_js(hist):
+    """Gera o objeto HIST_FALLBACK a partir de data/historico.json,
+    no formato canônico já embutido em index.html (sem diff de formato)."""
+    n = _fb_num
+    def serie(chave, manter_float=False):
+        itens = []
+        for ano in sorted(hist[chave], key=int):
+            v = hist[chave][ano]
+            itens.append(f'"{ano}": {json.dumps(v if manter_float else n(v), ensure_ascii=False)}')
+        return "{" + ", ".join(itens) + "}"
+    periodo = re.sub(r" de \d{4}$", "", str(hist.get("ipca_2026_periodo", "")))
+    lines = [
+        "{",
+        f'  "anoRef": {n(hist["ano_referencia"])},',
+        f'  "carga": {serie("carga_tributaria_pct_pib", manter_float=True)},',
+        f'  "isencao": {serie("isencao_ir_mensal")},',
+        f'  "minimo": {serie("salario_minimo")},',
+        f'  "ipca": {serie("ipca_anual_pct")},',
+        f'  "ipcaParcial": {json.dumps(bool(hist.get("ipca_2026_parcial")))},',
+        f'  "ipcaPeriodo": {json.dumps(periodo, ensure_ascii=False)},',
+        f'  "carga2026": {json.dumps(hist.get("carga_2026_status", "ainda não divulgada"), ensure_ascii=False)}',
+        "}",
+    ]
+    return "\n".join(lines)
+
+
+def compute_index_fallback(root, data, today, hist=None):
     """Computa o novo texto de index.html SEM gravar nada.
 
     Levanta se o bloco FALLBACK DATA não for encontrado ou se o bloco
@@ -571,6 +734,16 @@ def compute_index_fallback(root, data, today):
     json.loads(block)  # o bloco gerado tem que ser JSON válido
     new_block = m.group(1) + block + m.group(2)
     text = text[:m.start()] + new_block + text[m.end():]
+    if hist is not None:
+        hpattern = re.compile(
+            r"(// BEGIN HIST FALLBACK[^\n]*\nvar HIST_FALLBACK = ).*?(;\n// END HIST FALLBACK)",
+            re.DOTALL)
+        hm = hpattern.search(text)
+        if not hm:
+            raise ValueError("bloco HIST_FALLBACK não encontrado em index.html")
+        hblock = hist_fallback_js(hist)
+        json.loads(hblock)
+        text = text[:hm.start()] + hm.group(1) + hblock + hm.group(2) + text[hm.end():]
     dia, mes, ano = today.day, MESES_PT[today.month - 1], today.year
     text = re.sub(r"conferidas em \d+ de [a-zç]+ de \d{4}",
                   f"conferidas em {dia} de {mes} de {ano}", text)
@@ -604,18 +777,42 @@ def write_json(path, obj):
         f.write("\n")
 
 
+def write_json_atomic(path, obj, compact_sorted=False):
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path),
+                               prefix=".tmp.", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            if compact_sorted:
+                # data/historico.json é compacto com chaves ordenadas;
+                # manter o formato evita diff de formatação do arquivo todo.
+                json.dump(obj, f, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"))
+            else:
+                json.dump(obj, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--receita-url", default=RECEITA_URL)
     ap.add_argument("--inss-url", default=INSS_URL)
+    ap.add_argument("--ipca-url", default=None)
     args = ap.parse_args()
 
     root = args.root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     today = datetime.date.today()
     today_s = today.isoformat()
     data_path = os.path.join(root, "data", "tabelas-2026.json")
+    hist_path = os.path.join(root, "data", "historico.json")
     last_path = os.path.join(root, "data", "last-check.json")
     fail_path = os.path.join(root, "data", "check-failures.json")
     result_path = os.path.join(root, "update-result.json")
@@ -744,10 +941,66 @@ def main():
     except Exception as e:  # noqa: BLE001 - INSS é best-effort
         log(f"INSS: busca falhou ({e}); mantendo teto e faixas atuais.")
 
+    # --- 2b. IPCA (IBGE/SIDRA): mês novo validado atualiza o histórico ---
+    hist = None
+    ipca_changes = []
+    ipca_erro = None
+    ipca_info = {"status": "nao_verificado"}
+    try:
+        hist = json.load(open(hist_path, encoding="utf-8"))
+    except Exception as e:
+        ipca_erro = f"não consegui ler data/historico.json: {e}"
+        log(f"IPCA: {ipca_erro}; histórico não será alterado.")
+    if hist is not None:
+        ano_ref = int(hist.get("ano_referencia", today.year))
+        ipca_url = args.ipca_url or IBGE_IPCA_URL.format(ano=ano_ref)
+        try:
+            payload = fetch_with_retries(ipca_url)
+        except Exception as e:  # noqa: BLE001 - rede é transitória
+            log(f"IPCA: falha TRANSITÓRIA ao buscar o IBGE ({e}); "
+                "histórico mantido, próxima execução tenta de novo.")
+            ipca_info = {"status": "falha_transitoria", "detalhes": str(e)}
+            payload = None
+        if payload is not None:
+            try:
+                mes_ipca, acum_ipca, mensal_ipca = parse_ipca(payload, ano_ref, today)
+                ipca_changes = apply_ipca(hist, mes_ipca, acum_ipca, today)
+                ipca_info = {"status": "atualizado" if ipca_changes else "sem_mudanca",
+                             "periodo": f"{ano_ref}-{mes_ipca:02d}",
+                             "mensal_pct": mensal_ipca,
+                             "acumulado_ano_pct": acum_ipca,
+                             "fonte": ipca_url}
+                log(f"IPCA validado (IBGE/SIDRA): {ano_ref}-{mes_ipca:02d} "
+                    f"mensal {mensal_ipca}% acumulado no ano {acum_ipca}%"
+                    + (" — histórico será atualizado." if ipca_changes
+                       else " — igual ao já publicado."))
+            except ValueError as e:
+                ipca_erro = f"Falha de validação no IPCA (IBGE/SIDRA): {e}"
+                log(ipca_erro + " Nenhum número do histórico será gravado.")
+                ipca_info = {"status": "falha_validacao", "detalhes": ipca_erro}
+    result["ipca"] = ipca_info
+
     # --- 3. Comparar e aplicar ---
     changes = apply_updates(data, irpf_faixas, reducao, inss, anual_faixas)
-    failures = {"falhas_consecutivas": 0, "ultima_falha": None, "motivo": None}
-    result["falhas_consecutivas"] = 0
+    changes = changes + ipca_changes
+    if ipca_erro:
+        failures["falhas_consecutivas"] = failures.get("falhas_consecutivas", 0) + 1
+        failures["ultima_falha"] = today_s
+        failures["motivo"] = ipca_erro
+        result["falhas_consecutivas"] = failures["falhas_consecutivas"]
+        if failures["falhas_consecutivas"] >= 3:
+            result["issue_needed"] = True
+            result["issue_title"] = (f"Revisar IPCA do histórico — fonte do IBGE fora da validação ({today_s})")
+            result["issue_body"] = (
+                "A verificação diária do IPCA (API SIDRA do IBGE) falhou na "
+                "validação por 3 execuções seguidas.\n\n"
+                f"Motivo da última falha: {ipca_erro}\n\n"
+                "Nenhum número do histórico foi alterado automaticamente. "
+                "Confira a API do IBGE e ajuste scripts/update-tables.py "
+                "ou data/historico.json se a mudança for real.")
+    else:
+        failures = {"falhas_consecutivas": 0, "ultima_falha": None, "motivo": None}
+        result["falhas_consecutivas"] = 0
 
     if args.dry_run:
         if changes:
@@ -764,8 +1017,10 @@ def main():
     data["ultima_verificacao"] = today_s
     # Atomicidade (A5): computa o novo index.html INTEIRO e valida os
     # marcadores ANTES de gravar o JSON. Se falhar aqui, nada é gravado.
-    new_index_text = compute_index_fallback(root, data, today)
+    new_index_text = compute_index_fallback(root, data, today, hist=hist)
     if changes:
+        if ipca_changes and hist is not None:
+            write_json_atomic(hist_path, hist, compact_sorted=True)
         write_json(data_path, data)
         write_index_atomic(root, new_index_text)
         result["status"] = "atualizado"
@@ -787,9 +1042,10 @@ def main():
         "ultima_verificacao": today_s,
         "fonte": RECEITA_URL,
         "status": result["status"],
-        "observacao": ("Tabelas atualizadas a partir da fonte oficial."
+        "observacao": ("Tabelas/IPCA atualizados a partir das fontes oficiais."
                        if changes else
-                       "Valores conferidos na fonte oficial; sem mudança."),
+                       "Valores conferidos nas fontes oficiais; sem mudança."),
+        "ipca": ipca_info,
     })
     write_json(fail_path, failures)
     write_json(result_path, result)
