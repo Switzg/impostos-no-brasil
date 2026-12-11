@@ -4,7 +4,9 @@
 #   - Roda scripts/update-tables.py, que busca a página oficial de tabelas
 #     2026 da Receita Federal, extrai a tabela mensal do IRPF e valida os
 #     valores com rigor (5 faixas, alíquotas exatas, limites monotônicos,
-#     deduções consistentes). Também tenta a tabela do INSS (best-effort).
+#     deduções consistentes). Também tenta a tabela do INSS (best-effort)
+#     e o IPCA mensal na API oficial do IBGE (SIDRA), atualizando
+#     data/historico.json + HIST_FALLBACK só com mês novo validado.
 #   - Se os valores validados mudarem: atualiza data/tabelas-2026.json e o
 #     bloco de fallback embutido em index.html, e commita na main.
 #   - Se nada mudar: só registra a data da verificação em data/last-check.json.
@@ -40,12 +42,13 @@ jobs:
         run: |
           python3 scripts/update-tables.py
           echo "status=$(python3 -c "import json; print(json.load(open('update-result.json'))['status'])")" >> "$GITHUB_OUTPUT"
+          echo "issue_needed=$(python3 -c "import json; print(str(json.load(open('update-result.json')).get('issue_needed', False)).lower())")" >> "$GITHUB_OUTPUT"
 
       - name: Commitar mudanças (só se houver diff)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/tabelas-2026.json data/last-check.json index.html
+          git add data/tabelas-2026.json data/historico.json data/last-check.json index.html
           # check-failures.json só existe após uma falha de validação; o
           # "|| true" evita que o git add falhe numa falha transitória de rede.
           git add data/check-failures.json || true
@@ -63,7 +66,7 @@ jobs:
           fi
 
       - name: Abrir issue após 3 falhas de validação consecutivas
-        if: steps.update.outputs.status == 'falha_validacao'
+        if: steps.update.outputs.status == 'falha_validacao' || steps.update.outputs.issue_needed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
