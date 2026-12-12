@@ -1,6 +1,14 @@
 {
-  "data": "2026-12-10",
+  "data": "2026-12-12",
+  "ultima_verificacao": "2026-12-12",
   "fonte": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
   "status": "sem_mudanca",
-  "ultima_verificacao": "2026-12-10"
+  "observacao": "Valores conferidos nas fontes oficiais; sem mudança.",
+  "ipca": {
+    "status": "sem_mudanca",
+    "periodo": "2026-11",
+    "mensal_pct": 0.36,
+    "acumulado_ano_pct": 4.47,
+    "fonte": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63,69/p/202601-202612/c315/7169"
+  }
 }
