@@ -22,8 +22,11 @@ name: Atualização automática das tabelas
 
 "on":
   schedule:
-    # Todo dia às 10h UTC (07h em Brasília)
+    # Todo dia às 10h UTC (07h em Brasília) + reforço às 19h UTC (16h em Brasília):
+    # se a checagem da manhã falhar por rede de forma transitória, a da tarde
+    # tenta de novo no mesmo dia e o selo não fica um dia atrás.
     - cron: "0 10 * * *"
+    - cron: "0 19 * * *"
   workflow_dispatch:
 
 permissions:
