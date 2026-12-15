@@ -1,6 +1,6 @@
 {
-  "data": "2026-12-14",
-  "ultima_verificacao": "2026-12-14",
+  "data": "2026-12-15",
+  "ultima_verificacao": "2026-12-15",
   "fonte": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
   "status": "falha_transitoria",
   "observacao": "Falha de rede ao buscar https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026: <urlopen error [Errno 101] Network is unreachable>"
