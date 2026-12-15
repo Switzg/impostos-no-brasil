@@ -2,6 +2,13 @@
   "data": "2026-12-15",
   "ultima_verificacao": "2026-12-15",
   "fonte": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
-  "status": "falha_transitoria",
-  "observacao": "Falha de rede ao buscar https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026: <urlopen error [Errno 101] Network is unreachable>"
+  "status": "sem_mudanca",
+  "observacao": "Valores conferidos nas fontes oficiais; sem mudança.",
+  "ipca": {
+    "status": "sem_mudanca",
+    "periodo": "2026-11",
+    "mensal_pct": 0.36,
+    "acumulado_ano_pct": 4.47,
+    "fonte": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63,69/p/202601-202612/c315/7169"
+  }
 }
