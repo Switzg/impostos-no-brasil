@@ -5,7 +5,8 @@
     "Receita Federal — Tabelas de tributação 2026: https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
     "INSS — Tabela de contribuição mensal 2026 (Portaria Interministerial MPS/MF nº 13, de 09/01/2026): https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/tabela-de-contribuicao-mensal",
     "Lei Complementar nº 123/2006 (Simples Nacional) e Lei nº 15.270/2025 (redução do IRPF 2026)",
-    "Decreto nº 12.797/2025 (salário mínimo 2026)"
+    "Decreto nº 12.797/2025 (salário mínimo 2026)",
+    "Decreto nº 13.219, de 23/12/2026 — salário mínimo de R$ 1.743,00 a partir de 01/01/2027 (DOU Seção 1 - Extra D, Edição 241-D, p. 3): https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372"
   ],
   "inss_2026": {
     "base_legal": "Portaria Interministerial MPS/MF nº 13, de 09/01/2026",
@@ -183,6 +184,35 @@
     "valor_mensal": 1621.0,
     "vigencia": "2026-01-01"
   },
+  "salario_minimo_2027_anunciado": {
+    "base_legal": "Decreto nº 13.219, de 23/12/2026 (DOU Seção 1 - Extra D, Edição 241-D, p. 3)",
+    "fonte": "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372",
+    "vigencia": "2027-01-01",
+    "valor_mensal": 1743.0,
+    "valor_diario": 58.1,
+    "valor_horario": 8.3,
+    "valor_horario_a_partir_de_2027_12_16": 8.72,
+    "alta_percentual_sobre_2026": 7.53,
+    "derivados_competencia_jan_2027": {
+      "mei_inss_5_porcento": 87.15,
+      "mei_das_totais": {
+        "comercio_e_industria": 88.15,
+        "prestacao_de_servicos": 92.15,
+        "comercio_e_servicos": 93.15
+      },
+      "mei_caminhoneiro_inss_12_porcento": 209.16,
+      "contribuinte_individual_e_facultativo": {
+        "base_minima": 1743.0,
+        "plano_simplificado_11_porcento": 191.73,
+        "plano_normal_20_porcento_minimo": 348.6
+      },
+      "inss_empregado_1a_faixa": {
+        "salario_de_contribuicao_ate": 1743.0,
+        "aliquota_percentual": 7.5
+      }
+    },
+    "observacao": "Aviso antecipado: até 31/12/2026 vale o salário mínimo de 2026 (R$ 1.621) e as tabelas de 2026 desta página. As faixas 2 a 4 e o teto do INSS de 2027 dependem da portaria do INSS de janeiro/2027, ainda não publicada."
+  },
   "simples_nacional": {
     "anexos": [
       {
@@ -221,5 +251,5 @@
     "observacao": "Resumo dos Anexos I a V da Lei Complementar nº 123/2006. A alíquota efetiva do mês é (RBT12 x alíquota nominal - parcela a deduzir) / RBT12, aplicada sobre a receita do mês. O DAS não é a alíquota nominal: quase sempre é menor que ela.",
     "teto_rbt12": 4800000.0
   },
-  "ultima_verificacao": "2026-12-23"
+  "ultima_verificacao": "2026-12-10"
 }
