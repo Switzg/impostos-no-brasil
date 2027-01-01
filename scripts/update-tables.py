@@ -378,6 +378,14 @@ def apply_updates(data, irpf_faixas, reducao, inss, anual_faixas=None):
             if merged != anual[i]:
                 changes.append(f"IRPF anual faixa {i + 1} atualizada da fonte oficial")
                 anual[i] = merged
+    # Trava da virada de ano: se a página do INSS ainda mostra a tabela do
+    # ano anterior (1ª faixa abaixo do salário mínimo já vigente por
+    # decreto), ela está desatualizada — ignorar o bloco INSS inteiro para
+    # não reverter salário mínimo, MEI e faixas já virados. Quando a
+    # portaria nova sair, a 1ª faixa iguala o mínimo e o bloco volta a
+    # aplicar normalmente.
+    if inss is not None and round2(inss["faixas"][0]["ate"]) < data["salario_minimo"]["valor_mensal"]:
+        inss = None
     if inss is not None:
         cur_inss = data["inss_2026"]
         new_faixas = []
@@ -534,7 +542,7 @@ def fallback_js(data):
         f'  "ano": {n(data["ano"])},',
         f'  "ultima_verificacao": {json.dumps(data["ultima_verificacao"], ensure_ascii=False)},',
         f'  "salario_minimo": {n(sm_val)},',
-        f'  "salario_minimo_2025": {n(data["salario_minimo"]["valor_2025"])},',
+        f'  "salario_minimo_anterior": {n(data["salario_minimo"].get("valor_anterior", data["salario_minimo"].get("valor_2025")))},',
         '  "irpf": {',
         f'    "desconto_simplificado": {n(ir["desconto_simplificado_mensal"])},',
         '    "faixas": [',
@@ -865,7 +873,7 @@ def main():
         result["falhas_consecutivas"] = failures["falhas_consecutivas"]
         if failures["falhas_consecutivas"] >= 3:
             result["issue_needed"] = True
-            result["issue_title"] = (f"Revisar tabelas de 2026 — fonte oficial mudou de formato ({today_s})")
+            result["issue_title"] = (f"Revisar tabelas — fonte oficial mudou de formato ({today_s})")
             result["issue_body"] = (
                 "A verificação diária falhou na validação por 3 execuções seguidas.\n\n"
                 f"Motivo da última falha: {motivo}\n\n"
@@ -896,7 +904,7 @@ def main():
         result["falhas_consecutivas"] = failures["falhas_consecutivas"]
         if failures["falhas_consecutivas"] >= 3:
             result["issue_needed"] = True
-            result["issue_title"] = (f"Revisar tabelas de 2026 — valores fora da validação ({today_s})")
+            result["issue_title"] = (f"Revisar tabelas — valores fora da validação ({today_s})")
             result["issue_body"] = (
                 "A verificação diária extraiu valores que reprovaram a validação "
                 "por 3 execuções seguidas.\n\n"
