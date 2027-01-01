@@ -1,9 +1,9 @@
 {
   "data": "2027-01-01",
   "ultima_verificacao": "2027-01-01",
-  "fonte": "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372",
-  "status": "atualizado",
-  "observacao": "Virada parcial para 2027: salário mínimo de R$ 1.743 e derivados (MEI, limite MEI) vigentes; faixas INSS 2-4/teto e tabela IRPF 2027 ainda não publicados nas fontes oficiais.",
+  "fonte": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+  "status": "sem_mudanca",
+  "observacao": "Valores conferidos nas fontes oficiais; sem mudança.",
   "ipca": {
     "status": "sem_mudanca",
     "periodo": "2026-11",
