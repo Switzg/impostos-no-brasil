@@ -23,7 +23,8 @@
   --soft-yellow:#332a10;--soft-blue:#172845;--soft-red:#3a2113;--shadow:0 18px 45px rgba(0,0,0,.35)}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+section[id]{scroll-margin-top:74px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.5;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:var(--green);text-underline-offset:3px}
@@ -133,8 +134,10 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 @media(max-width:560px){
   .wrap{width:calc(100% - 24px)}
   .brand{font-size:.95rem}
-  .topbar-in{flex-wrap:wrap;gap:0 10px;padding:8px 0 4px}
-  nav{order:2;width:100%;margin-left:0;flex-wrap:wrap;overflow:visible}
+  html{scroll-padding-top:104px}
+  section[id]{scroll-margin-top:104px}
+  .topbar-in{flex-wrap:wrap;gap:0 10px;padding:8px 0 6px}
+  nav{order:2;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
   nav a{padding:8px 8px;font-size:.84rem}
   .hero{padding-top:34px}.panel{padding:20px}.donut-card{padding:22px}
   .donut-flex{align-items:flex-start}.donut{width:118px;height:118px}.donut b{width:82px;height:82px;font-size:1.25rem}
@@ -145,6 +148,10 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   .bar-row b{font-size:.82rem;white-space:nowrap;text-align:right}
   .sources ul{columns:1}
   .mini-table{font-size:.88rem}.mini-table th,.mini-table td{padding:10px 4px}
+  .cbs-table{table-layout:fixed;font-size:.82rem}
+  .cbs-table th,.cbs-table td{padding:9px 3px;overflow-wrap:break-word;hyphens:auto}
+  .cbs-table th{letter-spacing:.02em;font-size:.68rem}
+  .cbs-table td:last-child,.cbs-table th:last-child{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
 </style>
@@ -162,7 +169,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 <div class="wrap hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow" id="sealDate"><i class="dot"></i> Tabelas de 2027 · conferidas em 2 de janeiro de 2027</span>
+      <span class="eyebrow" id="sealDate"><i class="dot"></i> Tabelas de 2027 · conferidas em 1 de janeiro de 2027</span>
       <h1>Quanto imposto você <em>realmente</em> paga?</h1>
       <p class="lead">Valores, porcentagens e simuladores em linguagem direta: salário, MEI, Simples Nacional, ICMS por estado e a comparação com os anos anteriores.</p>
       <div class="hero-actions">
@@ -420,7 +427,7 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
 
   <div class="panel" style="margin-bottom:18px">
     <div class="callout" style="margin-top:0"><p><strong>Em uma frase:</strong> cinco impostos sobre o consumo — PIS, Cofins, IPI, ICMS e ISS — serão trocados por dois: a <strong>CBS</strong>, federal, e o <strong>IBS</strong>, de estados e municípios. Juntos, eles formam o chamado <strong>IVA dual</strong>: um imposto sobre o valor agregado, em que cada empresa paga sobre o que vende e abate o que já pagou nas compras.</p></div>
-    <table class="mini-table" style="margin-top:18px"><thead><tr><th>Novo tributo</th><th>Quem cobra</th><th>Substitui</th><th>Alíquota de referência*</th></tr></thead><tbody>
+    <table class="mini-table cbs-table" style="margin-top:18px"><colgroup><col style="width:34%"><col style="width:20%"><col style="width:26%"><col style="width:20%"></colgroup><thead><tr><th>Novo tributo</th><th>Quem cobra</th><th>Substitui</th><th>Alíquota de referência*</th></tr></thead><tbody>
       <tr><td><strong>CBS</strong> — Contribuição sobre Bens e Serviços</td><td>União</td><td>PIS e Cofins (o IPI é zerado)</td><td>~11,3%*</td></tr>
       <tr><td><strong>IBS</strong> — Imposto sobre Bens e Serviços</td><td>Estados e municípios</td><td>ICMS e ISS</td><td>~18,7%</td></tr>
       <tr><td><strong>Total (CBS + IBS)</strong></td><td>—</td><td>—</td><td><strong>~30%</strong></td></tr>
@@ -574,7 +581,7 @@ function num(id){ var v = parseFloat($(id).value); return isNaN(v)||v<0 ? 0 : v;
 // BEGIN FALLBACK DATA -- atualizado automaticamente por scripts/update-tables.py
 var FALLBACK_DATA = {
   "ano": 2027,
-  "ultima_verificacao": "2027-01-02",
+  "ultima_verificacao": "2027-01-01",
   "salario_minimo": 1743,
   "salario_minimo_anterior": 1621,
   "irpf": {
