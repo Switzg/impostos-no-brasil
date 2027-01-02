@@ -227,7 +227,7 @@
     "observacao": "Resumo dos Anexos I a V da Lei Complementar nº 123/2006. A alíquota efetiva do mês é (RBT12 x alíquota nominal - parcela a deduzir) / RBT12, aplicada sobre a receita do mês. O DAS não é a alíquota nominal: quase sempre é menor que ela. Em janeiro e fevereiro de 2027, o Simples Nacional continua calculando pelas tabelas de 2026 (Resolução CGSN nº 200/2026); a cobrança de IBS/CBS e as novas regras de segregação só começam em 01/03/2027.",
     "teto_rbt12": 4800000.0
   },
-  "ultima_verificacao": "2027-01-01",
+  "ultima_verificacao": "2027-01-02",
   "salario_minimo_2027": {
     "base_legal": "Decreto nº 13.219, de 23/12/2026 (DOU Seção 1 - Extra D, Edição 241-D, p. 3)",
     "fonte": "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372",
