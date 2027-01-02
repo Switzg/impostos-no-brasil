@@ -151,7 +151,10 @@ input[type=number],select{width:100%;border:1px solid var(--line);border-radius:
   .cbs-table{table-layout:fixed;font-size:.82rem}
   .cbs-table th,.cbs-table td{padding:9px 3px;overflow-wrap:break-word;hyphens:auto}
   .cbs-table th{letter-spacing:.02em;font-size:.68rem}
-  .cbs-table td:last-child,.cbs-table th:last-child{white-space:nowrap}
+  .cbs-table col:nth-child(1){width:30%}.cbs-table col:nth-child(2){width:18%}
+  .cbs-table col:nth-child(3){width:24%}.cbs-table col:nth-child(4){width:28%}
+  .cbs-table td:last-child{white-space:nowrap}
+  .cbs-table th:last-child{white-space:normal;font-family:inherit;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
 </style>
